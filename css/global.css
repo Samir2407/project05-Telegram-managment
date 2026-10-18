@@ -1,0 +1,613 @@
+/* ============================================================================
+   CHANNEL ADMIN — global stylesheet
+   Stage 1: app shell only (Chrome-style tab strip + toolbar + Post panel).
+
+   ONE stylesheet drives the whole app. Each module's rules live in their own
+   marked section below, so a module can be moved into its own file later
+   without rewriting anything.
+
+   Contents
+     1.  Tokens
+     2.  Reset
+     3.  Shell
+     4.  modules/tabs
+     5.  modules/toolbar
+     6.  modules/viewport
+     7.  modules/post-panel
+     7.  Responsive
+     8.  Motion & print
+   ========================================================================= */
+
+/* ── 1. Tokens ───────────────────────────────────────────────────────────
+   One dark theme, two layers:
+
+     Layer 1  primitives — raw values, named by appearance. Used ONLY by
+              layer 2. A module must never reference these.
+     Layer 2  roles      — named by job, no theme or context baked into the
+              name. This is the entire vocabulary modules are allowed to use.
+
+   Swapping this block re-themes the whole app. Nothing in modules/** holds a
+   color value of its own. */
+
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('../assets/fonts/instrument-sans-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../assets/fonts/jetbrains-mono-latin.woff2') format('woff2');
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Layer 1 — primitives (not for use in module rules) */
+  --grey-0: #ffffff;
+  --grey-100: #e9ebee;
+  --grey-300: #9aa1ab;
+  --grey-500: #6f7680;
+  --grey-800: #33383e;
+  --grey-850: #2a2f34;
+  --grey-880: #262a2e;
+  --grey-900: #24272b;
+  --grey-950: #17191c;
+  --grey-1000: #101215;
+  --blue-300: #7db0ff;
+  --blue-400: #5c9dff;
+  --alpha-6: rgb(255 255 255 / 6%);
+  --alpha-30: rgb(0 0 0 / 30%);
+  --alpha-45: rgb(0 0 0 / 45%);
+
+  /* Layer 2 — roles: surfaces */
+  --surface: var(--grey-950);
+  --surface-raised: var(--grey-880);
+  --surface-sunken: var(--grey-1000);
+  --surface-hover: var(--grey-850);
+  --surface-active: var(--grey-800);
+  --surface-field: var(--alpha-6);
+  --surface-strong: var(--grey-800);
+  --surface-print: var(--grey-0);
+
+  /* Layer 2 — roles: borders */
+  --border: var(--grey-900);
+  --border-strong: var(--grey-800);
+
+  /* Layer 2 — roles: text */
+  --text: var(--grey-100);
+  --text-muted: var(--grey-300);
+  --text-faint: var(--grey-500);
+
+  /* Layer 2 — roles: accent, used sparingly */
+  --accent: var(--blue-400);
+  --accent-strong: var(--blue-300);
+  /* Text that sits on an accent fill. */
+  --accent-text: var(--grey-1000);
+
+  /* Layer 2 — roles: depth and focus */
+  --focus: var(--accent);
+  --shadow-chrome: 0 1px 0 var(--alpha-30);
+  --shadow-overlay: -18px 0 48px var(--alpha-45);
+
+  /* The strip's own surface, behind the tabs. Only the hovered tab and the
+     chosen tab paint a surface of their own on top of it. */
+  --tab-surface: var(--surface);
+
+  /* Type. */
+  --font-ui: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --t-xs: 12px;
+  --t-sm: 13px;
+  --t-md: 14px;
+  --t-xl: 16px;
+  --t-2xl: 20px;
+
+  /* Space. */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-7: 32px;
+
+  /* Layout knobs. */
+  --h-tabs: 36px;
+  --h-bar: 44px;
+  --w-tab: 150px;
+  --h-tab: 26px;
+  --tab-skirt: 9px;
+  /* The width the tab list keeps for itself: 5 × --w-tab plus 4 × 8px gaps.
+     It is the sidebar's ceiling too, so growing the sidebar can never press the
+     tabs. Bump it when a screen is added to js/router.js. */
+  --w-tabs: 782px;
+  --w-post: 30%;
+  --w-post-min: 320px;
+  --w-post-max: min(46%, calc(100% - var(--w-tabs)));
+
+  /* Scrollbars. */
+  --scrollbar-thumb: var(--grey-800);
+
+  /* Radii. */
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-pill: 999px;
+}
+
+/* ── 2. Reset ────────────────────────────────────────────────────────── */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  height: 100%;
+  /* Declared here as well as in index.html so the UA paints dark immediately. */
+  color-scheme: dark;
+  background: var(--surface-sunken);
+}
+
+body { height: 100%; }
+
+body {
+  margin: 0;
+  overflow: hidden; /* the app owns the viewport; panes scroll, the page does not */
+  background: var(--surface-sunken);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: var(--t-sm);
+  font-weight: 450;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, p, figure { margin: 0; }
+h1, h2, h3 { line-height: 1.25; font-weight: 600; letter-spacing: -0.01em; }
+button { font: inherit; color: inherit; }
+input, textarea, select { font: inherit; color: inherit; }
+kbd {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1;
+  padding: 3px 5px;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+* { scrollbar-color: var(--scrollbar-thumb) transparent; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+:focus:not(:focus-visible) { outline: none; }
+.icon { display: block; flex: none; }
+.sprite { display: none; }
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── 3. Shell ────────────────────────────────────────────────────────── */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--surface-sunken);
+}
+
+.workspace {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  background: var(--surface);
+}
+
+/* The left column: toolbar over viewport. The sidebar is its sibling, so the
+   toolbar stops where the sidebar begins instead of spanning the whole window. */
+.workspace__main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* ── 4. modules/tabs ─────────────────────────────────────────────────── */
+
+.tabstrip {
+  display: flex;
+  align-items: flex-end;
+  height: var(--h-tabs);
+  background: var(--tab-surface);
+}
+
+.tabstrip__list {
+  display: flex;
+  align-items: center;
+  justify-content: safe center; /* centred while the tabs fit, start-aligned once they scroll */
+  flex: 1;
+  min-width: 0;
+  gap: 8px;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+.tabstrip__list::-webkit-scrollbar { display: none; }
+
+/* The strip's right corner: app-level controls, centred on the strip and
+   exactly as wide as the sidebar — one knob (--w-post) drives both, so the
+   corner stays aligned with the sidebar whatever its width. */
+.tabstrip__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  align-self: center;
+  gap: var(--s-2);
+  flex: none;
+  width: clamp(var(--w-post-min), var(--w-post), var(--w-post-max));
+  padding-right: var(--s-2);
+}
+
+/* Sidebar collapsed: the corner stops reserving the sidebar's width and shrinks
+   to its own content, handing the space back to the tabs. The remembered panel
+   width (--w-post) is untouched, so reopening it restores the same size. */
+:root:has(.postpanel[hidden]) .tabstrip__actions { width: auto; }
+
+.tabstrip__lang {
+  height: 26px;
+  padding: 0 9px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.tabstrip__lang:hover { border-color: var(--text-faint); color: var(--text); }
+
+.tabstrip__account {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  height: 30px;
+  padding: 0 6px 0 4px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.tabstrip__account:hover { background: var(--surface-hover); color: var(--text); }
+.tabstrip__account-name { font-size: var(--t-xs); font-weight: 500; }
+
+/* Tabs sit edge to edge, and none of them paints anything by default: the strip
+   behind them shows through. Only the hovered tab and the chosen tab paint a
+   surface, so the row reads as one band rather than a row of boxes. */
+.tab {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: var(--w-tab);
+  height: var(--h-tab);
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  border: 0;
+  border-radius: var(--r-md);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: var(--t-md);
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  cursor: default;
+  white-space: nowrap;
+  -webkit-user-select: none;
+  user-select: none;
+  /* Must match the size passed to icon() in modules/tabs/tabs.js. */
+  --tab-icon: 15px;
+}
+.tab:hover { background: var(--surface-hover); }
+
+/* Icon + label read as one centred unit, and what people actually read is the
+   text — so the glyph's box gives up 90% of its size on its outer side and the
+   label slides back toward the tab's centre. Outer side only: the glyph's ink
+   already reaches ~13px of its 15px box, so the same trim on the label side
+   would print the text on top of the icon. */
+.tab .icon { margin-inline-start: calc(var(--tab-icon) * -0.9); }
+
+.tab__label {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The chosen tab squares off its bottom edge — that edge is where the toolbar
+   begins — and takes the toolbar's surface, so tab and toolbar read as one
+   lighter band sitting on the darker strip. */
+.tab.is-active {
+  z-index: 2;
+  border-radius: var(--r-md) var(--r-md) 0 0;
+  background: var(--surface-raised);
+  color: var(--text);
+  font-weight: 600;
+  /* The active tab extends to the strip's bottom edge while the others stay
+     vertically centered. Its taller box is what closes the gap to the toolbar,
+     so the label needs no padding — it simply rides a couple of pixels lower
+     than its neighbours, which is what marks it as the chosen one. */
+  --tab-center-offset: calc((var(--h-tabs) - var(--h-tab)) / 2);
+  align-self: flex-end;
+  height: calc(var(--h-tab) + var(--tab-center-offset));
+
+  /* The skirt's arc, as a vector shape: a square with its top-left quarter
+     circle cut away, leaving the concave wedge that sits under a corner. */
+  --tab-fillet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9'%3E%3Cpath d='M9 0A9 9 0 0 1 0 9H9Z'/%3E%3C/svg%3E");
+}
+
+/* Skirt: the chosen tab is joined to the toolbar by a quarter-circle of its own
+   surface, flared out at each bottom corner. Each side is one box that is a full
+   square of --tab-skirt, masked down to the arc, so the fill stays continuous
+   with the tab. Masking a vector shape keeps the edge hard and properly
+   antialiased; a gradient stop here reads soft. */
+.tab.is-active::before,
+.tab.is-active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: var(--tab-skirt);
+  height: var(--tab-skirt);
+  background: var(--surface-raised);
+  /* Stretched to the box, so the arc follows --tab-skirt. */
+  -webkit-mask: var(--tab-fillet) 0 0 / 100% 100% no-repeat;
+  mask: var(--tab-fillet) 0 0 / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.tab.is-active::before { left: calc(1px - var(--tab-skirt)); }
+.tab.is-active::after {
+  right: calc(1px - var(--tab-skirt));
+  transform: scaleX(-1); /* the right fillet is the left one, mirrored */
+}
+
+/* Tabs carry their own indicator: the active fill. The browser ring reads as a
+   glitch here, and arrow-key navigation moves the fill with the focus anyway. */
+.tab:focus-visible { outline: none; }
+
+/* ── 5. modules/toolbar ──────────────────────────────────────────────── */
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  height: var(--h-bar);
+  padding: 0 var(--s-3);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-chrome);
+}
+
+.toolbar__nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.tbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  height: 32px;
+  min-width: 32px;
+  padding: 0 var(--s-2);
+  border: 0;
+  border-radius: var(--r-md);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease;
+}
+.tbtn:hover { background: var(--surface-hover); color: var(--text); }
+.tbtn:active { background: var(--surface-active); }
+.tbtn:disabled { opacity: 0.4; cursor: not-allowed; }
+.tbtn[aria-pressed='true'] { background: var(--surface-hover); color: var(--text); }
+
+/* The "URL line", repurposed as a rail for future tools. */
+.toolbar__tools {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  margin: 0 var(--s-2);
+  padding: 0 var(--s-2) 0 var(--s-1);
+  border-radius: var(--r-pill);
+  background: var(--tab-surface);
+}
+.toolbar__tools .tbtn { height: 26px; min-width: 26px; padding: 0 6px; border-radius: var(--r-sm); }
+.toolbar__tools .tbtn:hover { background: var(--surface-hover); }
+
+.toolbar__status {
+  flex: 1;
+  min-width: 0;
+  padding-left: var(--s-2);
+  font-size: var(--t-xs);
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.toolbar__status b { color: var(--text); font-weight: 550; }
+.toolbar__status .sep { padding: 0 var(--s-2); opacity: 0.45; }
+.toolbar__status kbd {
+  border-color: var(--border-strong);
+  background: var(--surface-field);
+  color: var(--text-muted);
+}
+
+.tbtn--primary {
+  height: 30px;
+  padding: 0 var(--s-3);
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 550;
+}
+.tbtn--primary:hover { background: var(--accent-strong); color: var(--accent-text); }
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--surface-strong);
+  color: var(--text);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* ── 6. modules/viewport ─────────────────────────────────────────────── */
+
+.viewport {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  background: var(--surface);
+}
+
+.screen { padding: var(--s-6) var(--s-7) var(--s-7); }
+
+/* The one-line technical detail under a failed screen's message. */
+.placeholder__kicker { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-faint); }
+
+.skeleton { display: flex; flex-direction: column; gap: var(--s-3); padding: var(--s-6) var(--s-7); }
+.skeleton__bar { height: 12px; border-radius: var(--r-sm); background: var(--surface-raised); }
+.skeleton__bar:nth-child(1) { width: 180px; height: 18px; }
+.skeleton__bar:nth-child(2) { width: 46%; }
+
+.viewport__message { padding: var(--s-6) var(--s-7); max-width: 78ch; }
+.viewport__message h2 { font-size: var(--t-xl); }
+.viewport__message p { margin-top: var(--s-2); color: var(--text-muted); }
+.viewport__message code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--surface-raised);
+}
+
+/* ── 7. modules/post-panel ─────────────────────────────────────────────
+   Shell only: the panel surface, its header and the resize handle. The
+   composer's own fields are not styled yet. */
+
+.postpanel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  width: clamp(var(--w-post-min), var(--w-post), var(--w-post-max));
+  min-height: 0;
+  border-left: 1px solid var(--border);
+  background: var(--surface);
+}
+.postpanel[hidden] { display: none; }
+.postpanel.is-dragging { cursor: col-resize; }
+
+.postpanel__handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -4px;
+  width: 8px;
+  z-index: 3;
+  cursor: col-resize;
+  touch-action: none;
+}
+.postpanel__handle::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 3px;
+  width: 2px;
+  height: 36px;
+  margin-top: -18px;
+  border-radius: 2px;
+  background: var(--border-strong);
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+.postpanel__handle:hover::after,
+.postpanel.is-dragging .postpanel__handle::after { opacity: 1; background: var(--accent); }
+
+.postpanel__head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex: none;
+  height: var(--h-bar);
+  padding: 0 var(--s-3) 0 var(--s-4);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-raised);
+}
+.postpanel__title { flex: 1; min-width: 0; font-size: var(--t-xl); font-weight: 600; letter-spacing: -0.01em; }
+
+/* One toggle, two homes: the toolbar keeps it while the sidebar is away, and
+   this header's copy takes over the moment the sidebar is open. The sidebar's
+   copy needs no such rule — hiding the sidebar hides it with everything else. */
+:root:has(.postpanel:not([hidden])) .toolbar__panel-toggle { display: none; }
+
+/* Parked with the "+ New post" button in modules/post-panel/post-panel.js, for
+   when the sidebar header holds more than one control again. */
+.postpanel__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+  flex: none;
+}
+
+/* ── 7. Responsive ───────────────────────────────────────────────────── */
+
+@media (max-width: 1180px) {
+  .toolbar__status { display: none; }
+}
+
+@media (max-width: 900px) {
+  .postpanel {
+    position: absolute;
+    inset: 0 0 0 auto;
+    z-index: 20;
+    width: min(420px, 88%);
+    box-shadow: var(--shadow-overlay);
+  }
+  .workspace { position: relative; }
+}
+
+/* ── 8. Motion & print ──────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+@media print {
+  .tabstrip, .toolbar, .postpanel { display: none; }
+  body, .app, .viewport { overflow: visible; height: auto; background: var(--surface-print); }
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Channel admin</title>
+  <link rel="stylesheet" href="css/global.css">
+</head>
+<body>
+
+  <!-- Window shell. Modules mount into the containers below; nothing here is
+       styled directly, so every component lives in modules/. -->
+  <div class="app" id="app">
+
+    <!-- modules/tabs -->
+    <header class="tabstrip" id="tabstrip"></header>
+
+    <div class="workspace">
+
+      <!-- Left column: the toolbar sits above the viewport only, so the
+           Post sidebar can run the full height of the workspace. -->
+      <div class="workspace__main">
+
+        <!-- modules/toolbar -->
+        <div class="toolbar" id="toolbar"></div>
+
+        <!-- modules/viewport -->
+        <main class="viewport" id="viewport"></main>
+
+      </div>
+
+      <!-- modules/post-panel -->
+      <aside class="postpanel" id="postpanel" aria-label="Post"></aside>
+
+    </div>
+  </div>
+
+  <div class="sr-only" aria-live="polite" id="live"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
