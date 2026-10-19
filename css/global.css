@@ -688,9 +688,9 @@ kbd {
 /* Only the narrow columns are sized. The name columns carry no width, so they
    take the rest of the table instead of leaving a remainder the browser would
    spread over every column. */
-.dbtable__col-toggle { width: 22px; }
-.dbtable__col-unit { width: 44px; }
-.dbtable__col-stores { width: 42px; }
+.dbtable__col-toggle { width: 40px; }
+.dbtable__col-unit { width: 64px; }
+.dbtable__col-stores { width: 64px; }
 
 .dbtable thead th {
   position: sticky;
