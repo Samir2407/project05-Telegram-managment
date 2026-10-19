@@ -7,6 +7,14 @@ import { mount as mountTabs } from '../modules/tabs/tabs.js';
 import { mount as mountToolbar } from '../modules/toolbar/toolbar.js';
 import { mount as mountViewport } from '../modules/viewport/viewport.js';
 import { mount as mountPostPanel } from '../modules/post-panel/post-panel.js';
+import * as dbScreen from '../screens/db/db.js';
+
+/* Screens that need behaviour on top of their fragment register here. A screen
+   without an entry stays a plain piece of HTML. Screen-owned modules live in
+   that screen's own folder. */
+const screenViews = {
+  db: dbScreen,
+};
 
 const state = {
   screen: null,
@@ -29,6 +37,9 @@ const roots = {
 
 // Optional: announced to screen readers when there is one, skipped when not.
 const live = document.getElementById('live');
+
+/* The controller of the screen currently mounted inside the viewport. */
+let screenController = null;
 
 await loadSprite();
 
@@ -74,7 +85,17 @@ function togglePanel() {
 }
 
 function render(update) {
-  if (update) modules.viewport.render(update);
+  if (update) {
+    screenController?.unmount?.();
+    screenController = null;
+
+    modules.viewport.render(update);
+
+    if (update.phase === 'ready') {
+      const screenView = screenViews[update.screen.id];
+      screenController = screenView?.mount?.(update.view, ctx()) ?? null;
+    }
+  }
   for (const mod of Object.values(modules)) mod.sync?.(state);
 }
 

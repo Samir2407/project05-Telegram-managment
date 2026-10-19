@@ -14,8 +14,9 @@
      5.  modules/toolbar
      6.  modules/viewport
      7.  modules/post-panel
-     7.  Responsive
-     8.  Motion & print
+     8.  screens/db
+     9.  Responsive
+     10. Motion & print
    ========================================================================= */
 
 /* ── 1. Tokens ───────────────────────────────────────────────────────────
@@ -92,6 +93,7 @@
   --focus: var(--accent);
   --shadow-chrome: 0 1px 0 var(--alpha-30);
   --shadow-overlay: -18px 0 48px var(--alpha-45);
+  --shadow-pop: 0 18px 48px var(--alpha-45);
 
   /* The strip's own surface, behind the tabs. Only the hovered tab and the
      chosen tab paint a surface of their own on top of it. */
@@ -491,6 +493,10 @@ kbd {
   min-width: 0;
   min-height: 0;
   overflow-y: auto;
+  /* Reversing an expandable row changes the content height. Reserving the
+     scrollbar's lane keeps the table from resizing when the bar comes and
+     goes. */
+  scrollbar-gutter: stable;
   background: var(--surface);
 }
 
@@ -584,10 +590,567 @@ kbd {
   flex: none;
 }
 
-/* ── 7. Responsive ───────────────────────────────────────────────────── */
+/* ── 8. screens/db ─────────────────────────────────────────────────────
+   Products-centered database view. The head owns the page padding and the
+   table runs edge to edge inside it, so the sticky column labels line up with
+   the same rhythm as the rest of the shell. Expanded rows drop into a sunken
+   well; the only surfaces above it are the peek card and the hovered row. */
+
+.screen--db { padding: 0; }
+
+/* Head ------------------------------------------------------------------ */
+
+.dbhead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-5);
+  padding: var(--s-7) var(--s-7) var(--s-5);
+  border-bottom: 1px solid var(--border);
+}
+
+.dbhead__intro { min-width: 0; }
+.dbhead__title-row { display: flex; align-items: center; gap: var(--s-3); flex-wrap: wrap; }
+.dbhead__title { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+
+.dbhead__plug {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 21px;
+  padding: 0 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-pill);
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.dbhead__plug::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--text-faint);
+}
+
+.dbhead__sub { margin-top: 6px; color: var(--text-muted); font-size: var(--t-sm); }
+.dbhead__mode { flex: none; }
+
+/* The view switch. Stores is present, disabled, and shaped for the next stage
+   so the control already has its final proportions. */
+.dbmode {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  background: var(--surface-field);
+}
+
+.dbmode__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: var(--t-xs);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.dbmode__item .icon { opacity: 0.75; }
+.dbmode__item:hover { background: var(--surface-hover); color: var(--text); }
+.dbmode__item.is-active { background: var(--surface-strong); color: var(--text); }
+.dbmode__item.is-active:hover { background: var(--surface-strong); }
+.dbmode__item.is-active .icon { opacity: 1; }
+.dbmode__item:disabled { opacity: 0.4; cursor: not-allowed; }
+.dbmode__item:disabled:hover { background: transparent; color: var(--text-muted); }
+.dbmode__soon { font-family: var(--font-mono); font-size: 9px; color: var(--text-faint); }
+
+/* Table ----------------------------------------------------------------- */
+
+.dbtable-wrap { padding: 0 var(--s-7) var(--s-7); }
+
+.dbtable {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+/* Only the narrow columns are sized. The name columns carry no width, so they
+   take the rest of the table instead of leaving a remainder the browser would
+   spread over every column. */
+.dbtable__col-toggle { width: 22px; }
+.dbtable__col-unit { width: 44px; }
+.dbtable__col-stores { width: 42px; }
+
+.dbtable thead th {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  padding: 11px var(--s-3);
+  border-bottom: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-faint);
+  font-size: 11px;
+  font-weight: 550;
+  letter-spacing: 0.01em;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.dbtable thead th:first-child,
+.product__row > td:first-child {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* These two columns are labels and small numbers; they take less side padding
+   so the narrow widths actually read. */
+.dbtable th.dbtable__cell--unit,
+.dbtable th.dbtable__cell--stores,
+.product__row > td.dbtable__cell--unit,
+.product__row > td.dbtable__cell--stores { padding-inline: var(--s-1); }
+
+/* Product row ----------------------------------------------------------- */
+
+.product__row { cursor: pointer; }
+
+.product__row > td {
+  padding: 12px var(--s-3);
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  transition: background 120ms ease;
+}
+.product__row:hover > td { background: var(--surface-raised); }
+.product__row.is-open > td {
+  border-bottom-color: transparent;
+}
+
+.product__toggle {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-left: var(--s-2);
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--text-faint);
+  cursor: pointer;
+}
+.product__row.is-open .product__toggle { color: var(--accent); }
+.product__toggle .icon { transition: transform 150ms ease; }
+.product__row.is-open .product__toggle .icon { transform: rotate(90deg); }
+
+.product__name {
+  display: block;
+  overflow: hidden;
+  color: var(--text);
+  font-size: var(--t-md);
+  font-weight: 550;
+  letter-spacing: -0.005em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.product__name--ru { color: var(--text-muted); font-weight: 450; }
+
+.dbunit {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 4px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--surface-field);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+
+.product__stores {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+.product__stores .icon { color: var(--text-faint); }
+.product__stores.is-empty { color: var(--text-faint); }
+
+/* Expanded panel -------------------------------------------------------- */
+
+.product__panel > td {
+  padding: 0;
+  border-bottom: 1px solid var(--border);
+}
+.product__panel[hidden] { display: none; }
+
+.product__panel-inner {
+  padding: 2px var(--s-3) var(--s-3) 0;
+  box-shadow: inset 0 1px 0 var(--border);
+  animation: db-panel-in 150ms ease both;
+}
+
+@keyframes db-panel-in {
+  from { opacity: 0; transform: translateY(-2px); }
+  to { opacity: 1; transform: none; }
+}
+
+.listings {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-left: 52px;
+}
+
+.listing {
+  position: relative;
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--s-3);
+  padding: 10px 0;
+}
+.listing + .listing { border-top: 1px solid var(--border); }
+.listing.is-inactive .listing__mark { opacity: 0.55; }
+
+/* The tree: a rail drops from the chevron, a rounded elbow reaches into every
+   store row, and the last elbow ends the rail. */
+.listing::before {
+  content: '';
+  position: absolute;
+  left: -31px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--border-strong);
+  pointer-events: none;
+}
+.listing + .listing::before { top: -1px; }
+.listing:last-child::before { bottom: calc(50% + 6px); }
+.listing::after {
+  content: '';
+  position: absolute;
+  left: -31px;
+  top: calc(50% - 6px);
+  width: 31px;
+  height: 6px;
+  border-bottom: 1px solid var(--border-strong);
+  border-left: 1px solid var(--border-strong);
+  border-bottom-left-radius: 6px;
+  pointer-events: none;
+}
+.listing.is-inactive .listing__value { color: var(--text-muted); }
+
+.listing__mark {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-sm);
+  background: var(--surface-raised);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.listing__info { min-width: 0; }
+
+.listing__storeline { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.listing__dot {
+  flex: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--text-faint);
+}
+.listing__dot.is-live { background: var(--accent); }
+.listing__store {
+  overflow: hidden;
+  color: var(--text);
+  font-size: var(--t-sm);
+  font-weight: 550;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.listing__state {
+  flex: none;
+  padding: 0 4px;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  line-height: 1.4;
+}
+
+.listing__where {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  margin-top: 1px;
+  color: var(--text-muted);
+  font-size: var(--t-xs);
+}
+.listing__place { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.listing__map {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  color: var(--text-faint);
+}
+.listing__map:hover { background: var(--surface-hover); color: var(--accent); }
+
+.listing__tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+
+.dbchip {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 3px;
+  background: var(--surface-field);
+  color: var(--text-muted);
+  font-size: 10.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.dbchip--ghost {
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text-faint);
+}
+.dbchip--quiet { color: var(--text-faint); }
+
+.listing__price {
+  padding-right: var(--s-1);
+  text-align: right;
+  white-space: nowrap;
+}
+.listing__amount { display: flex; align-items: baseline; justify-content: flex-end; gap: 3px; }
+.listing__value {
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: var(--t-md);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+.listing__currency { color: var(--text-faint); font-family: var(--font-mono); font-size: 9.5px; }
+.listing__per { color: var(--text-faint); font-size: 10px; }
+.listing__old {
+  display: block;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-decoration: line-through;
+}
+
+.listing__peek {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 9px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+.listing__peek .icon { color: var(--text-faint); }
+.listing__peek:hover,
+.listing__peek[aria-expanded='true'] {
+  border-color: var(--text-faint);
+  background: var(--surface-hover);
+  color: var(--text);
+}
+.listing__peek:hover .icon,
+.listing__peek[aria-expanded='true'] .icon { color: var(--accent); }
+
+.listings__empty {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-3) 0 var(--s-2) 52px;
+  color: var(--text-faint);
+  font-size: var(--t-xs);
+}
+
+/* Empty database -------------------------------------------------------- */
+
+.dbempty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: 280px;
+  padding: var(--s-7);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--r-md);
+  color: var(--text-faint);
+  text-align: center;
+}
+.dbempty h2 { color: var(--text); font-size: var(--t-xl); }
+.dbempty p { max-width: 46ch; color: var(--text-muted); }
+
+/* Peek card ------------------------------------------------------------- */
+
+.peek {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  width: min(336px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-pop);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+.peek.is-open { opacity: 1; pointer-events: auto; transform: none; }
+
+.peek__media {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 6px;
+  flex: none;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-sunken);
+}
+.peek__media.is-empty {
+  background-image: radial-gradient(circle at 50% 42%, var(--surface-field), transparent 62%);
+}
+.peek__media.is-empty .icon { color: var(--text-faint); opacity: 0.7; }
+.peek__img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.peek__monogram {
+  color: var(--text-muted);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  opacity: 0.6;
+}
+.peek__empty-label {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.peek__body { min-height: 0; padding: var(--s-3) var(--s-4) var(--s-4); overflow-y: auto; }
+
+.peek__top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s-3); }
+.peek__identity { min-width: 0; }
+.peek__storeline { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.peek__dot {
+  flex: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--text-faint);
+}
+.peek__dot.is-live { background: var(--accent); }
+.peek__store {
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.peek__place {
+  display: block;
+  margin-top: 2px;
+  overflow: hidden;
+  color: var(--text-faint);
+  font-size: 10.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.peek__pricing { flex: none; text-align: right; white-space: nowrap; }
+.peek__price {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.peek__currency { color: var(--text-faint); font-size: 9.5px; }
+.peek__old {
+  display: block;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-decoration: line-through;
+}
+
+.peek__title { margin-top: var(--s-2); font-size: var(--t-md); font-weight: 600; letter-spacing: -0.01em; }
+.peek__sub { color: var(--text-muted); font-size: var(--t-xs); }
+.peek__desc { margin-top: var(--s-2); color: var(--text-muted); font-size: var(--t-sm); line-height: 1.5; }
+.peek__desc.is-empty { color: var(--text-faint); }
+
+.peek__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: var(--s-3);
+  padding-top: var(--s-2);
+  border-top: 1px solid var(--border);
+}
+.peek__updated {
+  margin-left: auto;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  white-space: nowrap;
+}
+
+/* ── 9. Responsive ───────────────────────────────────────────────────── */
 
 @media (max-width: 1180px) {
   .toolbar__status { display: none; }
+
+  /* The peek button keeps its glyph and hands its label back to the row. */
+  .listing__peek { width: 30px; padding: 0; justify-content: center; }
+  .listing__peek span { display: none; }
 }
 
 @media (max-width: 900px) {
@@ -599,9 +1162,47 @@ kbd {
     box-shadow: var(--shadow-overlay);
   }
   .workspace { position: relative; }
+
+  .dbhead {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--s-4);
+    padding: var(--s-5) var(--s-5) var(--s-4);
+  }
+  .dbmode { width: fit-content; }
+  .dbtable-wrap { padding: 0 var(--s-5) var(--s-5); }
+
+  .dbtable thead th { padding-inline: var(--s-2); font-size: 10.5px; }
+  .product__row > td { padding: 11px var(--s-2); }
 }
 
-/* ── 8. Motion & print ──────────────────────────────────────────────── */
+@media (max-width: 760px) {
+  /* The expanded panel is where stores live, so the count column is the one
+     that can step aside on a narrow viewport. */
+  .dbtable__col-stores { width: 0; }
+  .dbtable__cell--stores { display: none; }
+}
+
+@media (max-width: 640px) {
+  .dbhead { padding: var(--s-4); }
+  .dbhead__title { font-size: 20px; }
+  .dbtable-wrap { padding: 0 var(--s-4) var(--s-5); }
+
+  .listing {
+    grid-template-columns: 26px minmax(0, 1fr) auto;
+    grid-template-areas:
+      'mark info peek'
+      'mark price peek';
+    row-gap: 6px;
+  }
+  .listing__mark { grid-area: mark; }
+  .listing__info { grid-area: info; }
+  .listing__price { grid-area: price; padding-right: 0; text-align: left; }
+  .listing__amount { justify-content: flex-start; }
+  .listing__peek { grid-area: peek; }
+}
+
+/* ── 10. Motion & print ─────────────────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
