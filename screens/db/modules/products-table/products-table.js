@@ -32,7 +32,6 @@ export function mountProductsTable(host, { products = [], stores = [] } = {}) {
       el('col', { class: 'dbtable__col-toggle' }),
       el('col'),
       el('col'),
-      el('col', { class: 'dbtable__col-unit' }),
       el('col', { class: 'dbtable__col-stores' }),
     ]),
     el('thead', {}, [
@@ -42,7 +41,6 @@ export function mountProductsTable(host, { products = [], stores = [] } = {}) {
         ]),
         el('th', { attrs: { scope: 'col' }, text: 'Name (UZ)' }),
         el('th', { attrs: { scope: 'col' }, text: 'Name (RU)' }),
-        el('th', { class: 'dbtable__cell--unit', attrs: { scope: 'col' }, text: 'Unit' }),
         el('th', { class: 'dbtable__cell--stores', attrs: { scope: 'col' }, text: 'Stores' }),
       ]),
     ]),
@@ -81,9 +79,6 @@ export function mountProductsTable(host, { products = [], stores = [] } = {}) {
           attrs: { title: product.name_ru },
         }),
       ]),
-      el('td', { class: 'dbtable__cell--unit' }, [
-        el('span', { class: 'dbunit', text: product.unit || '—' }),
-      ]),
       el('td', { class: 'dbtable__cell--stores' }, [
         el('span', {
           class: `product__stores${listings.length ? '' : ' is-empty'}`,
@@ -113,7 +108,7 @@ export function mountProductsTable(host, { products = [], stores = [] } = {}) {
     }
 
     const panelRow = el('tr', { class: 'product__panel' }, [
-      el('td', { attrs: { colspan: '5' } }, [panel]),
+      el('td', { attrs: { colspan: '4' } }, [panel]),
     ]);
     panelRow.hidden = true;
 
@@ -178,9 +173,10 @@ export function mountProductsTable(host, { products = [], stores = [] } = {}) {
       class: 'listing__peek',
       type: 'button',
       attrs: {
+        title: 'Photo and description',
         'aria-label': `Show photo and description for ${product.name_uz} at ${store?.name || 'this store'}`,
       },
-    }, [icon('image', 14), el('span', { text: 'Preview' })]);
+    }, [icon('image', 15)]);
 
     const node = el('div', { class: `listing${live ? '' : ' is-inactive'}` }, [
       el('span', {

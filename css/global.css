@@ -689,8 +689,7 @@ kbd {
    take the rest of the table instead of leaving a remainder the browser would
    spread over every column. */
 .dbtable__col-toggle { width: 40px; }
-.dbtable__col-unit { width: 64px; }
-.dbtable__col-stores { width: 64px; }
+.dbtable__col-stores { width: 84px; }
 
 .dbtable thead th {
   position: sticky;
@@ -713,11 +712,9 @@ kbd {
   padding-right: 0;
 }
 
-/* These two columns are labels and small numbers; they take less side padding
-   so the narrow widths actually read. */
-.dbtable th.dbtable__cell--unit,
+/* This column is a label and a small number; it takes less side padding so the
+   narrow width actually reads. */
 .dbtable th.dbtable__cell--stores,
-.product__row > td.dbtable__cell--unit,
 .product__row > td.dbtable__cell--stores { padding-inline: var(--s-1); }
 
 /* Product row ----------------------------------------------------------- */
@@ -743,11 +740,13 @@ kbd {
   margin-left: var(--s-2);
   padding: 0;
   border: 0;
-  border-radius: var(--r-sm);
+  border-radius: var(--r-pill);
   background: transparent;
   color: var(--text-faint);
   cursor: pointer;
+  transition: background 140ms ease, color 140ms ease;
 }
+.product__toggle:hover { background: var(--surface-hover); color: var(--text); }
 .product__row.is-open .product__toggle { color: var(--accent); }
 .product__toggle .icon { transition: transform 150ms ease; }
 .product__row.is-open .product__toggle .icon { transform: rotate(90deg); }
@@ -763,20 +762,6 @@ kbd {
   white-space: nowrap;
 }
 .product__name--ru { color: var(--text-muted); font-weight: 450; }
-
-.dbunit {
-  display: inline-flex;
-  align-items: center;
-  height: 20px;
-  padding: 0 4px;
-  border: 1px solid var(--border-strong);
-  border-radius: 4px;
-  background: var(--surface-field);
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  white-space: nowrap;
-}
 
 .product__stores {
   display: inline-flex;
@@ -860,7 +845,7 @@ kbd {
   width: 26px;
   height: 26px;
   border: 1px solid var(--border-strong);
-  border-radius: var(--r-sm);
+  border-radius: var(--r-md);
   background: var(--surface-raised);
   color: var(--text-muted);
   font-family: var(--font-mono);
@@ -890,9 +875,9 @@ kbd {
 }
 .listing__state {
   flex: none;
-  padding: 0 4px;
+  padding: 0 6px;
   border: 1px solid var(--border-strong);
-  border-radius: 3px;
+  border-radius: var(--r-pill);
   color: var(--text-faint);
   font-family: var(--font-mono);
   font-size: 9.5px;
@@ -916,7 +901,7 @@ kbd {
   flex: none;
   width: 18px;
   height: 18px;
-  border-radius: 4px;
+  border-radius: var(--r-pill);
   color: var(--text-faint);
 }
 .listing__map:hover { background: var(--surface-hover); color: var(--accent); }
@@ -927,8 +912,8 @@ kbd {
   display: inline-flex;
   align-items: center;
   height: 18px;
-  padding: 0 6px;
-  border-radius: 3px;
+  padding: 0 7px;
+  border-radius: var(--r-pill);
   background: var(--surface-field);
   color: var(--text-muted);
   font-size: 10.5px;
@@ -967,24 +952,21 @@ kbd {
 }
 
 .listing__peek {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 28px;
-  padding: 0 9px;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--r-sm);
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-pill);
   background: transparent;
   color: var(--text-muted);
-  font-size: 11px;
-  font-weight: 500;
   cursor: pointer;
-  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+  transition: background 140ms ease, color 140ms ease;
 }
 .listing__peek .icon { color: var(--text-faint); }
 .listing__peek:hover,
 .listing__peek[aria-expanded='true'] {
-  border-color: var(--text-faint);
   background: var(--surface-hover);
   color: var(--text);
 }
@@ -1147,10 +1129,6 @@ kbd {
 
 @media (max-width: 1180px) {
   .toolbar__status { display: none; }
-
-  /* The peek button keeps its glyph and hands its label back to the row. */
-  .listing__peek { width: 30px; padding: 0; justify-content: center; }
-  .listing__peek span { display: none; }
 }
 
 @media (max-width: 900px) {
