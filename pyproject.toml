@@ -1,7 +1,14 @@
 [project]
 name = "regional-prices"
 version = "0.1.0"
+description = "Telegram channel platform for Fergana Valley: price comparison, promotions and deals. Django web app + scheduled publisher worker."
+readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "django>=5.2,<6",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.6",
 ]
