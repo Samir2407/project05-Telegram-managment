@@ -13,41 +13,69 @@ from django.db import models, transaction
 
 
 class City(models.Model):
-    name = models.CharField("name", max_length=32, unique=True)
+    name = models.CharField("name", max_length=128, unique=True)
+
+    class Meta:
+        verbose_name_plural = "cities"
+        ordering = ["name"]
 
     def __str__(self):
         return self.name
 
 
 class Unit(models.TextChoices):
-    kg = "kg", "kg"
-    l = "l", "l"
-    pcs = "pcs", "pcs"
+    KG = "kg", "kg"
+    L = "l", "l"
+    PCS = "pcs", "pcs"
 
 
 class Category(models.Model):
-    name = models.CharField("name", max_length=64, unique=True)
+    name = models.CharField("name", max_length=128, unique=True)
+
+    class Meta:
+        verbose_name_plural = "categories"
+        ordering = ["name"]
 
     def __str__(self):
         return self.name
 
 
 class Brand(models.Model):
-    name = models.CharField("name", max_length=64, unique=True)
+    name = models.CharField("name", max_length=128, unique=True)
+
+    class Meta:
+        ordering = ["name"]
 
     def __str__(self):
         return self.name
 
 
 class Product(models.Model):
-    name = models.CharField("name", max_length=64, unique=True)
-
-    unit = models.ForeignKey(Unit, on_delete=models.CASCADE)
-    category = models.ForeignKey(Category, on_delete=models.CASCADE)
-    brand = models.ForeignKey(Brand, on_delete=models.CASCADE, blank=True)
+    name = models.CharField("name", max_length=200)
+    unit = models.CharField("unit", max_length=8, choices=Unit.choices)
+    category = models.ForeignKey(
+        Category,
+        on_delete=models.PROTECT,
+        related_name="products",
+    )
+    brand = models.ForeignKey(
+        Brand,
+        null=True,
+        blank=True,
+        on_delete=models.PROTECT,
+        related_name="products",
+    )
     description = models.TextField(blank=True)
     photo = models.ImageField(upload_to="products/", blank=True)
 
+    class Meta:
+        ordering = ["name"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["name", "brand"],
+                name="uniq_product_name_brand",
+            ),
+        ]
+
     def __str__(self):
         return self.name
-
