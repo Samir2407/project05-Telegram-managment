@@ -87,3 +87,19 @@ class Product(models.Model):
 
     def __str__(self):
         return self.name
+
+
+class Store(models.Model):
+    name = models.CharField("name", max_length=128)
+    city = models.ForeignKey(City, on_delete=models.PROTECT, related_name="stores")
+    address = models.CharField("address", max_length=512, blank=True)
+    map_url = models.URLField("map url", max_length=512, blank=True)
+    opening_date = models.DateField("opening date", null=True, blank=True)
+    is_active = models.BooleanField("is active", default=True)
+    is_new = models.BooleanField("is new", default=False)
+
+    class Meta:
+        ordering = ["name"]
+
+    def __str__(self):
+        return self.name
