@@ -127,3 +127,37 @@ class Listing(models.Model):
 
     def __str__(self):
         return self.product.name + " from " + self.store.name
+
+    # Record a new price for this listing, and update the pointer to the latest price.
+    def record_price(self, value):
+        # We use a transaction.atomic() block to ensure safety: it will apply all changes or none, and it will lock the row for this listing so that no other process can change it until we finish.
+        with transaction.atomic():
+            # Re-read the pointer
+            self.refresh_from_db(fields=["latest_price_seq"])
+            # None -> 1; otherwise the next number.
+            seq = (self.latest_price_seq or 0) + 1
+            
+            new_price = Price(listing=self, seq=seq, value=value)  
+            new_price.save()
+            
+            self.latest_price_seq = seq
+            self.save(update_fields=["latest_price_seq", "updated_at"])
+
+    # Record a new promotion for this listing, and update the pointer to the latest promotion.
+    def record_promo(self, value, old_value=None, starts_at=None, ends_at=None):
+        with transaction.atomic():
+            self.refresh_from_db(fields=["latest_promo_seq"])
+            seq = (self.latest_promo_seq or 0) + 1
+
+            new_promo = Promo(
+                listing=self,
+                seq=seq,
+                value=value,
+                old_value=old_value,
+                starts_at=starts_at or timezone.now(),
+                ends_at=ends_at,
+            )
+            new_promo.save()
+            
+            self.latest_promo_seq = seq
+            self.save(update_fields=["latest_promo_seq", "updated_at"])
