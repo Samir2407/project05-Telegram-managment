@@ -152,8 +152,8 @@ class Listing(models.Model):
             new_promo = Promo(
                 listing=self,
                 seq=seq,
-                value=value,
-                old_value=old_value,
+                value_uzs=value,
+                old_value_uzs=old_value,
                 starts_at=starts_at or timezone.now(),
                 ends_at=ends_at,
             )
@@ -183,6 +183,44 @@ class Price(models.Model):
             models.CheckConstraint(
                 condition=models.Q(value_uzs__gte=0),
                 name="price_value_non_negative",
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.value_uzs} (#{self.seq})"
+
+
+class Promo(models.Model):
+    listing = models.ForeignKey(Listing, on_delete=models.CASCADE, related_name="promos")
+    seq = models.PositiveIntegerField()
+    value_uzs = models.DecimalField("value", max_digits=16, decimal_places=2)
+    old_value_uzs = models.DecimalField(
+        "old value", max_digits=16, decimal_places=2, null=True, blank=True
+    )
+    starts_at = models.DateTimeField(default=timezone.now)
+    ends_at = models.DateTimeField(null=True, blank=True)
+    recorded_at = models.DateTimeField(default=timezone.now)
+
+    class Meta:
+        ordering = ["-seq"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["listing", "seq"],
+                name="unique_promo_listing_seq",
+            ),
+            models.CheckConstraint(condition=models.Q(seq__gte=1), name="promo_seq_gte_1"),
+            models.CheckConstraint(
+                condition=models.Q(value_uzs__gte=0),
+                name="promo_value_non_negative",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(old_value_uzs__isnull=True) | models.Q(old_value_uzs__gte=0),
+                name="promo_old_value_non_negative",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(ends_at__isnull=True)
+                | models.Q(ends_at__gt=models.F("starts_at")),
+                name="promo_ends_after_starts",
             ),
         ]
 
