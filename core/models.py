@@ -161,3 +161,30 @@ class Listing(models.Model):
             
             self.latest_promo_seq = seq
             self.save(update_fields=["latest_promo_seq", "updated_at"])
+
+
+class Price(models.Model):
+    # CASCADE is used here because if a listing is deleted, we want to delete all its prices as well.
+    listing = models.ForeignKey(Listing, on_delete=models.CASCADE, related_name="prices")
+    seq = models.PositiveIntegerField()
+    value_uzs = models.DecimalField("value", max_digits=16, decimal_places=2)
+    recorded_at = models.DateTimeField(default=timezone.now)
+
+    class Meta:
+        # `-seq` gives us decreasing order, so the latest price will be the first one.
+        ordering = ["-seq"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["listing", "seq"],
+                name="unique_price_listing_seq",
+            ),
+            # We want to ensure that the sequence number is always greater than or equal to 1 (__gte=1), and that the price value is non-negative.
+            models.CheckConstraint(condition=models.Q(seq__gte=1), name="price_seq_gte_1"),
+            models.CheckConstraint(
+                condition=models.Q(value_uzs__gte=0),
+                name="price_value_non_negative",
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.value_uzs} (#{self.seq})"
