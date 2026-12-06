@@ -52,6 +52,7 @@ class Brand(models.Model):
 
 class Product(models.Model):
     name = models.CharField("name", max_length=200)
+    size = models.DecimalField(max_digits=16, decimal_places=3)
     unit = models.CharField("unit", max_length=8, choices=Unit.choices)
     category = models.ForeignKey(
         Category,
@@ -72,8 +73,15 @@ class Product(models.Model):
         ordering = ["name"]
         constraints = [
             models.UniqueConstraint(
-                fields=["name", "brand"],
-                name="uniq_product_name_brand",
+                fields=["name", "brand", "unit", "size"],
+                condition=models.Q(brand__isnull=False),
+                name="uniq_product_name_branded",
+            ),
+            # in case of unbranded products, we use a different constraint:
+            models.UniqueConstraint(
+                fields=["name", "unit", "size"],
+                condition=models.Q(brand__isnull=True),
+                name="uniq_product_name_unbranded",
             ),
         ]
 
