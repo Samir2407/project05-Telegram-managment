@@ -8,7 +8,7 @@
 
 # from django.core.validators import MinValueValidator
 from django.db import models, transaction
-# from django.db.models import F, Q
+from django.db.models import F, Q
 from django.utils import timezone
 
 
@@ -74,13 +74,13 @@ class Product(models.Model):
         constraints = [
             models.UniqueConstraint(
                 fields=["name", "brand", "unit", "size"],
-                condition=models.Q(brand__isnull=False),
+                condition=Q(brand__isnull=False),
                 name="uniq_product_name_branded",
             ),
             # in case of unbranded products, we use a different constraint:
             models.UniqueConstraint(
                 fields=["name", "unit", "size"],
-                condition=models.Q(brand__isnull=True),
+                condition=Q(brand__isnull=True),
                 name="uniq_product_name_unbranded",
             ),
         ]
@@ -179,9 +179,9 @@ class Price(models.Model):
                 name="unique_price_listing_seq",
             ),
             # We want to ensure that the sequence number is always greater than or equal to 1 (__gte=1), and that the price value is non-negative.
-            models.CheckConstraint(condition=models.Q(seq__gte=1), name="price_seq_gte_1"),
+            models.CheckConstraint(condition=Q(seq__gte=1), name="price_seq_gte_1"),
             models.CheckConstraint(
-                condition=models.Q(value_uzs__gte=0),
+                condition=Q(value_uzs__gte=0),
                 name="price_value_non_negative",
             ),
         ]
@@ -208,18 +208,18 @@ class Promo(models.Model):
                 fields=["listing", "seq"],
                 name="unique_promo_listing_seq",
             ),
-            models.CheckConstraint(condition=models.Q(seq__gte=1), name="promo_seq_gte_1"),
+            models.CheckConstraint(condition=Q(seq__gte=1), name="promo_seq_gte_1"),
             models.CheckConstraint(
-                condition=models.Q(value_uzs__gte=0),
+                condition=Q(value_uzs__gte=0),
                 name="promo_value_non_negative",
             ),
             models.CheckConstraint(
-                condition=models.Q(old_value_uzs__isnull=True) | models.Q(old_value_uzs__gte=0),
+                condition=Q(old_value_uzs__isnull=True) | Q(old_value_uzs__gte=0),
                 name="promo_old_value_non_negative",
             ),
             models.CheckConstraint(
-                condition=models.Q(ends_at__isnull=True)
-                | models.Q(ends_at__gt=models.F("starts_at")),
+                condition=Q(ends_at__isnull=True)
+                | Q(ends_at__gt=F("starts_at")),
                 name="promo_ends_after_starts",
             ),
         ]
