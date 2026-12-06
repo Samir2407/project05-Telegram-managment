@@ -103,3 +103,27 @@ class Store(models.Model):
 
     def __str__(self):
         return self.name
+
+
+class Listing(models.Model):
+    product = models.ForeignKey(Product, on_delete=models.PROTECT, related_name="listings")
+    store = models.ForeignKey(Store, on_delete=models.PROTECT, related_name="listings")
+
+    # pointers (integers) to the latest price and promo rows
+    # editable=False means they won't show up in the admin form
+    latest_price_seq = models.PositiveIntegerField(null=True, blank=True, editable=False)
+    latest_promo_seq = models.PositiveIntegerField(null=True, blank=True, editable=False)
+
+    is_active = models.BooleanField("is active", default=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["product", "store"],
+                name="unique_listing_product_store",
+            ),
+        ]
+
+    def __str__(self):
+        return self.product.name + " from " + self.store.name
