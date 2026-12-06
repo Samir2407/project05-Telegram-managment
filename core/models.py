@@ -130,7 +130,7 @@ class Listing(models.Model):
 
     # Record a new price for this listing, and update the pointer to the latest price.
     def record_price(self, value):
-        # We use a transaction.atomic() block to ensure safety: it will apply all changes or none, and it will lock the row for this listing so that no other process can change it until we finish.
+        # We use a transaction.atomic() to ensure safety: it will apply all changes or none
         with transaction.atomic():
             # Re-read the pointer
             self.refresh_from_db(fields=["latest_price_seq"])
