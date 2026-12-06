@@ -137,7 +137,7 @@ class Listing(models.Model):
             # None -> 1; otherwise the next number.
             seq = (self.latest_price_seq or 0) + 1
             
-            new_price = Price(listing=self, seq=seq, value=value)  
+            new_price = Price(listing=self, seq=seq, value_uzs=value)  
             new_price.save()
             
             self.latest_price_seq = seq
