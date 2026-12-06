@@ -9,7 +9,7 @@
 # from django.core.validators import MinValueValidator
 from django.db import models, transaction
 # from django.db.models import F, Q
-# from django.utils import timezone
+from django.utils import timezone
 
 
 class City(models.Model):
