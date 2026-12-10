@@ -8,132 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#09090c;--p:#131318;--p2:#1b1b22;--ln:#25252d;--tx:#f4f4f8;--mu:#8b8b9a;--blue:#6f8dff;--org:#ff9d78;--yel:#ffd96b;--grn:#7ee6a6;--red:#ff6b7a;--vio:#c7a0ff;--pnk:#ff8fc0;--r:22px;color-scheme:dark;box-sizing:border-box}
-*{box-sizing:border-box;margin:0;scrollbar-width:thin;scrollbar-color:var(--ln) transparent}
-html,body{height:100%;overflow:hidden}
-body{background:var(--bg);color:var(--tx);font:500 13.5px/1.45 Manrope,system-ui,sans-serif}
-button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
-:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.app{height:100dvh;display:grid;grid-template-columns:224px minmax(0,1fr);gap:14px;padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(14px + env(safe-area-inset-bottom,0px))}
-.side{background:var(--p);border:1px solid var(--ln);border-radius:26px;padding:18px 14px;display:flex;flex-direction:column;gap:4px;min-height:0}
-.logo{display:flex;align-items:center;gap:11px;padding:4px 8px 20px;font-weight:800;font-size:17px;letter-spacing:-.02em}
-.logo i{width:36px;height:36px;border-radius:12px;background:var(--blue);display:grid;place-items:center;color:#fff}
-.nav{display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:14px;color:var(--mu);font-weight:600;width:100%;text-align:left;transition:background .2s,color .2s}
-.nav:hover{background:var(--p2);color:var(--tx)}
-.nav.on{background:var(--tx);color:#0b0b10}
-.nav b{margin-left:auto;font-size:11.5px;background:var(--p2);color:var(--mu);padding:1px 8px;border-radius:99px}
-.nav.on b{background:#0001;color:#0b0b10}
-.fill{flex:1}
-.chan{background:linear-gradient(150deg,#2a3a8f,#4a63e0);border-radius:18px;padding:16px;margin:0 0 8px}
-.chan small{opacity:.75;display:block}.chan b{font-size:22px;font-weight:800;letter-spacing:-.02em}
-.main{display:grid;grid-template-rows:auto minmax(0,1fr);gap:14px;min-width:0;min-height:0}
-.top{display:flex;gap:10px;align-items:center}
-.search{flex:1;max-width:380px;display:flex;gap:10px;align-items:center;background:var(--p);border:1px solid var(--ln);border-radius:14px;padding:11px 14px;color:var(--mu)}
-.search input{all:unset;flex:1;color:var(--tx)}
-.ic{width:42px;height:42px;border-radius:14px;background:var(--p);border:1px solid var(--ln);display:grid;place-items:center;position:relative;color:var(--mu)}
-.ic.nt::after{content:"";position:absolute;top:10px;right:11px;width:8px;height:8px;border-radius:50%;background:var(--red);border:2px solid var(--p)}
-.chip{padding:11px 15px;border-radius:14px;background:var(--p);border:1px solid var(--ln);color:var(--mu);font-weight:600}
-.av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--org),var(--pnk));display:grid;place-items:center;font-weight:800;color:#2a1018}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:14px;background:var(--blue);color:#0a1033;font-weight:700;transition:transform .15s,filter .2s;white-space:nowrap}
-.btn:hover{transform:translateY(-1px);filter:brightness(1.1)}
-.btn.g{background:var(--p2);color:var(--tx)}
-.view{display:none;gap:14px;min-height:0}
-.view.on{display:grid}
-.c{background:var(--p);border:1px solid var(--ln);border-radius:var(--r);padding:18px;min-height:0;min-width:0;display:flex;flex-direction:column}
-.ch{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
-.ch h3{font-size:16px;font-weight:700;letter-spacing:-.01em}.ch small{color:var(--mu);font-weight:500;margin-left:8px}
-.pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent)}
-#dash{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto minmax(0,1.1fr) minmax(0,1fr)}
-.st{grid-column:span 3;justify-content:space-between;gap:12px;position:relative}
-.st .v{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1}
-.st .l{color:var(--mu)}
-.st .go{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;background:var(--p2);display:grid;place-items:center;color:var(--mu)}
-.st.w{background:#f2f1ff;color:#0b0b10;border-color:#f2f1ff}.st.w .l{color:#5b5b70}.st.w .go{background:var(--blue);color:#fff}
-.d{font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;margin-left:8px;vertical-align:middle}
-.d.u{background:#7ee6a62b;color:var(--grn)}.d.n{background:#ff6b7a2b;color:var(--red)}.st.w .d.u{background:#16a34a22;color:#15803d}
-.bars{flex:1;display:flex;gap:16px;align-items:flex-end;margin-bottom:24px;background:repeating-linear-gradient(to top,transparent 0 calc(25% - 1px),var(--ln) calc(25% - 1px) 25%);min-height:0}
-.b{flex:1;height:100%;display:flex;align-items:flex-end;position:relative}
-.b i{width:100%;height:var(--h);border-radius:12px 12px 4px 4px;background:var(--blue);opacity:.55;transform-origin:bottom;transition:opacity .2s}
-.b:hover i,.b.t i{opacity:1}
-.b span{position:absolute;bottom:-24px;width:100%;text-align:center;color:var(--mu);font-size:12px}
-.b em{position:absolute;bottom:calc(var(--h) + 8px);left:50%;transform:translateX(-50%);background:var(--tx);color:#0b0b10;font:800 12px Manrope;padding:3px 9px;border-radius:8px;opacity:0;font-style:normal;transition:.2s;pointer-events:none}
-.b.t em,.b:hover em{opacity:1}
-.view.on .b i{animation:gr .8s cubic-bezier(.2,.8,.2,1) both}
-@keyframes gr{from{transform:scaleY(0)}}
-.dw{flex:1;min-height:0;display:flex;align-items:center;gap:24px}
-.donut{height:100%;max-height:100%;aspect-ratio:1;border-radius:50%;flex:none;background:conic-gradient(var(--yel) 0 31%,var(--blue) 0 55%,var(--grn) 0 73%,var(--org) 0 85%,var(--vio) 0 93%,var(--pnk) 0 100%);-webkit-mask:radial-gradient(circle,transparent 57%,#000 58%);mask:radial-gradient(circle,transparent 57%,#000 58%);animation:sp 1s cubic-bezier(.2,.8,.2,1) both}
-@keyframes sp{from{transform:rotate(-90deg) scale(.9);opacity:0}}
-.lg{flex:1;display:flex;flex-direction:column;gap:7px}
-.lg div{display:flex;align-items:center;gap:9px;color:var(--mu)}.lg i{width:10px;height:10px;border-radius:50%;background:var(--c)}.lg b{margin-left:auto;color:var(--tx)}
-.list{flex:1;min-height:0;overflow:auto;margin:0 -6px;padding:0 6px}
-.row{display:grid;grid-template-columns:96px minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--ln)}
-.row:first-child{border-top:0}
-.row b{display:block}.row small{color:var(--mu)}
-.row .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--c);display:inline-block;margin-right:7px}
-.tiles{grid-column:span 5;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:14px;min-height:0}
-.tile{border-radius:var(--r);padding:16px;color:#0c0c12;display:flex;flex-direction:column;justify-content:space-between;text-align:left;background:var(--c);position:relative;overflow:hidden;transition:transform .2s}
-.tile:hover{transform:translateY(-3px)}
-.tile::after{content:"";position:absolute;right:-30px;bottom:-40px;width:120px;height:120px;border-radius:50%;background:#fff3}
-.tile .o{width:36px;height:36px;border-radius:12px;background:#0c0c1218;display:grid;place-items:center}
-.tile b{font-size:16px;font-weight:800;letter-spacing:-.01em;display:block}.tile span{opacity:.7;font-weight:600;font-size:12.5px}
-/* product */
-#prod{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto auto minmax(0,1fr)}
-.ph{grid-column:1/-1;display:flex;align-items:center;gap:16px}
-.ph .tile{all:unset}
-.pic{width:56px;height:56px;border-radius:18px;background:var(--yel);color:#2a2000;display:grid;place-items:center}.pic svg{width:26px;height:26px}
-.ph h1{font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.1}.ph p{color:var(--mu)}
-.ph .fill{flex:1}
-.seg{display:inline-flex;background:var(--p2);border-radius:12px;padding:3px}
-.seg button{padding:6px 13px;border-radius:9px;color:var(--mu);font-weight:600;font-size:12.5px;transition:.2s}
-.seg .on{background:var(--tx);color:#0b0b10}
-.ms{grid-column:span 3;gap:8px}.ms .v{font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
-.chart{flex:1;min-height:0;position:relative}
-.chart svg{position:absolute;inset:0;width:100%;height:100%;stroke-width:3}
-.chart text{fill:var(--mu);font:500 11.5px Manrope;stroke:none}
-.tip{position:absolute;pointer-events:none;background:#fff;color:#0b0b10;border-radius:12px;padding:9px 12px;font-weight:700;font-size:12.5px;opacity:0;transition:opacity .15s;min-width:140px;box-shadow:0 10px 30px #0008}
-.tip div{display:flex;justify-content:space-between;gap:14px;font-weight:600}.tip i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
-.lgd{display:flex;gap:8px}.lgd button{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;border:1px solid var(--ln);color:var(--mu);font-weight:600;font-size:12.5px;transition:.2s}
-.lgd i{width:9px;height:9px;border-radius:50%;background:var(--c)}.lgd .on{color:var(--tx);border-color:var(--c)}
-.pr{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:12px 14px;border-radius:16px;background:var(--p2);border:1px solid transparent;margin-bottom:8px}
-.pr b{font-weight:700}.pr .p{font-weight:800;font-size:16px;text-align:right}.pr small{color:var(--mu)}
-.pr.best{border-color:var(--grn);background:linear-gradient(90deg,#7ee6a61c,var(--p2))}.pr.best .p{color:var(--grn)}
-.pr.no{opacity:.55;border:1px dashed var(--ln);background:none}
-/* posts */
-#posts{grid-template-columns:300px minmax(0,1fr)}
-.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
-.tabs button{padding:6px 12px;border-radius:99px;background:var(--p2);color:var(--mu);font-weight:600;font-size:12.5px}.tabs .on{background:var(--tx);color:#0b0b10}
-.q{display:block;width:100%;text-align:left;padding:12px;border-radius:16px;border:1px solid transparent;margin-bottom:6px;transition:.2s}
-.q:hover{background:var(--p2)}.q.on{background:var(--p2);border-color:var(--blue)}
-.q b{display:block;font-weight:700;line-height:1.3;margin-bottom:6px}.q small{color:var(--mu)}
-.lab{font-weight:700;margin:0 0 8px;display:flex;justify-content:space-between}.lab small{color:var(--mu);font-weight:500}
-.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
-.o{padding:7px 13px;border-radius:12px;background:var(--p2);color:var(--mu);font-weight:600;border:1px solid transparent;transition:.2s}
-.o:hover{color:var(--tx)}.o.on{color:#0c0c12;background:var(--c,var(--tx))}
-textarea{flex:1;min-height:90px;resize:none;background:var(--p2);border:1px solid var(--ln);border-radius:16px;color:var(--tx);font:500 14px/1.6 Manrope;padding:14px;margin-bottom:14px}
-textarea:focus{outline:0;border-color:var(--blue)}
-.f3{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
-.fld{display:flex;align-items:center;gap:9px;background:var(--p2);border:1px solid var(--ln);border-radius:14px;padding:10px 13px;font-weight:600;color:var(--tx)}.fld svg{color:var(--mu)}
-.tg{margin-left:auto;width:42px;height:24px;border-radius:99px;background:var(--ln);position:relative;transition:.25s;flex:none}
-.tg::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.25s cubic-bezier(.3,1.5,.5,1)}.tg.on{background:var(--grn)}.tg.on::after{left:21px}
-.acts{display:flex;gap:10px;padding-top:14px;border-top:1px solid var(--ln)}.acts .fill{flex:1}
-.ph2{flex:1;min-height:0;overflow:auto;background:#0b121a;border-radius:20px;padding:12px;background-image:radial-gradient(circle at 0 0,#1c3a5a55,transparent 60%)}
-.bub{background:#182533;color:#e9f0f7;border-radius:6px 16px 16px 16px;overflow:hidden;box-shadow:0 2px 0 #0005}
-.bub .im{height:120px;background:linear-gradient(135deg,var(--yel),var(--org) 60%,var(--pnk))}
-.bub .tx{padding:10px 13px 4px;font-size:13.5px;line-height:1.5}.bub p{margin-bottom:8px}.bub a{color:#6ab3f3}
-.bub .mt{display:flex;justify-content:space-between;padding:0 13px 8px;color:#6d8499;font-size:12px}
-.cm{margin-top:5px;background:#182533;border-radius:6px 6px 16px 16px;padding:9px 13px;color:#6ab3f3;display:flex;justify-content:space-between;transition:.3s;overflow:hidden;max-height:40px}
-.cm.h{opacity:0;max-height:0;padding:0 13px;margin:0}
-.mt2{height:6px;border-radius:9px;background:var(--p2);overflow:hidden;margin-top:12px}.mt2 i{display:block;height:100%;background:var(--grn);transition:.2s}
-.empty{grid-column:1/-1;display:grid;place-items:center;text-align:center;border:1px dashed var(--ln);border-radius:28px;color:var(--mu)}
-.empty h2{color:var(--tx);font-size:22px;margin:12px 0 4px;letter-spacing:-.02em}
-.split{flex:1;min-height:0;display:flex}.pane{display:none;flex:1;min-width:0;min-height:0;flex-direction:column}.split[data-tab=edit] .ed,.split[data-tab=pv] .pvw{display:flex}.ed{overflow:auto}.pvw .ph2{flex:1}.ed textarea{flex:1 0 110px}
-@media(min-width:1500px){.split{gap:20px}.pane{display:flex!important}.pvw{flex:none;width:340px}#ptabs{display:none}}
-@media(max-width:900px){html,body{overflow:auto}.app{display:block;height:auto}.side{flex-direction:row;overflow-x:auto;margin-bottom:14px}.chan,.logo,.fill{display:none}.main{display:block}.view.on{display:block}.view>*{margin-bottom:14px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <div class="app">
@@ -152,7 +27,7 @@ textarea:focus{outline:0;border-color:var(--blue)}
 <div class="main">
   <header class="top">
     <label class="search"><i data-i="search"></i><input placeholder="Search products, stores, posts"></label>
-    <span class="fill" style="flex:1"></span>
+    <span class="fill"></span>
     <span class="chip">Wed, 9 Dec 2026</span>
     <button class="ic nt" aria-label="Notifications"><i data-i="bell"></i></button>
     <button class="btn" data-s="posts"><i data-i="plus"></i>New post</button>
@@ -164,37 +39,37 @@ textarea:focus{outline:0;border-color:var(--blue)}
     <div class="c st"><span class="l">Products</span><div class="v">1,240<span class="d u">+32</span></div><span class="l">new this month</span><span class="go"><i data-i="arrow"></i></span></div>
     <div class="c st"><span class="l">Stores</span><div class="v">48<span class="d u">+2</span></div><span class="l">across 5 cities</span><span class="go"><i data-i="arrow"></i></span></div>
     <div class="c st"><span class="l">Active promotions</span><div class="v">67<span class="d n">9 ending</span></div><span class="l">within 48 hours</span><span class="go"><i data-i="arrow"></i></span></div>
-    <div class="c" style="grid-column:span 7"><div class="ch"><h3>Price entries<small>this week</small></h3><div class="seg"><button class="on">Week</button><button>Month</button></div></div>
+    <div class="c span-7"><div class="ch"><h3>Price entries<small>this week</small></h3><div class="seg"><button class="on">Week</button><button>Month</button></div></div>
       <div class="bars" id="bars"></div></div>
-    <div class="c" style="grid-column:span 5"><div class="ch"><h3>Posts by rubric<small>last 30 days</small></h3></div>
+    <div class="c span-5"><div class="ch"><h3>Posts by rubric<small>last 30 days</small></h3></div>
       <div class="dw"><div class="donut"></div><div class="lg" id="lg"></div></div></div>
-    <div class="c" style="grid-column:span 7"><div class="ch"><h3>Up next<small>needs attention first</small></h3><button class="btn g" data-s="posts">Open posts</button></div><div class="list" id="up"></div></div>
+    <div class="c span-7"><div class="ch"><h3>Up next<small>needs attention first</small></h3><button class="btn g" data-s="posts">Open posts</button></div><div class="list" id="up"></div></div>
     <div class="tiles">
-      <button class="tile" style="--c:var(--blue)" data-s="posts"><div class="o"><i data-i="pct"></i></div><div><b>Promotions post</b><span>From active deals</span></div></button>
-      <button class="tile" style="--c:var(--org)" data-s="posts"><div class="o"><i data-i="trend"></i></div><div><b>Price post</b><span>One product, all stores</span></div></button>
-      <button class="tile" style="--c:var(--yel)" data-s="posts"><div class="o"><i data-i="basket"></i></div><div><b>Basket ranking</b><span>Cheapest store</span></div></button>
-      <button class="tile" style="--c:var(--grn)" data-s="posts"><div class="o"><i data-i="spark"></i></div><div><b>New store</b><span>Opening announcement</span></div></button>
+      <button class="tile promo" data-s="posts"><div class="o"><i data-i="pct"></i></div><div><b>Promotions post</b><span>From active deals</span></div></button>
+      <button class="tile price" data-s="posts"><div class="o"><i data-i="trend"></i></div><div><b>Price post</b><span>One product, all stores</span></div></button>
+      <button class="tile basket" data-s="posts"><div class="o"><i data-i="basket"></i></div><div><b>Basket ranking</b><span>Cheapest store</span></div></button>
+      <button class="tile store" data-s="posts"><div class="o"><i data-i="spark"></i></div><div><b>New store</b><span>Opening announcement</span></div></button>
     </div>
   </section>
 
   <section class="view" id="prod">
     <div class="ph"><div class="pic"><i data-i="box"></i></div><div><p>Products / Groceries</p><h1>White sugar, 1 kg</h1></div><span class="fill"></span><button class="btn g">Edit product</button><button class="btn" data-s="posts"><i data-i="send"></i>Create price post</button></div>
-    <div class="c ms"><span style="color:var(--mu)">Lowest price</span><div class="v" style="color:var(--grn)">10,400</div><span style="color:var(--mu)">UZS · Korzinka, Kokand</span></div>
-    <div class="c ms"><span style="color:var(--mu)">Average</span><div class="v">10,950</div><span style="color:var(--mu)">UZS across 3 stores</span></div>
-    <div class="c ms"><span style="color:var(--mu)">30-day change</span><div class="v">−3.7%<span class="d u">cheaper</span></div><span style="color:var(--mu)">at the cheapest store</span></div>
-    <div class="c ms"><span style="color:var(--mu)">Availability</span><div class="v">3 / 4</div><span style="color:var(--mu)">stores stock it</span></div>
-    <div class="c" style="grid-column:span 8"><div class="ch"><h3>Price history<small>UZS per kg</small></h3><div class="lgd" id="lgd"></div><div class="seg"><button>7d</button><button class="on">30d</button><button>90d</button></div></div><div class="chart" id="chart"></div></div>
-    <div class="c" style="grid-column:span 4"><div class="ch"><h3>Current prices</h3><small style="margin:0;color:var(--mu)">Updated today</small></div><div class="list">
-      <div class="pr best"><b>Korzinka · Kokand</b><span class="p">10,400</span><small>Cheapest</small><small style="text-align:right">9 Dec</small></div>
-      <div class="pr"><b>Makro · Fergana</b><span class="p">10,900</span><small><span class="pill" style="--c:var(--yel)">Promo −5%</span></small><small style="text-align:right">+500 vs cheapest</small></div>
-      <div class="pr"><b>Havas · Andijan</b><span class="p">11,500</span><small>Regular price</small><small style="text-align:right">+1,100 vs cheapest</small></div>
+    <div class="c ms"><span class="l">Lowest price</span><div class="v best">10,400</div><span class="l">UZS · Korzinka, Kokand</span></div>
+    <div class="c ms"><span class="l">Average</span><div class="v">10,950</div><span class="l">UZS across 3 stores</span></div>
+    <div class="c ms"><span class="l">30-day change</span><div class="v">−3.7%<span class="d u">cheaper</span></div><span class="l">at the cheapest store</span></div>
+    <div class="c ms"><span class="l">Availability</span><div class="v">3 / 4</div><span class="l">stores stock it</span></div>
+    <div class="c span-8"><div class="ch"><h3>Price history<small>UZS per kg</small></h3><div class="lgd" id="lgd"></div><div class="seg"><button>7d</button><button class="on">30d</button><button>90d</button></div></div><div class="chart" id="chart"></div></div>
+    <div class="c span-4"><div class="ch"><h3>Current prices</h3><small class="meta">Updated today</small></div><div class="list">
+      <div class="pr best"><b>Korzinka · Kokand</b><span class="p">10,400</span><small>Cheapest</small><small class="r">9 Dec</small></div>
+      <div class="pr"><b>Makro · Fergana</b><span class="p">10,900</span><small><span class="pill promo">Promo −5%</span></small><small class="r">+500 vs cheapest</small></div>
+      <div class="pr"><b>Havas · Andijan</b><span class="p">11,500</span><small>Regular price</small><small class="r">+1,100 vs cheapest</small></div>
       <div class="pr no"><b>Oqbilol · Margilan</b><span class="p">—</span><small>Not available at this store</small></div></div></div>
   </section>
 
   <section class="view" id="posts">
-    <div class="c"><div class="ch"><h3>Posts</h3><button class="ic" style="width:34px;height:34px;border-radius:11px" aria-label="New"><i data-i="plus"></i></button></div>
+    <div class="c"><div class="ch"><h3>Posts</h3><button class="ic sm" aria-label="New"><i data-i="plus"></i></button></div>
       <div class="tabs"><button class="on">All</button><button>Drafts</button><button>Scheduled</button><button>Failed</button></div><div class="list" id="qs"></div></div>
-    <div class="c"><div class="ch"><div class="seg" id="ptabs"><button class="on" data-p="edit">Edit</button><button data-p="pv">Telegram preview</button></div><span class="pill" style="--c:var(--org)">Scheduled · 10 Dec 09:00</span></div><div class="split" data-tab="edit"><div class="pane ed">
+    <div class="c"><div class="ch"><div class="seg" id="ptabs"><button class="on" data-p="edit">Edit</button><button data-p="pv">Telegram preview</button></div><span class="pill sched">Scheduled · 10 Dec 09:00</span></div><div class="split" data-tab="edit"><div class="pane ed">
       <div class="lab">Rubric</div><div class="chips" id="rub"></div>
       <div class="lab">Cities<small>hashtags added automatically</small></div><div class="chips" id="city"></div>
       <div class="lab">Text<small id="cnt"></small></div>
@@ -208,7 +83,7 @@ textarea:focus{outline:0;border-color:var(--blue)}
 
 Difference: 10,900 UZS</textarea>
       <div class="f3"><div class="fld"><i data-i="cal"></i>10 Dec 2026</div><div class="fld"><i data-i="clock"></i>09:00</div><div class="fld"><i data-i="chat"></i>Comments<button class="tg on" id="tg" aria-label="Comments"></button></div></div>
-      </div><div class="pane pvw"><div class="ph2"><div class="bub"><div class="im"></div><div class="tx" id="pv"></div><div class="mt"><span>edited</span><span>09:00</span></div></div><div class="cm" id="cm"><span>Leave a comment</span><span>›</span></div></div><div class="mt2"><i id="mt"></i></div><p style="color:var(--mu);margin-top:8px;font-size:12.5px">Photo caption limit is 1,024 characters.</p></div></div>
+      </div><div class="pane pvw"><div class="ph2"><div class="bub"><div class="im"></div><div class="tx" id="pv"></div><div class="mt"><span>edited</span><span>09:00</span></div></div><div class="cm" id="cm"><span>Leave a comment</span><span>›</span></div></div><div class="mt2"><i id="mt"></i></div><p class="hint">Photo caption limit is 1,024 characters.</p></div></div>
       <div class="acts"><button class="btn g">Send test to me</button><span class="fill"></span><button class="btn g">Save draft</button><button class="btn"><i data-i="check"></i>Schedule</button></div></div>
   </section>
 
@@ -222,10 +97,10 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const R={Promotions:'#ffd96b',Prices:'#6f8dff',Basket:'#7ee6a6',Review:'#ff9d78','Life hack':'#c7a0ff',News:'#ff8fc0'},SC={scheduled:'#ff9d78',draft:'#6f8dff',failed:'#ff6b7a',published:'#7ee6a6'};
 const P=[['Dairy products −20% at Korzinka','Promotions','Kokand','Today 12:00','scheduled'],['Where is the weekly basket cheapest in Kokand?','Basket','Kokand','Today 15:30','scheduled'],['New Havas store opened in Andijan','News','Andijan','Today 19:00','scheduled'],['Flour prices in Margilan','Prices','Margilan','Failed 08:00','failed'],['Sugar prices across 4 stores','Prices','Namangan','Tomorrow 09:00','scheduled'],['5 ways to keep fresh herbs longer','Life hack','Fergana','No date','draft'],['Review: Sarbon cooking oil, 5 L','Review','Kokand','Yesterday','published']];
 const pill=(t,c)=>`<span class="pill" style="--c:${c}">${t}</span>`;
-$('#up').innerHTML=P.filter(p=>p[4]=='failed'||p[4]=='scheduled').map(p=>`<div class="row"><div><b>${p[3].split(' ').pop()}</b><small>${p[3].replace(/ ?[\d:]+$/,'')||'—'}</small></div><div class="t"><b class="t">${p[0]}</b><small>${p[2]}</small></div>${pill(p[1],R[p[1]])}<span style="font-weight:700;color:${SC[p[4]]}"><span class="dot" style="--c:${SC[p[4]]}"></span>${p[4]=='failed'?'Failed':'Scheduled'}</span></div>`).join('');
+$('#up').innerHTML=P.filter(p=>p[4]=='failed'||p[4]=='scheduled').map(p=>`<div class="row"><div><b>${p[3].split(' ').pop()}</b><small>${p[3].replace(/ ?[\d:]+$/,'')||'—'}</small></div><div class="t"><b class="t">${p[0]}</b><small>${p[2]}</small></div>${pill(p[1],R[p[1]])}<span class="row-status" style="--c:${SC[p[4]]}"><span class="dot" style="--c:${SC[p[4]]}"></span>${p[4]=='failed'?'Failed':'Scheduled'}</span></div>`).join('');
 $('#qs').innerHTML=P.map((p,i)=>`<button class="q${i==1?' on':''}"><b>${p[0]}</b><small><span class="dot" style="--c:${SC[p[4]]}"></span>${p[3]} · ${p[2]}</small></button>`).join('');
 const bars=[['Mon',45,96],['Tue',70,150],['Wed',55,118],['Thu',100,214],['Fri',62,132],['Sat',22,48],['Sun',14,30]];
-$('#bars').innerHTML=bars.map((b,i)=>`<div class="b${i==3?' t':''}" style="--h:${b[1]}%"><em>${b[2]}</em><i style="animation-delay:${i*.05}s"></i><span>${b[0]}</span></div>`).join('');
+$('#bars').innerHTML=bars.map((b,i)=>`<div class="b${i==3?' t':''}" style="--h:${b[1]}%"><em>${b[2]}</em><i style="--d:${i*.05}s"></i><span>${b[0]}</span></div>`).join('');
 const L=[['Promotions',31],['Prices',24],['Basket',18],['Review',12],['Life hack',8],['News',7]];
 const lc=['#ffd96b','#6f8dff','#7ee6a6','#ff9d78','#c7a0ff','#ff8fc0'];
 $('#lg').innerHTML=L.map((l,i)=>`<div><i style="--c:${lc[i]}"></i>${l[0]}<b>${l[1]}%</b></div>`).join('');
@@ -237,7 +112,7 @@ function pv(){
   const e=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
   $('#pv').innerHTML=e(t).split(/\n\n/).map((p,i)=>'<p>'+(i?p:'<b>'+p+'</b>').replace(/\n/g,'<br>')+'</p>').join('')+'<p>'+h.map(x=>'<a>'+x+'</a>').join(' ')+'</p>';
   const n=t.length+h.join(' ').length;$('#cnt').textContent=n+' / 1,024';
-  $('#mt').style.width=Math.min(100,n/10.24)+'%';$('#mt').style.background=n>1024?'#ff6b7a':n>900?'#ffd96b':'#7ee6a6';
+  $('#mt').style.width=Math.min(100,n/10.24)+'%';$('#mt').className=n>1024?'over':n>900?'warn':'';
 }
 $('#txt').oninput=pv;pv();
 const S=[{n:'Korzinka',c:'#7ee6a6',d:[10800,10900,10850,10700,10600,10650,10500,10450,10400,10400]},{n:'Makro',c:'#6f8dff',d:[11200,11400,11350,11300,11250,11150,11050,11100,10900,10900]},{n:'Havas',c:'#ffd96b',d:[11800,11900,11850,11800,11700,11700,11600,11650,11500,11500]}],off=new Set(),X=['10 Nov','13 Nov','16 Nov','19 Nov','22 Nov','25 Nov','28 Nov','2 Dec','5 Dec','9 Dec'];
@@ -247,23 +122,22 @@ function draw(){
   const W=ch.clientWidth,H=ch.clientHeight;if(W<50)return;
   const l=48,r=14,t=10,b=28,x=i=>l+i*(W-l-r)/9,y=v=>t+(12000-v)/2000*(H-t-b);
   const sm=d=>d.map((v,i)=>i?`C${x(i-.5)} ${y(d[i-1])} ${x(i-.5)} ${y(v)} ${x(i)} ${y(v)}`:`M${x(0)} ${y(v)}`).join('');
-  let s=`<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ee6a6" stop-opacity=".28"/><stop offset="1" stop-color="#7ee6a6" stop-opacity="0"/></linearGradient></defs>`;
-  [10000,10500,11000,11500,12000].forEach(v=>s+=`<path d="M${l} ${y(v)}H${W-r}" stroke="#25252d" stroke-dasharray="2 6" stroke-width="1"/><text x="0" y="${y(v)+4}">${(v/1000).toFixed(1)}k</text>`);
+  let s=`<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop class="area-top" offset="0"/><stop class="area-bottom" offset="1"/></linearGradient></defs>`;
+  [10000,10500,11000,11500,12000].forEach(v=>s+=`<path class="grid" d="M${l} ${y(v)}H${W-r}"/><text x="0" y="${y(v)+4}">${(v/1000).toFixed(1)}k</text>`);
   [0,3,6,9].forEach(i=>s+=`<text x="${x(i)}" y="${H-6}" text-anchor="${i?i==9?'end':'middle':'start'}">${X[i]}</text>`);
   if(!off.has(0))s+=`<path d="${sm(S[0].d)}V${y(10000)}H${x(0)}Z" fill="url(#g)" stroke="none"/>`;
-  S.forEach((q,i)=>{if(!off.has(i))s+=`<path d="${sm(q.d)}" fill="none" stroke="${q.c}" stroke-linecap="round" ${anim?'pathLength="1" stroke-dasharray="1" style="animation:dr 1.1s ease forwards"':''}/>`});
-  s+=`<line id="vl" y1="${t}" y2="${H-b}" stroke="#8b8b9a" stroke-dasharray="3 4" opacity="0"/><g id="pts"></g>`;
+  S.forEach((q,i)=>{if(!off.has(i))s+=`<path class="series${anim?' is-drawing':''}" d="${sm(q.d)}" stroke="${q.c}"${anim?' pathLength="1"':''}/>`});
+  s+=`<line class="guide" id="vl" y1="${t}" y2="${H-b}" opacity="0"/><g id="pts"></g>`;
   ch.innerHTML=`<svg>${s}</svg><div class="tip" id="tip"></div>`;
   const svg=ch.firstChild;
   svg.onmousemove=e=>{const px=e.clientX-svg.getBoundingClientRect().left,i=Math.max(0,Math.min(9,Math.round((px-l)/((W-l-r)/9))));
     $('#vl').setAttribute('x1',x(i));$('#vl').setAttribute('x2',x(i));$('#vl').setAttribute('opacity',1);
-    $('#pts').innerHTML=S.map((q,k)=>off.has(k)?'':`<circle cx="${x(i)}" cy="${y(q.d[i])}" r="5" fill="${q.c}" stroke="#131318" stroke-width="3"/>`).join('');
-    const tp=$('#tip');tp.innerHTML=`<b>${X[i]}</b>`+S.map((q,k)=>off.has(k)?'':`<div><span><i style="background:${q.c}"></i>${q.n}</span>${q.d[i].toLocaleString()}</div>`).join('');
+    $('#pts').innerHTML=S.map((q,k)=>off.has(k)?'':`<circle class="pt" cx="${x(i)}" cy="${y(q.d[i])}" r="5" fill="${q.c}"/>`).join('');
+    const tp=$('#tip');tp.innerHTML=`<b>${X[i]}</b>`+S.map((q,k)=>off.has(k)?'':`<div><span><i style="--c:${q.c}"></i>${q.n}</span>${q.d[i].toLocaleString()}</div>`).join('');
     tp.style.opacity=1;tp.style.left=Math.min(W-150,x(i)+14)+'px';tp.style.top='14px'};
   svg.onmouseleave=()=>{$('#vl').setAttribute('opacity',0);$('#pts').innerHTML='';$('#tip').style.opacity=0};
   anim=false;
 }
-const st=document.createElement('style');st.textContent='@keyframes dr{to{stroke-dashoffset:0}}.chart path[stroke-dasharray="1"]{stroke-dashoffset:1}';document.head.append(st);
 new ResizeObserver(draw).observe(ch);
 function go(id,t){
   $$('.view').forEach(v=>v.classList.toggle('on',v.id===id));
