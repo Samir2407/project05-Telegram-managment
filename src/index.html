@@ -13,7 +13,7 @@
 <body>
 <div class="app-shell">
 <aside class="sidebar">
-  <div class="brand"><i class="brand__mark"><svg viewBox="0 0 24 24"><path d="M4 18l5-7 4 4 7-9"/></svg></i>Valley Deals</div>
+  <div class="brand"><i class="brand__mark"><span data-icon="logo"></span></i>Valley Deals</div>
   <button class="nav-item is-active" data-section="dashboard"><i data-icon="grid"></i>Dashboard</button>
   <button class="nav-item" data-section="product"><i data-icon="box"></i>Products<b class="nav-badge">1,240</b></button>
   <button class="nav-item" data-section="posts"><i data-icon="send"></i>Posts<b class="nav-badge">7</b></button>
@@ -35,7 +35,7 @@
   <section class="view is-active" id="dashboard">
     <div class="card stat-card stat-card--highlight"><span class="metric-label">Channel audience</span><div class="metric-value">12,480<span class="metric-delta is-positive">+312</span></div><span class="metric-label">new this week</span><span class="stat-link"><i data-icon="arrow"></i></span></div>
     <div class="card stat-card"><span class="metric-label">Products</span><div class="metric-value">1,240<span class="metric-delta is-positive">+32</span></div><span class="metric-label">new this month</span><span class="stat-link"><i data-icon="arrow"></i></span></div>
-    <div class="card stat-card"><span class="metric-label">Stores</span><div class="metric-value">48<span class="metric-delta is-positive">+2</span></div><span class="metric-label">across 5 cities</span><span class="stat-link"><i data-icon="arrow"></i></span></div>
+    <div class="card stat-card"><span class="metric-label">Stores</span><div class="metric-value">48</div><span class="metric-label">across 5 cities</span><span class="stat-link"><i data-icon="arrow"></i></span></div>
     <div class="card stat-card"><span class="metric-label">Active promotions</span><div class="metric-value">67<span class="metric-delta is-negative">9 ending</span></div><span class="metric-label">within 48 hours</span><span class="stat-link"><i data-icon="arrow"></i></span></div>
     <div class="card span-7"><div class="card-header"><h3>Price entries</h3><div class="segmented-control"><button class="is-active">Week</button><button>Month</button></div></div>
       <div class="bar-chart" id="price-entry-bars"></div></div>
@@ -89,12 +89,13 @@ Difference: 10,900 UZS</textarea>
 </div>
 </div>
 <script>
-const ic={grid:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',box:'<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',send:'<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>',tag:'<path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1"/>',store:'<path d="M3 9l1.5-5h15L21 9M4 9v11h16V9M9 20v-6h6v6"/>',cart:'<path d="M3 4h2l2.5 11h11L21 7H6"/><circle cx="9" cy="19" r="1"/><circle cx="17" cy="19" r="1"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/>',bell:'<path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/>',arrow:'<path d="M7 17L17 7M8 7h9v9"/>',plus:'<path d="M12 5v14M5 12h14"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',chat:'<path d="M21 12a8 8 0 01-11.5 7.2L3 21l1.8-5.5A8 8 0 1121 12z"/>',percent:'<path d="M19 5L5 19"/><circle cx="7" cy="7" r="2"/><circle cx="17" cy="17" r="2"/>',trend:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',sparkle:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',basket:'<path d="M5 9h14l-1.5 10h-11zM9 9l3-5 3 5"/>',check:'<path d="M5 12l5 5 9-10"/>'};
-document.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML='<svg viewBox="0 0 24 24">'+ic[e.dataset.icon]+'</svg>');
+document.querySelectorAll('[data-icon]').forEach(icon => {
+  icon.style.setProperty('--icon-source', `url("assets/icons/${icon.dataset.icon}.svg")`);
+});
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const RUBRICS=['Promotions','Prices','Basket','Review','Life hack','News'],slug=s=>s.toLowerCase().replace(/\s+/g,'-');
 const P=[['Dairy products −20% at Korzinka','Promotions','Kokand','Today 12:00','scheduled'],['Where is the weekly basket cheapest in Kokand?','Basket','Kokand','Today 15:30','scheduled'],['New Havas store opened in Andijan','News','Andijan','Today 19:00','scheduled'],['Flour prices in Margilan','Prices','Margilan','Failed 08:00','failed'],['Sugar prices across 4 stores','Prices','Namangan','Tomorrow 09:00','scheduled'],['5 ways to keep fresh herbs longer','Life hack','Fergana','No date','draft'],['Review: Sarbon cooking oil, 5 L','Review','Kokand','Yesterday','published']];
-$('#upcoming-posts').innerHTML=P.filter(p=>p[4]=='failed'||p[4]=='scheduled').map(p=>`<div class="post-row"><div><b>${p[3].split(' ').pop()}</b><small>${p[3].replace(/ ?[\d:]+$/,'')||'—'}</small></div><div class="post-row__title"><b>${p[0]}</b><small>${p[2]}</small></div><span class="badge rubric-${slug(p[1])}">${p[1]}</span><span class="status-label status-${p[4]}"><span class="status-dot"></span>${p[4]=='failed'?'Failed':'Scheduled'}</span></div>`).join('');
+$('#upcoming-posts').innerHTML=P.filter(p=>p[4]=='failed'||p[4]=='scheduled').map(p=>`<div class="post-row"><div><b>${p[3].split(' ').pop()}</b><small>${p[3].replace(/ ?[\d:]+$/,'')||'—'}</small></div><div class="post-row__title"><b>${p[0]}</b><small>${p[2]}</small></div><span class="status-label status-${p[4]}"><span class="status-dot"></span>${p[4]=='failed'?'Failed':'Scheduled'}</span></div>`).join('');
 $('#post-list').innerHTML=P.map((p,i)=>`<button class="post-item${i==1?' is-active':''}"><b>${p[0]}</b><small><span class="status-dot status-${p[4]}"></span>${p[3]} · ${p[2]}</small></button>`).join('');
 const bars=[['Thu',45,96],['Fri',70,150],['Sat',55,118],['Sun',100,214],['Mon',62,132],['Tue',22,48],['Wed',14,30]];
 $('#price-entry-bars').innerHTML=bars.map((b,i)=>`<div class="bar${i==bars.length-1?' is-current':''}" style="--bar-height:${b[1]}%"><em class="bar__value">${b[2]}</em><i class="bar__fill" style="--bar-delay:${i*.05}s"></i><span class="bar__label">${b[0]}</span></div>`).join('');

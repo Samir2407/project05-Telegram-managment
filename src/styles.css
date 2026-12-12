@@ -82,6 +82,17 @@ svg {
   flex: none;
 }
 
+/* Icon assets are monochrome masks so they keep inheriting the surrounding color. */
+[data-icon] {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  background-color: currentColor;
+  -webkit-mask: var(--icon-source) center / contain no-repeat;
+  mask: var(--icon-source) center / contain no-repeat;
+}
+
 /* --------------------------------------------------------------------------
    3. App shell & sidebar
    -------------------------------------------------------------------------- */
@@ -616,7 +627,7 @@ svg {
 
 .post-row {
   display: grid;
-  grid-template-columns: 96px minmax(0, 1fr) auto auto;
+  grid-template-columns: 96px minmax(0, 1fr) auto;
   gap: 14px;
   align-items: center;
   padding: 10px 0;
@@ -740,7 +751,7 @@ svg {
   place-items: center;
 }
 
-.product-icon svg {
+.product-icon [data-icon] {
   width: 26px;
   height: 26px;
 }
@@ -1103,7 +1114,7 @@ textarea:focus {
   color: var(--color-text);
 }
 
-.field-control svg {
+.field-control [data-icon] {
   color: var(--color-text-muted);
 }
 
