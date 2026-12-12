@@ -157,24 +157,6 @@ svg {
   flex: 1;
 }
 
-.chan {
-  background: linear-gradient(150deg, #2a3a8f, #4a63e0);
-  border-radius: 18px;
-  padding: 16px;
-  margin: 0 0 8px;
-}
-
-.chan small {
-  opacity: .75;
-  display: block;
-}
-
-.chan b {
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: -.02em;
-}
-
 /* --------------------------------------------------------------------------
    4. Top bar
    -------------------------------------------------------------------------- */
@@ -1318,7 +1300,6 @@ textarea:focus {
     margin-bottom: 14px;
   }
 
-  .chan,
   .logo,
   .fill {
     display: none;

@@ -17,11 +17,9 @@
   <button class="nav on" data-s="dash"><i data-i="grid"></i>Dashboard</button>
   <button class="nav" data-s="prod"><i data-i="box"></i>Products<b>1,240</b></button>
   <button class="nav" data-s="posts"><i data-i="send"></i>Posts<b>7</b></button>
-  <button class="nav" data-s="empty" data-t="Prices"><i data-i="tag"></i>Prices</button>
   <button class="nav" data-s="empty" data-t="Stores"><i data-i="store"></i>Stores</button>
   <button class="nav" data-s="empty" data-t="Baskets"><i data-i="cart"></i>Baskets</button>
   <div class="fill"></div>
-  <div class="chan"><small>Channel audience</small><b>12,480</b><small>+312 this week</small></div>
   <button class="nav" data-s="empty" data-t="Settings"><i data-i="gear"></i>Settings</button>
 </aside>
 <div class="main">
@@ -35,11 +33,11 @@
   </header>
 
   <section class="view on" id="dash">
-    <div class="c st w"><span class="l">Prices entered this week</span><div class="v">214<span class="d u">+18%</span></div><span class="l">vs last week</span><span class="go"><i data-i="arrow"></i></span></div>
+    <div class="c st w"><span class="l">Channel audience</span><div class="v">12,480<span class="d u">+312</span></div><span class="l">new this week</span><span class="go"><i data-i="arrow"></i></span></div>
     <div class="c st"><span class="l">Products</span><div class="v">1,240<span class="d u">+32</span></div><span class="l">new this month</span><span class="go"><i data-i="arrow"></i></span></div>
     <div class="c st"><span class="l">Stores</span><div class="v">48<span class="d u">+2</span></div><span class="l">across 5 cities</span><span class="go"><i data-i="arrow"></i></span></div>
     <div class="c st"><span class="l">Active promotions</span><div class="v">67<span class="d n">9 ending</span></div><span class="l">within 48 hours</span><span class="go"><i data-i="arrow"></i></span></div>
-    <div class="c span-7"><div class="ch"><h3>Price entries<small>this week</small></h3><div class="seg"><button class="on">Week</button><button>Month</button></div></div>
+    <div class="c span-7"><div class="ch"><h3>Price entries</h3><div class="seg"><button class="on">Week</button><button>Month</button></div></div>
       <div class="bars" id="bars"></div></div>
     <div class="c span-5"><div class="ch"><h3>Posts by rubric<small>last 30 days</small></h3></div>
       <div class="dw"><div class="donut"></div><div class="lg" id="lg"></div></div></div>
@@ -99,8 +97,8 @@ const P=[['Dairy products −20% at Korzinka','Promotions','Kokand','Today 12:00
 const pill=(t,c)=>`<span class="pill" style="--c:${c}">${t}</span>`;
 $('#up').innerHTML=P.filter(p=>p[4]=='failed'||p[4]=='scheduled').map(p=>`<div class="row"><div><b>${p[3].split(' ').pop()}</b><small>${p[3].replace(/ ?[\d:]+$/,'')||'—'}</small></div><div class="t"><b class="t">${p[0]}</b><small>${p[2]}</small></div>${pill(p[1],R[p[1]])}<span class="row-status" style="--c:${SC[p[4]]}"><span class="dot" style="--c:${SC[p[4]]}"></span>${p[4]=='failed'?'Failed':'Scheduled'}</span></div>`).join('');
 $('#qs').innerHTML=P.map((p,i)=>`<button class="q${i==1?' on':''}"><b>${p[0]}</b><small><span class="dot" style="--c:${SC[p[4]]}"></span>${p[3]} · ${p[2]}</small></button>`).join('');
-const bars=[['Mon',45,96],['Tue',70,150],['Wed',55,118],['Thu',100,214],['Fri',62,132],['Sat',22,48],['Sun',14,30]];
-$('#bars').innerHTML=bars.map((b,i)=>`<div class="b${i==3?' t':''}" style="--h:${b[1]}%"><em>${b[2]}</em><i style="--d:${i*.05}s"></i><span>${b[0]}</span></div>`).join('');
+const bars=[['Thu',45,96],['Fri',70,150],['Sat',55,118],['Sun',100,214],['Mon',62,132],['Tue',22,48],['Wed',14,30]];
+$('#bars').innerHTML=bars.map((b,i)=>`<div class="b${i==bars.length-1?' t':''}" style="--h:${b[1]}%"><em>${b[2]}</em><i style="--d:${i*.05}s"></i><span>${b[0]}</span></div>`).join('');
 const L=[['Promotions',31],['Prices',24],['Basket',18],['Review',12],['Life hack',8],['News',7]];
 const lc=['#ffd96b','#6f8dff','#7ee6a6','#ff9d78','#c7a0ff','#ff8fc0'];
 $('#lg').innerHTML=L.map((l,i)=>`<div><i style="--c:${lc[i]}"></i>${l[0]}<b>${l[1]}%</b></div>`).join('');
