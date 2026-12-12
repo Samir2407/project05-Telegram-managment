@@ -11,67 +11,67 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="app">
-<aside class="side">
-  <div class="logo"><i><svg viewBox="0 0 24 24"><path d="M4 18l5-7 4 4 7-9"/></svg></i>Valley Deals</div>
-  <button class="nav on" data-s="dash"><i data-i="grid"></i>Dashboard</button>
-  <button class="nav" data-s="prod"><i data-i="box"></i>Products<b>1,240</b></button>
-  <button class="nav" data-s="posts"><i data-i="send"></i>Posts<b>7</b></button>
-  <button class="nav" data-s="empty" data-t="Stores"><i data-i="store"></i>Stores</button>
-  <button class="nav" data-s="empty" data-t="Baskets"><i data-i="cart"></i>Baskets</button>
-  <div class="fill"></div>
-  <button class="nav" data-s="empty" data-t="Settings"><i data-i="gear"></i>Settings</button>
+<div class="app-shell">
+<aside class="sidebar">
+  <div class="brand"><i class="brand__mark"><svg viewBox="0 0 24 24"><path d="M4 18l5-7 4 4 7-9"/></svg></i>Valley Deals</div>
+  <button class="nav-item is-active" data-section="dashboard"><i data-icon="grid"></i>Dashboard</button>
+  <button class="nav-item" data-section="product"><i data-icon="box"></i>Products<b class="nav-badge">1,240</b></button>
+  <button class="nav-item" data-section="posts"><i data-icon="send"></i>Posts<b class="nav-badge">7</b></button>
+  <button class="nav-item" data-section="empty" data-section-title="Stores"><i data-icon="store"></i>Stores</button>
+  <button class="nav-item" data-section="empty" data-section-title="Baskets"><i data-icon="cart"></i>Baskets</button>
+  <div class="spacer"></div>
+  <button class="nav-item" data-section="empty" data-section-title="Settings"><i data-icon="gear"></i>Settings</button>
 </aside>
-<div class="main">
-  <header class="top">
-    <label class="search"><i data-i="search"></i><input placeholder="Search products, stores, posts"></label>
-    <span class="fill"></span>
-    <span class="chip">Wed, 9 Dec 2026</span>
-    <button class="ic nt" aria-label="Notifications"><i data-i="bell"></i></button>
-    <button class="btn" data-s="posts"><i data-i="plus"></i>New post</button>
-    <div class="av">T</div>
+<div class="main-content">
+  <header class="topbar">
+    <label class="search-field"><i data-icon="search"></i><input placeholder="Search products, stores, posts"></label>
+    <span class="spacer"></span>
+    <span class="date-chip">Wed, 9 Dec 2026</span>
+    <button class="icon-button icon-button--notification" aria-label="Notifications"><i data-icon="bell"></i></button>
+    <button class="button" data-section="posts"><i data-icon="plus"></i>New post</button>
+    <div class="avatar">T</div>
   </header>
 
-  <section class="view on" id="dash">
-    <div class="c st w"><span class="l">Channel audience</span><div class="v">12,480<span class="d u">+312</span></div><span class="l">new this week</span><span class="go"><i data-i="arrow"></i></span></div>
-    <div class="c st"><span class="l">Products</span><div class="v">1,240<span class="d u">+32</span></div><span class="l">new this month</span><span class="go"><i data-i="arrow"></i></span></div>
-    <div class="c st"><span class="l">Stores</span><div class="v">48<span class="d u">+2</span></div><span class="l">across 5 cities</span><span class="go"><i data-i="arrow"></i></span></div>
-    <div class="c st"><span class="l">Active promotions</span><div class="v">67<span class="d n">9 ending</span></div><span class="l">within 48 hours</span><span class="go"><i data-i="arrow"></i></span></div>
-    <div class="c span-7"><div class="ch"><h3>Price entries</h3><div class="seg"><button class="on">Week</button><button>Month</button></div></div>
-      <div class="bars" id="bars"></div></div>
-    <div class="c span-5"><div class="ch"><h3>Posts by rubric<small>last 30 days</small></h3></div>
-      <div class="dw"><div class="donut"></div><div class="lg" id="lg"></div></div></div>
-    <div class="c span-7"><div class="ch"><h3>Up next<small>needs attention first</small></h3><button class="btn g" data-s="posts">Open posts</button></div><div class="list" id="up"></div></div>
-    <div class="tiles">
-      <button class="tile promo" data-s="posts"><div class="o"><i data-i="pct"></i></div><div><b>Promotions post</b><span>From active deals</span></div></button>
-      <button class="tile price" data-s="posts"><div class="o"><i data-i="trend"></i></div><div><b>Price post</b><span>One product, all stores</span></div></button>
-      <button class="tile basket" data-s="posts"><div class="o"><i data-i="basket"></i></div><div><b>Basket ranking</b><span>Cheapest store</span></div></button>
-      <button class="tile store" data-s="posts"><div class="o"><i data-i="spark"></i></div><div><b>New store</b><span>Opening announcement</span></div></button>
+  <section class="view is-active" id="dashboard">
+    <div class="card stat-card stat-card--highlight"><span class="metric-label">Channel audience</span><div class="metric-value">12,480<span class="metric-delta is-positive">+312</span></div><span class="metric-label">new this week</span><span class="stat-link"><i data-icon="arrow"></i></span></div>
+    <div class="card stat-card"><span class="metric-label">Products</span><div class="metric-value">1,240<span class="metric-delta is-positive">+32</span></div><span class="metric-label">new this month</span><span class="stat-link"><i data-icon="arrow"></i></span></div>
+    <div class="card stat-card"><span class="metric-label">Stores</span><div class="metric-value">48<span class="metric-delta is-positive">+2</span></div><span class="metric-label">across 5 cities</span><span class="stat-link"><i data-icon="arrow"></i></span></div>
+    <div class="card stat-card"><span class="metric-label">Active promotions</span><div class="metric-value">67<span class="metric-delta is-negative">9 ending</span></div><span class="metric-label">within 48 hours</span><span class="stat-link"><i data-icon="arrow"></i></span></div>
+    <div class="card span-7"><div class="card-header"><h3>Price entries</h3><div class="segmented-control"><button class="is-active">Week</button><button>Month</button></div></div>
+      <div class="bar-chart" id="price-entry-bars"></div></div>
+    <div class="card span-5"><div class="card-header"><h3>Posts by rubric<small>last 30 days</small></h3></div>
+      <div class="donut-layout"><div class="donut-chart"></div><div class="donut-legend" id="rubric-legend"></div></div></div>
+    <div class="card span-7"><div class="card-header"><h3>Up next<small>needs attention first</small></h3><button class="button button--secondary" data-section="posts">Open posts</button></div><div class="card-list" id="upcoming-posts"></div></div>
+    <div class="quick-actions">
+      <button class="quick-action rubric-promotions" data-section="posts"><div class="quick-action__icon"><i data-icon="percent"></i></div><div><b class="quick-action__title">Promotions post</b><span class="quick-action__subtitle">From active deals</span></div></button>
+      <button class="quick-action rubric-prices" data-section="posts"><div class="quick-action__icon"><i data-icon="trend"></i></div><div><b class="quick-action__title">Price post</b><span class="quick-action__subtitle">One product, all stores</span></div></button>
+      <button class="quick-action rubric-basket" data-section="posts"><div class="quick-action__icon"><i data-icon="basket"></i></div><div><b class="quick-action__title">Basket ranking</b><span class="quick-action__subtitle">Cheapest store</span></div></button>
+      <button class="quick-action rubric-news" data-section="posts"><div class="quick-action__icon"><i data-icon="sparkle"></i></div><div><b class="quick-action__title">New store</b><span class="quick-action__subtitle">Opening announcement</span></div></button>
     </div>
   </section>
 
-  <section class="view" id="prod">
-    <div class="ph"><div class="pic"><i data-i="box"></i></div><div><p>Products / Groceries</p><h1>White sugar, 1 kg</h1></div><span class="fill"></span><button class="btn g">Edit product</button><button class="btn" data-s="posts"><i data-i="send"></i>Create price post</button></div>
-    <div class="c ms"><span class="l">Lowest price</span><div class="v best">10,400</div><span class="l">UZS · Korzinka, Kokand</span></div>
-    <div class="c ms"><span class="l">Average</span><div class="v">10,950</div><span class="l">UZS across 3 stores</span></div>
-    <div class="c ms"><span class="l">30-day change</span><div class="v">−3.7%<span class="d u">cheaper</span></div><span class="l">at the cheapest store</span></div>
-    <div class="c ms"><span class="l">Availability</span><div class="v">3 / 4</div><span class="l">stores stock it</span></div>
-    <div class="c span-8"><div class="ch"><h3>Price history<small>UZS per kg</small></h3><div class="lgd" id="lgd"></div><div class="seg"><button>7d</button><button class="on">30d</button><button>90d</button></div></div><div class="chart" id="chart"></div></div>
-    <div class="c span-4"><div class="ch"><h3>Current prices</h3><small class="meta">Updated today</small></div><div class="list">
-      <div class="pr best"><b>Korzinka · Kokand</b><span class="p">10,400</span><small>Cheapest</small><small class="r">9 Dec</small></div>
-      <div class="pr"><b>Makro · Fergana</b><span class="p">10,900</span><small><span class="pill promo">Promo −5%</span></small><small class="r">+500 vs cheapest</small></div>
-      <div class="pr"><b>Havas · Andijan</b><span class="p">11,500</span><small>Regular price</small><small class="r">+1,100 vs cheapest</small></div>
-      <div class="pr no"><b>Oqbilol · Margilan</b><span class="p">—</span><small>Not available at this store</small></div></div></div>
+  <section class="view" id="product">
+    <div class="page-header"><div class="product-icon"><i data-icon="box"></i></div><div><p>Products / Groceries</p><h1>White sugar, 1 kg</h1></div><span class="spacer"></span><button class="button button--secondary">Edit product</button><button class="button" data-section="posts"><i data-icon="send"></i>Create price post</button></div>
+    <div class="card metric-card"><span class="metric-label">Lowest price</span><div class="metric-value is-best">10,400</div><span class="metric-label">UZS · Korzinka, Kokand</span></div>
+    <div class="card metric-card"><span class="metric-label">Average</span><div class="metric-value">10,950</div><span class="metric-label">UZS across 3 stores</span></div>
+    <div class="card metric-card"><span class="metric-label">30-day change</span><div class="metric-value">−3.7%<span class="metric-delta is-positive">cheaper</span></div><span class="metric-label">at the cheapest store</span></div>
+    <div class="card metric-card"><span class="metric-label">Availability</span><div class="metric-value">3 / 4</div><span class="metric-label">stores stock it</span></div>
+    <div class="card span-8"><div class="card-header"><h3>Price history<small>UZS per kg</small></h3><div class="chart-legend" id="store-legend"></div><div class="segmented-control"><button>7d</button><button class="is-active">30d</button><button>90d</button></div></div><div class="line-chart" id="price-history-chart"></div></div>
+    <div class="card span-4"><div class="card-header"><h3>Current prices</h3><small class="card-meta">Updated today</small></div><div class="card-list">
+      <div class="store-price is-best"><b>Korzinka · Kokand</b><span class="store-price__value">10,400</span><small>Cheapest</small><small class="store-price__note">9 Dec</small></div>
+      <div class="store-price"><b>Makro · Fergana</b><span class="store-price__value">10,900</span><small><span class="badge badge--promotion">Promo −5%</span></small><small class="store-price__note">+500 vs cheapest</small></div>
+      <div class="store-price"><b>Havas · Andijan</b><span class="store-price__value">11,500</span><small>Regular price</small><small class="store-price__note">+1,100 vs cheapest</small></div>
+      <div class="store-price is-unavailable"><b>Oqbilol · Margilan</b><span class="store-price__value">—</span><small>Not available at this store</small></div></div></div>
   </section>
 
   <section class="view" id="posts">
-    <div class="c"><div class="ch"><h3>Posts</h3><button class="ic sm" aria-label="New"><i data-i="plus"></i></button></div>
-      <div class="tabs"><button class="on">All</button><button>Drafts</button><button>Scheduled</button><button>Failed</button></div><div class="list" id="qs"></div></div>
-    <div class="c"><div class="ch"><div class="seg" id="ptabs"><button class="on" data-p="edit">Edit</button><button data-p="pv">Telegram preview</button></div><span class="pill sched">Scheduled · 10 Dec 09:00</span></div><div class="split" data-tab="edit"><div class="pane ed">
-      <div class="lab">Rubric</div><div class="chips" id="rub"></div>
-      <div class="lab">Cities<small>hashtags added automatically</small></div><div class="chips" id="city"></div>
-      <div class="lab">Text<small id="cnt"></small></div>
-      <textarea id="txt">Where is the weekly basket cheapest in Kokand?
+    <div class="card"><div class="card-header"><h3>Posts</h3><button class="icon-button icon-button--small" aria-label="New"><i data-icon="plus"></i></button></div>
+      <div class="filter-tabs"><button class="is-active">All</button><button>Drafts</button><button>Scheduled</button><button>Failed</button></div><div class="card-list" id="post-list"></div></div>
+    <div class="card"><div class="card-header"><div class="segmented-control" id="preview-tabs"><button class="is-active" data-pane="text">Edit</button><button data-pane="preview">Telegram preview</button></div><span class="badge badge--scheduled">Scheduled · 10 Dec 09:00</span></div><div class="editor-split" data-pane="text"><div class="editor-pane editor-pane--compose">
+      <div class="field-label">Rubric</div><div class="option-list" id="rubric-options"></div>
+      <div class="field-label">Cities<small>hashtags added automatically</small></div><div class="option-list" id="city-options"></div>
+      <div class="field-label">Text<small id="character-count"></small></div>
+      <textarea id="post-text">Where is the weekly basket cheapest in Kokand?
 
 1 kg sugar, 5 L oil, 10 eggs, 1 kg rice
 
@@ -80,76 +80,74 @@
 3. Havas — 159,800 UZS
 
 Difference: 10,900 UZS</textarea>
-      <div class="f3"><div class="fld"><i data-i="cal"></i>10 Dec 2026</div><div class="fld"><i data-i="clock"></i>09:00</div><div class="fld"><i data-i="chat"></i>Comments<button class="tg on" id="tg" aria-label="Comments"></button></div></div>
-      </div><div class="pane pvw"><div class="ph2"><div class="bub"><div class="im"></div><div class="tx" id="pv"></div><div class="mt"><span>edited</span><span>09:00</span></div></div><div class="cm" id="cm"><span>Leave a comment</span><span>›</span></div></div><div class="mt2"><i id="mt"></i></div><p class="hint">Photo caption limit is 1,024 characters.</p></div></div>
-      <div class="acts"><button class="btn g">Send test to me</button><span class="fill"></span><button class="btn g">Save draft</button><button class="btn"><i data-i="check"></i>Schedule</button></div></div>
+      <div class="field-row"><div class="field-control"><i data-icon="calendar"></i>10 Dec 2026</div><div class="field-control"><i data-icon="clock"></i>09:00</div><div class="field-control"><i data-icon="chat"></i>Comments<button class="toggle is-active" id="comments-toggle" aria-label="Comments"></button></div></div>
+      </div><div class="editor-pane editor-pane--preview"><div class="telegram-screen"><div class="telegram-message"><div class="telegram-message__image"></div><div class="telegram-message__text" id="telegram-text"></div><div class="telegram-message__meta"><span>edited</span><span>09:00</span></div></div><div class="telegram-comments" id="telegram-comments"><span>Leave a comment</span><span>›</span></div></div><div class="caption-meter"><i id="caption-meter-fill"></i></div><p class="caption-hint">Photo caption limit is 1,024 characters.</p></div></div>
+      <div class="editor-actions"><button class="button button--secondary">Send test to me</button><span class="spacer"></span><button class="button button--secondary">Save draft</button><button class="button"><i data-icon="check"></i>Schedule</button></div></div>
   </section>
 
-  <section class="view" id="empty"><div class="empty"><div><i data-i="gear"></i><h2 id="et">Section</h2><p>This screen is not designed yet.</p></div></div></section>
+  <section class="view" id="empty"><div class="empty-state"><div><i data-icon="gear"></i><h2 id="empty-title">Section</h2><p>This screen is not designed yet.</p></div></div></section>
 </div>
 </div>
 <script>
-const ic={grid:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',box:'<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',send:'<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>',tag:'<path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1"/>',store:'<path d="M3 9l1.5-5h15L21 9M4 9v11h16V9M9 20v-6h6v6"/>',cart:'<path d="M3 4h2l2.5 11h11L21 7H6"/><circle cx="9" cy="19" r="1"/><circle cx="17" cy="19" r="1"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/>',bell:'<path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/>',arrow:'<path d="M7 17L17 7M8 7h9v9"/>',plus:'<path d="M12 5v14M5 12h14"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',chat:'<path d="M21 12a8 8 0 01-11.5 7.2L3 21l1.8-5.5A8 8 0 1121 12z"/>',pct:'<path d="M19 5L5 19"/><circle cx="7" cy="7" r="2"/><circle cx="17" cy="17" r="2"/>',trend:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',spark:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',basket:'<path d="M5 9h14l-1.5 10h-11zM9 9l3-5 3 5"/>',check:'<path d="M5 12l5 5 9-10"/>'};
-document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML='<svg viewBox="0 0 24 24">'+ic[e.dataset.i]+'</svg>');
+const ic={grid:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',box:'<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',send:'<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>',tag:'<path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1"/>',store:'<path d="M3 9l1.5-5h15L21 9M4 9v11h16V9M9 20v-6h6v6"/>',cart:'<path d="M3 4h2l2.5 11h11L21 7H6"/><circle cx="9" cy="19" r="1"/><circle cx="17" cy="19" r="1"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/>',bell:'<path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/>',arrow:'<path d="M7 17L17 7M8 7h9v9"/>',plus:'<path d="M12 5v14M5 12h14"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',chat:'<path d="M21 12a8 8 0 01-11.5 7.2L3 21l1.8-5.5A8 8 0 1121 12z"/>',percent:'<path d="M19 5L5 19"/><circle cx="7" cy="7" r="2"/><circle cx="17" cy="17" r="2"/>',trend:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',sparkle:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',basket:'<path d="M5 9h14l-1.5 10h-11zM9 9l3-5 3 5"/>',check:'<path d="M5 12l5 5 9-10"/>'};
+document.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML='<svg viewBox="0 0 24 24">'+ic[e.dataset.icon]+'</svg>');
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const R={Promotions:'#ffd96b',Prices:'#6f8dff',Basket:'#7ee6a6',Review:'#ff9d78','Life hack':'#c7a0ff',News:'#ff8fc0'},SC={scheduled:'#ff9d78',draft:'#6f8dff',failed:'#ff6b7a',published:'#7ee6a6'};
+const RUBRICS=['Promotions','Prices','Basket','Review','Life hack','News'],slug=s=>s.toLowerCase().replace(/\s+/g,'-');
 const P=[['Dairy products −20% at Korzinka','Promotions','Kokand','Today 12:00','scheduled'],['Where is the weekly basket cheapest in Kokand?','Basket','Kokand','Today 15:30','scheduled'],['New Havas store opened in Andijan','News','Andijan','Today 19:00','scheduled'],['Flour prices in Margilan','Prices','Margilan','Failed 08:00','failed'],['Sugar prices across 4 stores','Prices','Namangan','Tomorrow 09:00','scheduled'],['5 ways to keep fresh herbs longer','Life hack','Fergana','No date','draft'],['Review: Sarbon cooking oil, 5 L','Review','Kokand','Yesterday','published']];
-const pill=(t,c)=>`<span class="pill" style="--c:${c}">${t}</span>`;
-$('#up').innerHTML=P.filter(p=>p[4]=='failed'||p[4]=='scheduled').map(p=>`<div class="row"><div><b>${p[3].split(' ').pop()}</b><small>${p[3].replace(/ ?[\d:]+$/,'')||'—'}</small></div><div class="t"><b class="t">${p[0]}</b><small>${p[2]}</small></div>${pill(p[1],R[p[1]])}<span class="row-status" style="--c:${SC[p[4]]}"><span class="dot" style="--c:${SC[p[4]]}"></span>${p[4]=='failed'?'Failed':'Scheduled'}</span></div>`).join('');
-$('#qs').innerHTML=P.map((p,i)=>`<button class="q${i==1?' on':''}"><b>${p[0]}</b><small><span class="dot" style="--c:${SC[p[4]]}"></span>${p[3]} · ${p[2]}</small></button>`).join('');
+$('#upcoming-posts').innerHTML=P.filter(p=>p[4]=='failed'||p[4]=='scheduled').map(p=>`<div class="post-row"><div><b>${p[3].split(' ').pop()}</b><small>${p[3].replace(/ ?[\d:]+$/,'')||'—'}</small></div><div class="post-row__title"><b>${p[0]}</b><small>${p[2]}</small></div><span class="badge rubric-${slug(p[1])}">${p[1]}</span><span class="status-label status-${p[4]}"><span class="status-dot"></span>${p[4]=='failed'?'Failed':'Scheduled'}</span></div>`).join('');
+$('#post-list').innerHTML=P.map((p,i)=>`<button class="post-item${i==1?' is-active':''}"><b>${p[0]}</b><small><span class="status-dot status-${p[4]}"></span>${p[3]} · ${p[2]}</small></button>`).join('');
 const bars=[['Thu',45,96],['Fri',70,150],['Sat',55,118],['Sun',100,214],['Mon',62,132],['Tue',22,48],['Wed',14,30]];
-$('#bars').innerHTML=bars.map((b,i)=>`<div class="b${i==bars.length-1?' t':''}" style="--h:${b[1]}%"><em>${b[2]}</em><i style="--d:${i*.05}s"></i><span>${b[0]}</span></div>`).join('');
+$('#price-entry-bars').innerHTML=bars.map((b,i)=>`<div class="bar${i==bars.length-1?' is-current':''}" style="--bar-height:${b[1]}%"><em class="bar__value">${b[2]}</em><i class="bar__fill" style="--bar-delay:${i*.05}s"></i><span class="bar__label">${b[0]}</span></div>`).join('');
 const L=[['Promotions',31],['Prices',24],['Basket',18],['Review',12],['Life hack',8],['News',7]];
-const lc=['#ffd96b','#6f8dff','#7ee6a6','#ff9d78','#c7a0ff','#ff8fc0'];
-$('#lg').innerHTML=L.map((l,i)=>`<div><i style="--c:${lc[i]}"></i>${l[0]}<b>${l[1]}%</b></div>`).join('');
+$('#rubric-legend').innerHTML=L.map(l=>`<div class="donut-legend__item rubric-${slug(l[0])}"><i class="donut-legend__dot"></i>${l[0]}<b class="donut-legend__value">${l[1]}%</b></div>`).join('');
 const cities={Kokand:'#qoqon',Fergana:'#fargona',Andijan:'#andijon',Namangan:'#namangan',Margilan:'#margilon'},tags={Promotions:'#chegirma',Prices:'#narxlar',Basket:'#arzon_savat',Review:'#obzor','Life hack':'#maslahat',News:'#yangilik'};
-$('#rub').innerHTML=Object.keys(R).map(r=>`<button class="o${r=='Basket'?' on':''}" style="--c:${R[r]}">${r}</button>`).join('');
-$('#city').innerHTML=Object.keys(cities).map(c=>`<button class="o${c=='Kokand'?' on':''}">${c}</button>`).join('');
+$('#rubric-options').innerHTML=RUBRICS.map(r=>`<button class="option-chip rubric-${slug(r)}${r=='Basket'?' is-active':''}">${r}</button>`).join('');
+$('#city-options').innerHTML=Object.keys(cities).map(c=>`<button class="option-chip${c=='Kokand'?' is-active':''}">${c}</button>`).join('');
 function pv(){
-  const t=$('#txt').value,r=$('#rub .on'),h=[r&&tags[r.textContent],...$$('#city .on').map(x=>cities[x.textContent])].filter(Boolean);
+  const t=$('#post-text').value,r=$('#rubric-options .is-active'),h=[r&&tags[r.textContent],...$$('#city-options .is-active').map(x=>cities[x.textContent])].filter(Boolean);
   const e=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-  $('#pv').innerHTML=e(t).split(/\n\n/).map((p,i)=>'<p>'+(i?p:'<b>'+p+'</b>').replace(/\n/g,'<br>')+'</p>').join('')+'<p>'+h.map(x=>'<a>'+x+'</a>').join(' ')+'</p>';
-  const n=t.length+h.join(' ').length;$('#cnt').textContent=n+' / 1,024';
-  $('#mt').style.width=Math.min(100,n/10.24)+'%';$('#mt').className=n>1024?'over':n>900?'warn':'';
+  $('#telegram-text').innerHTML=e(t).split(/\n\n/).map((p,i)=>'<p>'+(i?p:'<b>'+p+'</b>').replace(/\n/g,'<br>')+'</p>').join('')+'<p>'+h.map(x=>'<a>'+x+'</a>').join(' ')+'</p>';
+  const n=t.length+h.join(' ').length;$('#character-count').textContent=n+' / 1,024';
+  $('#caption-meter-fill').style.width=Math.min(100,n/10.24)+'%';$('#caption-meter-fill').className=n>1024?'is-over':n>900?'is-warn':'';
 }
-$('#txt').oninput=pv;pv();
+$('#post-text').oninput=pv;pv();
 const S=[{n:'Korzinka',c:'#7ee6a6',d:[10800,10900,10850,10700,10600,10650,10500,10450,10400,10400]},{n:'Makro',c:'#6f8dff',d:[11200,11400,11350,11300,11250,11150,11050,11100,10900,10900]},{n:'Havas',c:'#ffd96b',d:[11800,11900,11850,11800,11700,11700,11600,11650,11500,11500]}],off=new Set(),X=['10 Nov','13 Nov','16 Nov','19 Nov','22 Nov','25 Nov','28 Nov','2 Dec','5 Dec','9 Dec'];
-$('#lgd').innerHTML=S.map((s,i)=>`<button class="on" style="--c:${s.c}" data-k="${i}"><i></i>${s.n}</button>`).join('');
-const ch=$('#chart');let anim=true;
+$('#store-legend').innerHTML=S.map((s,i)=>`<button class="is-active" style="--entity-color:${s.c}" data-series="${i}"><i></i>${s.n}</button>`).join('');
+const ch=$('#price-history-chart');let anim=true;
 function draw(){
   const W=ch.clientWidth,H=ch.clientHeight;if(W<50)return;
   const l=48,r=14,t=10,b=28,x=i=>l+i*(W-l-r)/9,y=v=>t+(12000-v)/2000*(H-t-b);
   const sm=d=>d.map((v,i)=>i?`C${x(i-.5)} ${y(d[i-1])} ${x(i-.5)} ${y(v)} ${x(i)} ${y(v)}`:`M${x(0)} ${y(v)}`).join('');
-  let s=`<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop class="area-top" offset="0"/><stop class="area-bottom" offset="1"/></linearGradient></defs>`;
-  [10000,10500,11000,11500,12000].forEach(v=>s+=`<path class="grid" d="M${l} ${y(v)}H${W-r}"/><text x="0" y="${y(v)+4}">${(v/1000).toFixed(1)}k</text>`);
+  let s=`<defs><linearGradient id="chart-area-gradient" x1="0" y1="0" x2="0" y2="1"><stop class="line-chart__area-top" offset="0"/><stop class="line-chart__area-bottom" offset="1"/></linearGradient></defs>`;
+  [10000,10500,11000,11500,12000].forEach(v=>s+=`<path class="line-chart__grid" d="M${l} ${y(v)}H${W-r}"/><text x="0" y="${y(v)+4}">${(v/1000).toFixed(1)}k</text>`);
   [0,3,6,9].forEach(i=>s+=`<text x="${x(i)}" y="${H-6}" text-anchor="${i?i==9?'end':'middle':'start'}">${X[i]}</text>`);
-  if(!off.has(0))s+=`<path d="${sm(S[0].d)}V${y(10000)}H${x(0)}Z" fill="url(#g)" stroke="none"/>`;
-  S.forEach((q,i)=>{if(!off.has(i))s+=`<path class="series${anim?' is-drawing':''}" d="${sm(q.d)}" stroke="${q.c}"${anim?' pathLength="1"':''}/>`});
-  s+=`<line class="guide" id="vl" y1="${t}" y2="${H-b}" opacity="0"/><g id="pts"></g>`;
-  ch.innerHTML=`<svg>${s}</svg><div class="tip" id="tip"></div>`;
+  if(!off.has(0))s+=`<path d="${sm(S[0].d)}V${y(10000)}H${x(0)}Z" fill="url(#chart-area-gradient)" stroke="none"/>`;
+  S.forEach((q,i)=>{if(!off.has(i))s+=`<path class="line-chart__series${anim?' is-drawing':''}" d="${sm(q.d)}" stroke="${q.c}"${anim?' pathLength="1"':''}/>`});
+  s+=`<line class="line-chart__guide" id="chart-guide" y1="${t}" y2="${H-b}" opacity="0"/><g id="chart-points"></g>`;
+  ch.innerHTML=`<svg>${s}</svg><div class="line-chart__tooltip" id="chart-tooltip"></div>`;
   const svg=ch.firstChild;
   svg.onmousemove=e=>{const px=e.clientX-svg.getBoundingClientRect().left,i=Math.max(0,Math.min(9,Math.round((px-l)/((W-l-r)/9))));
-    $('#vl').setAttribute('x1',x(i));$('#vl').setAttribute('x2',x(i));$('#vl').setAttribute('opacity',1);
-    $('#pts').innerHTML=S.map((q,k)=>off.has(k)?'':`<circle class="pt" cx="${x(i)}" cy="${y(q.d[i])}" r="5" fill="${q.c}"/>`).join('');
-    const tp=$('#tip');tp.innerHTML=`<b>${X[i]}</b>`+S.map((q,k)=>off.has(k)?'':`<div><span><i style="--c:${q.c}"></i>${q.n}</span>${q.d[i].toLocaleString()}</div>`).join('');
+    $('#chart-guide').setAttribute('x1',x(i));$('#chart-guide').setAttribute('x2',x(i));$('#chart-guide').setAttribute('opacity',1);
+    $('#chart-points').innerHTML=S.map((q,k)=>off.has(k)?'':`<circle class="line-chart__point" cx="${x(i)}" cy="${y(q.d[i])}" r="5" fill="${q.c}"/>`).join('');
+    const tp=$('#chart-tooltip');tp.innerHTML=`<b>${X[i]}</b>`+S.map((q,k)=>off.has(k)?'':`<div><span><i style="--entity-color:${q.c}"></i>${q.n}</span>${q.d[i].toLocaleString()}</div>`).join('');
     tp.style.opacity=1;tp.style.left=Math.min(W-150,x(i)+14)+'px';tp.style.top='14px'};
-  svg.onmouseleave=()=>{$('#vl').setAttribute('opacity',0);$('#pts').innerHTML='';$('#tip').style.opacity=0};
+  svg.onmouseleave=()=>{$('#chart-guide').setAttribute('opacity',0);$('#chart-points').innerHTML='';$('#chart-tooltip').style.opacity=0};
   anim=false;
 }
 new ResizeObserver(draw).observe(ch);
 function go(id,t){
-  $$('.view').forEach(v=>v.classList.toggle('on',v.id===id));
-  $$('.nav').forEach(n=>n.classList.toggle('on',n.dataset.s===id&&(id!=='empty'||n.dataset.t===t)));
-  if(t)$('#et').textContent=t;if(id==='prod'){anim=true;draw()}
+  $$('.view').forEach(v=>v.classList.toggle('is-active',v.id===id));
+  $$('.nav-item').forEach(n=>n.classList.toggle('is-active',n.dataset.section===id&&(id!=='empty'||n.dataset.sectionTitle===t)));
+  if(t)$('#empty-title').textContent=t;if(id==='product'){anim=true;draw()}
 }
 document.addEventListener('click',e=>{
-  let b=e.target.closest('[data-s]');if(b)go(b.dataset.s,b.dataset.t);
-  b=e.target.closest('.o');if(b){if(b.parentElement.id==='rub')$$('#rub .o').forEach(x=>x.classList.remove('on'));b.classList.toggle('on',b.parentElement.id==='rub'||!b.classList.contains('on'));pv()}
-  b=e.target.closest('#tg');if(b){b.classList.toggle('on');$('#cm').classList.toggle('h',!b.classList.contains('on'))}
-  b=e.target.closest('.q');if(b){$$('.q').forEach(x=>x.classList.remove('on'));b.classList.add('on')}
-  b=e.target.closest('.tabs button,.seg button');if(b){[...b.parentElement.children].forEach(x=>x.classList.remove('on'));b.classList.add('on')}
-  b=e.target.closest('#ptabs button');if(b)b.closest('.c').querySelector('.split').dataset.tab=b.dataset.p;
-  b=e.target.closest('#lgd button');if(b){const k=+b.dataset.k;off.has(k)?off.delete(k):off.add(k);b.classList.toggle('on');draw()}
+  let b=e.target.closest('[data-section]');if(b)go(b.dataset.section,b.dataset.sectionTitle);
+  b=e.target.closest('.option-chip');if(b){if(b.parentElement.id==='rubric-options')$$('#rubric-options .option-chip').forEach(x=>x.classList.remove('is-active'));b.classList.toggle('is-active',b.parentElement.id==='rubric-options'||!b.classList.contains('is-active'));pv()}
+  b=e.target.closest('#comments-toggle');if(b){b.classList.toggle('is-active');$('#telegram-comments').classList.toggle('is-hidden',!b.classList.contains('is-active'))}
+  b=e.target.closest('.post-item');if(b){$$('.post-item').forEach(x=>x.classList.remove('is-active'));b.classList.add('is-active')}
+  b=e.target.closest('.filter-tabs button,.segmented-control button');if(b){[...b.parentElement.children].forEach(x=>x.classList.remove('is-active'));b.classList.add('is-active')}
+  b=e.target.closest('#preview-tabs button');if(b)b.closest('.card').querySelector('.editor-split').dataset.pane=b.dataset.pane;
+  b=e.target.closest('#store-legend button');if(b){const k=+b.dataset.series;off.has(k)?off.delete(k):off.add(k);b.classList.toggle('is-active');draw()}
 });
 </script>
 </body>
