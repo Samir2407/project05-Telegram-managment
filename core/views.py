@@ -9,7 +9,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
-from .forms import BrandForm, CategoryForm, CityForm, StoreForm
+from .forms import BrandForm, CategoryForm, CityForm, ProductForm, StoreForm
 from .models import Brand, Category, City, Price, Product, Promo, Store
 
 
@@ -400,6 +400,44 @@ def store_edit(request, pk):
             "today": timezone.localdate(),
             "product_count": Product.objects.count(),
             "page_title": f"Edit {store.name}",
+            "form": form,
+        },
+    )
+
+
+def product_create(request):
+    form = ProductForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        product = form.save()
+        messages.success(request, f"Product “{product.name}” added.")
+        return redirect("product_detail", pk=product.pk)
+    return render(
+        request,
+        "product_form.html",
+        {
+            "today": timezone.localdate(),
+            "product_count": Product.objects.count(),
+            "page_title": "Add product",
+            "form": form,
+        },
+    )
+
+
+def product_edit(request, pk):
+    product = get_object_or_404(Product, pk=pk)
+    form = ProductForm(request.POST or None, instance=product)
+    if request.method == "POST" and form.is_valid():
+        product = form.save()
+        messages.success(request, f"Product “{product.name}” updated.")
+        return redirect("product_detail", pk=product.pk)
+    return render(
+        request,
+        "product_form.html",
+        {
+            "today": timezone.localdate(),
+            "product_count": Product.objects.count(),
+            "page_title": f"Edit {product.name}",
+            "product": product,
             "form": form,
         },
     )

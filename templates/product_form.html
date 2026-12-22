@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} · Valley Deals{% endblock %}
+
+{% block content %}
+<section class="view is-active page-view" id="product-form">
+  <div class="page-header">
+    <div class="product-icon"><i data-icon="box"></i></div>
+    <div>
+      <p>Catalog</p>
+      <h1>{{ page_title }}</h1>
+    </div>
+  </div>
+
+  {% if product %}
+    {% url 'product_detail' product.pk as cancel_url %}
+  {% else %}
+    {% url 'product_list' as cancel_url %}
+  {% endif %}
+  {% include "_form_card.html" with cancel_url=cancel_url submit_label="Save product" %}
+</section>
+{% endblock %}

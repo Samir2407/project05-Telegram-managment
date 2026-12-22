@@ -12,6 +12,7 @@
     </div>
     <span class="spacer"></span>
     <span class="header-meta">{{ products|length }} product{{ products|length|pluralize }}</span>
+    <a class="button" href="{% url 'product_create' %}"><i data-icon="plus"></i>Add product</a>
   </div>
 
   {% if products %}
@@ -40,6 +41,7 @@
     {% else %}
     <h2>No products yet</h2>
     <p>Products will appear here once they are added.</p>
+    <a class="button button--secondary" href="{% url 'product_create' %}">Add product</a>
     {% endif %}
   </div>
   {% endif %}

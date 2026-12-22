@@ -12,7 +12,7 @@
       <h1>{{ product.name }}, {{ product.size|floatformat:"-3" }} {{ product.get_unit_display }}</h1>
     </div>
     <span class="spacer"></span>
-    <button class="button button--secondary" type="button" disabled title="Product editing is not built yet">Edit product</button>
+    <a class="button button--secondary" href="{% url 'product_edit' product.pk %}">Edit product</a>
     <button class="button" type="button" disabled title="Posts are not built yet">
       <i data-icon="send"></i>Create price post
     </button>
