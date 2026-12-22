@@ -402,6 +402,46 @@ a {
   flex-wrap: wrap;
 }
 
+/* Listing actions on the product page. */
+.card-header__aside {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.text-link {
+  color: var(--color-blue);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.text-link:hover {
+  text-decoration: underline;
+}
+
+.store-price__actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 2px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.store-price__actions a {
+  color: var(--color-blue);
+}
+
+.listing-target {
+  align-self: start;
+  width: 100%;
+  max-width: 680px;
+  gap: 4px;
+}
+
 @media (max-width: 900px) {
   .view.page-view {
     display: block;

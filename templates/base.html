@@ -20,7 +20,7 @@
     <a class="nav-item{% if url_name == 'dashboard' %} is-active{% endif %}" href="{% url 'dashboard' %}">
       <i data-icon="grid"></i>Dashboard
     </a>
-    <a class="nav-item{% if url_name == 'product_list' or url_name == 'product_detail' or url_name == 'product_create' or url_name == 'product_edit' %} is-active{% endif %}" href="{% url 'product_list' %}">
+    <a class="nav-item{% if url_name == 'product_list' or url_name == 'product_detail' or url_name == 'product_create' or url_name == 'product_edit' or url_name == 'listing_create' or url_name == 'listing_edit' %} is-active{% endif %}" href="{% url 'product_list' %}">
       <i data-icon="box"></i>Products{% if product_count %}<b class="nav-badge">{{ product_count }}</b>{% endif %}
     </a>
     <span class="nav-item is-disabled" title="Posts are not built yet"><i data-icon="send"></i>Posts</span>

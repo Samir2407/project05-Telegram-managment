@@ -9,8 +9,16 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
-from .forms import BrandForm, CategoryForm, CityForm, ProductForm, StoreForm
-from .models import Brand, Category, City, Price, Product, Promo, Store
+from .forms import (
+    BrandForm,
+    CategoryForm,
+    CityForm,
+    ListingActiveForm,
+    ListingForm,
+    ProductForm,
+    StoreForm,
+)
+from .models import Brand, Category, City, Listing, Price, Product, Promo, Store
 
 
 def dashboard(request):
@@ -438,6 +446,57 @@ def product_edit(request, pk):
             "product_count": Product.objects.count(),
             "page_title": f"Edit {product.name}",
             "product": product,
+            "form": form,
+        },
+    )
+
+
+def listing_create(request, product_id):
+    product = get_object_or_404(Product, pk=product_id)
+    form = ListingForm(
+        request.POST or None,
+        product=product,
+        instance=Listing(product=product),
+    )
+    if request.method == "POST" and form.is_valid():
+        listing = form.save()
+        messages.success(request, f"{product.name} is now listed at {listing.store.name}.")
+        return redirect("product_detail", pk=product.pk)
+    return render(
+        request,
+        "listing_form.html",
+        {
+            "today": timezone.localdate(),
+            "product_count": Product.objects.count(),
+            "product": product,
+            "page_title": "Add store",
+            "form": form,
+        },
+    )
+
+
+def listing_edit(request, pk):
+    listing = get_object_or_404(
+        Listing.objects.select_related("product", "store"),
+        pk=pk,
+    )
+    form = ListingActiveForm(
+        request.POST if request.method == "POST" else None,
+        instance=listing,
+    )
+    if request.method == "POST" and form.is_valid():
+        form.save()
+        messages.success(request, f"Listing for {listing.store.name} updated.")
+        return redirect("product_detail", pk=listing.product_id)
+    return render(
+        request,
+        "listing_form.html",
+        {
+            "today": timezone.localdate(),
+            "product_count": Product.objects.count(),
+            "product": listing.product,
+            "listing": listing,
+            "page_title": "Edit listing",
             "form": form,
         },
     )

@@ -1,6 +1,6 @@
 from django import forms
 
-from .models import Brand, Category, City, Product, Store
+from .models import Brand, Category, City, Listing, Product, Store
 
 
 class CityForm(forms.ModelForm):
@@ -50,3 +50,21 @@ class ProductForm(forms.ModelForm):
         widgets = {
             "description": forms.Textarea(attrs={"rows": 3}),
         }
+
+
+class ListingForm(forms.ModelForm):
+    class Meta:
+        model = Listing
+        fields = ["store", "is_active"]
+
+    def __init__(self, *args, product=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        if product is not None:
+            listed = Listing.objects.filter(product=product).values_list("store_id", flat=True)
+            self.fields["store"].queryset = Store.objects.exclude(pk__in=listed).order_by("name")
+
+
+class ListingActiveForm(forms.ModelForm):
+    class Meta:
+        model = Listing
+        fields = ["is_active"]

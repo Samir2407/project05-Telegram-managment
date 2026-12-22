@@ -70,7 +70,10 @@
   <div class="card span-4">
     <div class="card-header">
       <h3>Current prices</h3>
-      <small class="card-meta">{{ available_count }} of {{ total_count }} store{{ total_count|pluralize }}</small>
+      <div class="card-header__aside">
+        <small class="card-meta">{{ available_count }} of {{ total_count }} store{{ total_count|pluralize }}</small>
+        <a class="text-link" href="{% url 'listing_create' product.pk %}">Add store</a>
+      </div>
     </div>
     <div class="card-list">
       {% for row in rows %}
@@ -89,6 +92,9 @@
           {% endif %}
         </small>
         <small class="store-price__note">{{ row.note }}</small>
+        <div class="store-price__actions">
+          <a href="{% url 'listing_edit' row.listing.pk %}">Edit listing</a>
+        </div>
       </div>
       {% empty %}
       <div class="empty-note">
