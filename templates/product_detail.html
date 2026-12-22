@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}White sugar · Valley Deals{% endblock %}
 
@@ -89,6 +90,6 @@
 {% endblock %}
 
 {% block scripts %}
-<script src="vendor/chart.umd.min.js"></script>
-<script src="js/product.js"></script>
+<script src="{% static 'vendor/chart.umd.min.js' %}"></script>
+<script src="{% static 'js/product.js' %}"></script>
 {% endblock %}
