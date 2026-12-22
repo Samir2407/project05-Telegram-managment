@@ -2,12 +2,15 @@ from collections import defaultdict
 from datetime import timedelta
 from decimal import ROUND_HALF_UP, Decimal
 
+from django.contrib import messages
 from django.db.models import Count, F, Q
 from django.db.models.functions import TruncDate
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
+from django.views.decorators.http import require_POST
 
-from .models import City, Price, Product, Promo, Store
+from .forms import BrandForm, CategoryForm, CityForm
+from .models import Brand, Category, City, Price, Product, Promo, Store
 
 
 def dashboard(request):
@@ -298,3 +301,56 @@ def product_detail(request, pk):
             "chart_data": {"labels": labels, "series": series},
         },
     )
+
+
+def settings(request):
+    return render(
+        request,
+        "settings.html",
+        {
+            "today": timezone.localdate(),
+            "product_count": Product.objects.count(),
+            "cities": City.objects.all(),
+            "categories": Category.objects.all(),
+            "brands": Brand.objects.all(),
+            "city_form": CityForm(auto_id="city_%s"),
+            "category_form": CategoryForm(auto_id="category_%s"),
+            "brand_form": BrandForm(auto_id="brand_%s"),
+        },
+    )
+
+
+@require_POST
+def city_create(request):
+    form = CityForm(request.POST)
+    if form.is_valid():
+        form.save()
+        messages.success(request, "City added.")
+    else:
+        messages.error(request, "City was not added. A city with that name may already exist.")
+    return redirect("settings")
+
+
+@require_POST
+def category_create(request):
+    form = CategoryForm(request.POST)
+    if form.is_valid():
+        form.save()
+        messages.success(request, "Category added.")
+    else:
+        messages.error(
+            request,
+            "Category was not added. A category with that name may already exist.",
+        )
+    return redirect("settings")
+
+
+@require_POST
+def brand_create(request):
+    form = BrandForm(request.POST)
+    if form.is_valid():
+        form.save()
+        messages.success(request, "Brand added.")
+    else:
+        messages.error(request, "Brand was not added. A brand with that name may already exist.")
+    return redirect("settings")

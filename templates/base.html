@@ -29,7 +29,7 @@
 
     <div class="spacer"></div>
 
-    <span class="nav-item is-disabled" title="Settings are not built yet"><i data-icon="gear"></i>Settings</span>
+    <a class="nav-item{% if url_name == 'settings' %} is-active{% endif %}" href="{% url 'settings' %}"><i data-icon="gear"></i>Settings</a>
   </aside>
 
   <div class="main-content">
@@ -53,6 +53,14 @@
   </div>
 </div>
 {% endwith %}
+
+{% if messages %}
+<div class="toast-stack">
+  {% for message in messages %}
+  <div class="toast toast--{{ message.tags }}">{{ message }}</div>
+  {% endfor %}
+</div>
+{% endif %}
 
 <script src="{% static 'js/icons.js' %}"></script>
 {% block scripts %}{% endblock %}
