@@ -20,7 +20,9 @@
     <a class="nav-item{% if url_name == 'dashboard' %} is-active{% endif %}" href="{% url 'dashboard' %}">
       <i data-icon="grid"></i>Dashboard
     </a>
-    <span class="nav-item is-disabled" title="The Products page is not built yet"><i data-icon="box"></i>Products</span>
+    <a class="nav-item{% if url_name == 'product_list' %} is-active{% endif %}" href="{% url 'product_list' %}">
+      <i data-icon="box"></i>Products{% if product_count %}<b class="nav-badge">{{ product_count }}</b>{% endif %}
+    </a>
     <span class="nav-item is-disabled" title="Posts are not built yet"><i data-icon="send"></i>Posts</span>
     <span class="nav-item is-disabled" title="Stores are not built yet"><i data-icon="store"></i>Stores</span>
     <span class="nav-item is-disabled" title="Baskets are not built yet"><i data-icon="cart"></i>Baskets</span>
@@ -32,7 +34,10 @@
 
   <div class="main-content">
     <header class="topbar">
-      <label class="search-field"><i data-icon="search"></i><input placeholder="Search products, stores, posts"></label>
+      <form class="search-field" action="{% url 'product_list' %}" method="get" role="search">
+        <i data-icon="search"></i>
+        <input type="search" name="search" value="{{ request.GET.search }}" placeholder="Search products" aria-label="Search products" autocomplete="off">
+      </form>
       <span class="spacer"></span>
       <span class="date-chip">{{ today|date:"D, j M Y" }}</span>
       <button class="icon-button icon-button--notification" type="button" aria-label="Notifications" title="Notifications are not built yet" disabled>

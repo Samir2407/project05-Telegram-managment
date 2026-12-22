@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Products · Valley Deals{% endblock %}
+
+{% block content %}
+<section class="view is-active page-view" id="products">
+  <div class="page-header">
+    <div class="product-icon"><i data-icon="box"></i></div>
+    <div>
+      <p>Catalog{% if search %} / search{% endif %}</p>
+      <h1>{% if search %}Results for “{{ search }}”{% else %}Products{% endif %}</h1>
+    </div>
+    <span class="spacer"></span>
+    <span class="header-meta">{{ products|length }} product{{ products|length|pluralize }}</span>
+  </div>
+
+  {% if products %}
+  <div class="product-grid">
+    {% for product in products %}
+    <div class="card product-card">
+      <div class="product-card__top">
+        <div class="product-icon product-icon--small"><i data-icon="box"></i></div>
+        <span class="product-card__category">{{ product.category.name }}</span>
+      </div>
+      <h2>{{ product.name }}</h2>
+      <p class="product-card__meta">{{ product.size|floatformat:"-3" }} {{ product.get_unit_display }}{% if product.brand %} · {{ product.brand.name }}{% endif %}</p>
+      <div class="product-card__footer">
+        <span>{{ product.active_listings }} store{{ product.active_listings|pluralize }}</span>
+        <span class="product-card__link">Price history <i data-icon="arrow"></i></span>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="card empty-panel">
+    <i data-icon="box"></i>
+    {% if search %}
+    <h2>No products match “{{ search }}”</h2>
+    <p>Try a different name, brand or category. <a href="{% url 'product_list' %}">Clear search</a></p>
+    {% else %}
+    <h2>No products yet</h2>
+    <p>Products will appear here once they are added.</p>
+    {% endif %}
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

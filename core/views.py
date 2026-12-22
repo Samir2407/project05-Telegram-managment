@@ -74,3 +74,34 @@ def dashboard(request):
         },
     )
 
+
+def product_list(request):
+    search = request.GET.get("search", "").strip()
+    products = (
+        Product.objects.select_related("category", "brand")
+        .annotate(
+            active_listings=Count(
+                "listings",
+                filter=Q(listings__is_active=True, listings__store__is_active=True),
+            )
+        )
+        .order_by("name")
+    )
+    if search:
+        products = products.filter(
+            Q(name__icontains=search)
+            | Q(brand__name__icontains=search)
+            | Q(category__name__icontains=search)
+        )
+
+    return render(
+        request,
+        "product_list.html",
+        {
+            "today": timezone.localdate(),
+            "product_count": Product.objects.count(),
+            "products": products,
+            "search": search,
+        },
+    )
+
