@@ -9,7 +9,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
-from .forms import BrandForm, CategoryForm, CityForm
+from .forms import BrandForm, CategoryForm, CityForm, StoreForm
 from .models import Brand, Category, City, Price, Product, Promo, Store
 
 
@@ -354,3 +354,52 @@ def brand_create(request):
     else:
         messages.error(request, "Brand was not added. A brand with that name may already exist.")
     return redirect("settings")
+
+
+def store_list(request):
+    return render(
+        request,
+        "store_list.html",
+        {
+            "today": timezone.localdate(),
+            "product_count": Product.objects.count(),
+            "stores": Store.objects.select_related("city").order_by("name"),
+        },
+    )
+
+
+def store_create(request):
+    form = StoreForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        store = form.save()
+        messages.success(request, f"Store “{store.name}” added.")
+        return redirect("store_list")
+    return render(
+        request,
+        "store_form.html",
+        {
+            "today": timezone.localdate(),
+            "product_count": Product.objects.count(),
+            "page_title": "Add store",
+            "form": form,
+        },
+    )
+
+
+def store_edit(request, pk):
+    store = get_object_or_404(Store, pk=pk)
+    form = StoreForm(request.POST or None, instance=store)
+    if request.method == "POST" and form.is_valid():
+        store = form.save()
+        messages.success(request, f"Store “{store.name}” updated.")
+        return redirect("store_list")
+    return render(
+        request,
+        "store_form.html",
+        {
+            "today": timezone.localdate(),
+            "product_count": Product.objects.count(),
+            "page_title": f"Edit {store.name}",
+            "form": form,
+        },
+    )

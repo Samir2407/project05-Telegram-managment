@@ -1,6 +1,6 @@
 from django import forms
 
-from .models import Brand, Category, City
+from .models import Brand, Category, City, Store
 
 
 class CityForm(forms.ModelForm):
@@ -31,4 +31,13 @@ class BrandForm(forms.ModelForm):
             "name": forms.TextInput(
                 attrs={"placeholder": "New brand", "aria-label": "Brand name"}
             ),
+        }
+
+
+class StoreForm(forms.ModelForm):
+    class Meta:
+        model = Store
+        fields = ["name", "city", "address", "map_url", "opening_date", "is_active", "is_new"]
+        widgets = {
+            "opening_date": forms.DateInput(attrs={"type": "date"}),
         }

@@ -248,7 +248,7 @@ a {
   gap: 16px;
 }
 
-.form-card > div {
+.form-card > div:not(.form-actions) {
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -310,6 +310,7 @@ a {
 
 .form-actions {
   display: flex;
+  flex-direction: row;
   justify-content: flex-end;
   gap: 10px;
 }
@@ -365,6 +366,42 @@ a {
   flex: 1;
 }
 
+/* Simple record lists (stores, etc.). */
+.list-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  overflow: auto;
+}
+
+.list-row {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px;
+}
+
+.list-row h3 {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+
+.list-row__meta {
+  color: var(--color-text-muted);
+  font-size: 12.5px;
+}
+
+.list-row__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 @media (max-width: 900px) {
   .view.page-view {
     display: block;
@@ -376,5 +413,14 @@ a {
 
   .settings-grid {
     grid-template-columns: 1fr;
+  }
+
+  .list-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .list-row__actions {
+    justify-content: flex-start;
   }
 }

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Stores · Valley Deals{% endblock %}
+
+{% block content %}
+<section class="view is-active page-view" id="stores">
+  <div class="page-header">
+    <div class="product-icon"><i data-icon="store"></i></div>
+    <div>
+      <p>Catalog</p>
+      <h1>Stores</h1>
+    </div>
+    <span class="spacer"></span>
+    <span class="header-meta">{{ stores|length }} store{{ stores|length|pluralize }}</span>
+    <a class="button" href="{% url 'store_create' %}"><i data-icon="plus"></i>Add store</a>
+  </div>
+
+  {% if stores %}
+  <div class="list-stack">
+    {% for store in stores %}
+    <div class="card list-row">
+      <div>
+        <h3>{{ store.name }}</h3>
+        <span class="list-row__meta">{{ store.city.name }}{% if store.address %} · {{ store.address }}{% endif %}</span>
+      </div>
+      <div class="list-row__actions">
+        <span class="list-row__meta">{% if store.is_active %}Active{% else %}Inactive{% endif %}{% if store.is_new %} · New{% endif %}</span>
+        <a class="button button--secondary" href="{% url 'store_edit' store.pk %}">Edit</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="card empty-panel">
+    <i data-icon="store"></i>
+    <h2>No stores yet</h2>
+    <p>Add the first store to start recording prices.</p>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

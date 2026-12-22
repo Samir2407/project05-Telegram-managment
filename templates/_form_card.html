@@ -1,0 +1,8 @@
+<form class="card form-card" method="post">
+  {% csrf_token %}
+  {{ form.as_div }}
+  <div class="form-actions">
+    <a class="button button--secondary" href="{{ cancel_url }}">Cancel</a>
+    <button class="button" type="submit">{{ submit_label }}</button>
+  </div>
+</form>
