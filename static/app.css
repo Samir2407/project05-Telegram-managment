@@ -1,0 +1,61 @@
+/* Small additions needed to make the reference design work as Django pages. */
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.button:disabled,
+.icon-button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.button:disabled:hover,
+.icon-button:disabled:hover {
+  transform: none;
+  filter: none;
+}
+
+.nav-item.is-disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.nav-item.is-disabled:hover {
+  background: none;
+  color: var(--color-text-muted);
+}
+
+.quick-action:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.quick-action:disabled:hover {
+  transform: none;
+}
+
+/* Direct empty state for things that do not exist yet. */
+.empty-note {
+  flex: 1;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 5px;
+  min-height: 110px;
+  padding: 18px;
+  border: 1px dashed var(--color-border);
+  border-radius: 16px;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.empty-note b {
+  color: var(--color-text);
+}
+
+.empty-note [data-icon] {
+  width: 24px;
+  height: 24px;
+}
