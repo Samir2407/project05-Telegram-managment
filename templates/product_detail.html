@@ -96,6 +96,7 @@
           <a href="{% url 'listing_edit' row.listing.pk %}">Edit listing</a>
           {% if row.listing.is_active and row.listing.store.is_active %}
           <a href="{% url 'price_create' row.listing.pk %}">Record price</a>
+          <a href="{% url 'promo_create' row.listing.pk %}">Record promo</a>
           {% endif %}
         </div>
       </div>

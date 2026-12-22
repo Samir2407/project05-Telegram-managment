@@ -1,4 +1,5 @@
 from django import forms
+from django.utils import timezone
 
 from .models import Brand, Category, City, Listing, Product, Store
 
@@ -77,3 +78,45 @@ class PriceForm(forms.Form):
         decimal_places=2,
         min_value=0,
     )
+
+
+class PromoForm(forms.Form):
+    value_uzs = forms.DecimalField(
+        label="Promo price (UZS)",
+        max_digits=16,
+        decimal_places=2,
+        min_value=0,
+    )
+    old_value_uzs = forms.DecimalField(
+        label="Old price (UZS)",
+        max_digits=16,
+        decimal_places=2,
+        min_value=0,
+        required=False,
+    )
+    starts_at = forms.DateTimeField(
+        label="Starts at",
+        initial=timezone.now,
+        widget=forms.DateTimeInput(
+            attrs={"type": "datetime-local"},
+            format="%Y-%m-%dT%H:%M",
+        ),
+        input_formats=["%Y-%m-%dT%H:%M", "%Y-%m-%d %H:%M", "%Y-%m-%d %H:%M:%S"],
+    )
+    ends_at = forms.DateTimeField(
+        label="Ends at",
+        required=False,
+        widget=forms.DateTimeInput(
+            attrs={"type": "datetime-local"},
+            format="%Y-%m-%dT%H:%M",
+        ),
+        input_formats=["%Y-%m-%dT%H:%M", "%Y-%m-%d %H:%M", "%Y-%m-%d %H:%M:%S"],
+    )
+
+    def clean(self):
+        cleaned_data = super().clean()
+        starts_at = cleaned_data.get("starts_at")
+        ends_at = cleaned_data.get("ends_at")
+        if starts_at and ends_at and ends_at <= starts_at:
+            self.add_error("ends_at", "End time must be after start time.")
+        return cleaned_data

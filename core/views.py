@@ -17,6 +17,7 @@ from .forms import (
     ListingForm,
     PriceForm,
     ProductForm,
+    PromoForm,
     StoreForm,
 )
 from .models import Brand, Category, City, Listing, Price, Product, Promo, Store
@@ -522,6 +523,35 @@ def price_create(request, listing_id):
             "product": listing.product,
             "listing": listing,
             "page_title": "Record price",
+            "form": form,
+        },
+    )
+
+
+def promo_create(request, listing_id):
+    listing = get_object_or_404(
+        Listing.objects.select_related("product", "store__city"),
+        pk=listing_id,
+    )
+    form = PromoForm(request.POST if request.method == "POST" else None)
+    if request.method == "POST" and form.is_valid():
+        listing.record_promo(
+            value=form.cleaned_data["value_uzs"],
+            old_value=form.cleaned_data["old_value_uzs"],
+            starts_at=form.cleaned_data["starts_at"],
+            ends_at=form.cleaned_data["ends_at"],
+        )
+        messages.success(request, f"Promo recorded for {listing.store.name}.")
+        return redirect("product_detail", pk=listing.product_id)
+    return render(
+        request,
+        "promo_form.html",
+        {
+            "today": timezone.localdate(),
+            "product_count": Product.objects.count(),
+            "product": listing.product,
+            "listing": listing,
+            "page_title": "Record promo",
             "form": form,
         },
     )
