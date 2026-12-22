@@ -1,5 +1,9 @@
 /* Small additions needed to make the reference design work as Django pages. */
 
+:root {
+  --chart-area-fill: rgba(126, 230, 166, 0.13);
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -35,6 +39,34 @@ a {
 .quick-action:disabled:hover {
   transform: none;
 }
+
+.segmented-control a {
+  padding: 6px 13px;
+  border-radius: 9px;
+  color: var(--color-text-muted);
+  font-weight: 600;
+  font-size: 12.5px;
+}
+
+.segmented-control a.is-active {
+  background: var(--color-text);
+  color: #0b0b10;
+}
+
+.chart-legend {
+  flex-wrap: wrap;
+}
+
+.chart-legend button {
+  white-space: nowrap;
+}
+
+.chart-legend button:nth-child(1) { --entity-color: var(--color-green); }
+.chart-legend button:nth-child(2) { --entity-color: var(--color-blue); }
+.chart-legend button:nth-child(3) { --entity-color: var(--color-yellow); }
+.chart-legend button:nth-child(4) { --entity-color: var(--color-orange); }
+.chart-legend button:nth-child(5) { --entity-color: var(--color-violet); }
+.chart-legend button:nth-child(6) { --entity-color: var(--color-pink); }
 
 /* Direct empty state for things that do not exist yet. */
 .empty-note {
@@ -174,6 +206,11 @@ a {
 .empty-panel a {
   color: var(--color-blue);
   font-weight: 700;
+}
+
+/* The product history chart is rendered into a canvas by product.js. */
+.line-chart canvas {
+  display: block;
 }
 
 @media (max-width: 900px) {

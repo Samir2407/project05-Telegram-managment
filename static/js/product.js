@@ -9,11 +9,11 @@
   const muted = style.getPropertyValue('--color-text-muted').trim();
   const border = style.getPropertyValue('--color-border').trim();
   const compact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 });
-  const escape = (value) =>
-    String(value).replace(/[&<>"']/g, (character) => {
-      const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
-      return entities[character];
-    });
+  const legendButtons = [...legend.querySelectorAll('button[data-series]')];
+  const colors = legendButtons.map(
+    (button) => getComputedStyle(button.querySelector('i')).backgroundColor,
+  );
+  const labelStep = Math.max(1, Math.ceil((data.labels.length - 1) / 6));
 
   Chart.defaults.font.family = 'Manrope, system-ui, sans-serif';
   Chart.defaults.font.size = 12;
@@ -26,8 +26,8 @@
       datasets: data.series.map((series, index) => ({
         label: series.name,
         data: series.values,
-        borderColor: series.color,
-        backgroundColor: index === 0 ? 'rgba(126, 230, 166, 0.13)' : 'transparent',
+        borderColor: colors[index],
+        backgroundColor: index === 0 ? style.getPropertyValue('--chart-area-fill').trim() : 'transparent',
         fill: index === 0 ? 'origin' : false,
         borderWidth: 3,
         pointRadius: 0,
@@ -63,7 +63,17 @@
         x: {
           grid: { display: false },
           border: { display: false },
-          ticks: { color: muted, maxTicksLimit: 7, font: { size: 11, weight: '500' } },
+          ticks: {
+            color: muted,
+            autoSkip: false,
+            maxRotation: 0,
+            minRotation: 0,
+            font: { size: 11, weight: '500' },
+            callback: (value, index) => {
+              const isLast = index === data.labels.length - 1;
+              return isLast || index % labelStep === 0 ? data.labels[index] : '';
+            },
+          },
         },
         y: {
           grid: { color: border, drawTicks: false },
@@ -77,13 +87,6 @@
       },
     },
   });
-
-  legend.innerHTML = data.series
-    .map(
-      (series, index) =>
-        `<button type="button" class="is-active" data-series="${index}" aria-pressed="true" style="--entity-color:${series.color}"><i></i>${escape(series.name)}</button>`,
-    )
-    .join('');
 
   legend.addEventListener('click', (event) => {
     const button = event.target.closest('button[data-series]');

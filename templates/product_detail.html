@@ -1,95 +1,110 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}White sugar · Valley Deals{% endblock %}
+{% block title %}{{ product.name }} · Valley Deals{% endblock %}
 
 {% block content %}
 <section class="view is-active" id="product">
   <div class="page-header">
     <div class="product-icon"><i data-icon="box"></i></div>
     <div>
-      <p>Products / Groceries</p>
-      <h1>White sugar, 1 kg</h1>
+      <p>Products / {{ product.category.name }}{% if product.brand %} / {{ product.brand.name }}{% endif %}</p>
+      <h1>{{ product.name }}, {{ product.size|floatformat:"-3" }} {{ product.get_unit_display }}</h1>
     </div>
     <span class="spacer"></span>
-    <button class="button button--secondary" type="button">Edit product</button>
-    <button class="button" type="button">
+    <button class="button button--secondary" type="button" disabled title="Product editing is not built yet">Edit product</button>
+    <button class="button" type="button" disabled title="Posts are not built yet">
       <i data-icon="send"></i>Create price post
     </button>
   </div>
 
   <div class="card metric-card">
     <span class="metric-label">Lowest price</span>
-    <div class="metric-value is-best">10,400</div>
-    <span class="metric-label">UZS · Korzinka, Kokand</span>
+    <div class="metric-value is-best">{% if lowest_price_display %}{{ lowest_price_display }}{% else %}—{% endif %}</div>
+    <span class="metric-label">{% if lowest_store %}UZS · {{ lowest_store }}{% else %}no current prices{% endif %}</span>
   </div>
   <div class="card metric-card">
     <span class="metric-label">Average</span>
-    <div class="metric-value">10,950</div>
-    <span class="metric-label">UZS across 3 stores</span>
+    <div class="metric-value">{% if average_display %}{{ average_display }}{% else %}—{% endif %}</div>
+    <span class="metric-label">UZS across {{ available_count }} store{{ available_count|pluralize }}</span>
   </div>
   <div class="card metric-card">
     <span class="metric-label">30-day change</span>
-    <div class="metric-value">−3.7%<span class="metric-delta is-positive">cheaper</span></div>
-    <span class="metric-label">at the cheapest store</span>
+    <div class="metric-value">{{ change_display }}{% if change_tone %}<span class="metric-delta is-{{ change_tone }}">{{ change_label }}</span>{% endif %}</div>
+    <span class="metric-label">{{ change_context }}</span>
   </div>
   <div class="card metric-card">
     <span class="metric-label">Availability</span>
-    <div class="metric-value">3 / 4</div>
+    <div class="metric-value">{{ available_count }} / {{ total_count }}</div>
     <span class="metric-label">stores stock it</span>
   </div>
 
   <div class="card span-8">
     <div class="card-header">
-      <h3>Price history<small>UZS per kg</small></h3>
-      <div class="chart-legend" id="store-legend"></div>
-      <div class="segmented-control">
-        <button type="button">7d</button>
-        <button type="button" class="is-active">30d</button>
-        <button type="button">90d</button>
+      <h3>Price history<small>UZS per {{ product.size|floatformat:"-3" }} {{ product.get_unit_display }}</small></h3>
+      {% if chart_data.series %}
+      <div class="chart-legend" id="store-legend">
+        {% for series in chart_data.series %}
+        <button type="button" class="is-active" data-series="{{ forloop.counter0 }}" aria-pressed="true"><i></i>{{ series.name }}</button>
+        {% endfor %}
+      </div>
+      {% endif %}
+      <div class="segmented-control" aria-label="Price history range">
+        <a class="{% if range_key == '7' %}is-active{% endif %}" href="?range=7">7d</a>
+        <a class="{% if range_key == '30' %}is-active{% endif %}" href="?range=30">30d</a>
+        <a class="{% if range_key == '90' %}is-active{% endif %}" href="?range=90">90d</a>
       </div>
     </div>
+    {% if chart_data.series %}
     <div class="line-chart">
       <canvas id="price-history-chart" role="img" aria-label="Price history"></canvas>
     </div>
+    {% else %}
+    <div class="empty-note">
+      <b>No price history</b>
+      <span>No prices were recorded in this period.</span>
+    </div>
+    {% endif %}
   </div>
 
   <div class="card span-4">
     <div class="card-header">
       <h3>Current prices</h3>
-      <small class="card-meta">Updated today</small>
+      <small class="card-meta">{{ available_count }} of {{ total_count }} store{{ total_count|pluralize }}</small>
     </div>
     <div class="card-list">
-      <div class="store-price is-best">
-        <b>Korzinka · Kokand</b>
-        <span class="store-price__value">10,400</span>
-        <small>Cheapest</small>
-        <small class="store-price__note">9 Dec</small>
+      {% for row in rows %}
+      <div class="store-price{% if row.is_best %} is-best{% endif %}{% if not row.available %} is-unavailable{% endif %}">
+        <b>{{ row.store_name }}</b>
+        <span class="store-price__value">{% if row.available %}{{ row.price_display }}{% else %}—{% endif %}</span>
+        <small>
+          {% if not row.available %}
+            {{ row.status }}
+          {% elif row.promo_percent %}
+            <span class="badge badge--promotion">Promo −{{ row.promo_percent }}%</span>
+          {% elif row.is_best %}
+            Cheapest
+          {% else %}
+            Regular price
+          {% endif %}
+        </small>
+        <small class="store-price__note">{{ row.note }}</small>
       </div>
-      <div class="store-price">
-        <b>Makro · Fergana</b>
-        <span class="store-price__value">10,900</span>
-        <small><span class="badge badge--promotion">Promo −5%</span></small>
-        <small class="store-price__note">+500 vs cheapest</small>
+      {% empty %}
+      <div class="empty-note">
+        <b>No listings yet</b>
+        <span>This product has no stores.</span>
       </div>
-      <div class="store-price">
-        <b>Havas · Andijan</b>
-        <span class="store-price__value">11,500</span>
-        <small>Regular price</small>
-        <small class="store-price__note">+1,100 vs cheapest</small>
-      </div>
-      <div class="store-price is-unavailable">
-        <b>Oqbilol · Margilan</b>
-        <span class="store-price__value">—</span>
-        <small>Not available at this store</small>
-        <small class="store-price__note"></small>
-      </div>
+      {% endfor %}
     </div>
   </div>
 </section>
 {% endblock %}
 
 {% block scripts %}
+{% if chart_data.series %}
+{{ chart_data|json_script:"price-history-data" }}
 <script src="{% static 'vendor/chart.umd.min.js' %}"></script>
 <script src="{% static 'js/product.js' %}"></script>
+{% endif %}
 {% endblock %}
