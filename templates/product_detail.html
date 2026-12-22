@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}White sugar · Valley Deals{% endblock %}
+
+{% block content %}
+<section class="view is-active" id="product">
+  <div class="page-header">
+    <div class="product-icon"><i data-icon="box"></i></div>
+    <div>
+      <p>Products / Groceries</p>
+      <h1>White sugar, 1 kg</h1>
+    </div>
+    <span class="spacer"></span>
+    <button class="button button--secondary" type="button">Edit product</button>
+    <button class="button" type="button">
+      <i data-icon="send"></i>Create price post
+    </button>
+  </div>
+
+  <div class="card metric-card">
+    <span class="metric-label">Lowest price</span>
+    <div class="metric-value is-best">10,400</div>
+    <span class="metric-label">UZS · Korzinka, Kokand</span>
+  </div>
+  <div class="card metric-card">
+    <span class="metric-label">Average</span>
+    <div class="metric-value">10,950</div>
+    <span class="metric-label">UZS across 3 stores</span>
+  </div>
+  <div class="card metric-card">
+    <span class="metric-label">30-day change</span>
+    <div class="metric-value">−3.7%<span class="metric-delta is-positive">cheaper</span></div>
+    <span class="metric-label">at the cheapest store</span>
+  </div>
+  <div class="card metric-card">
+    <span class="metric-label">Availability</span>
+    <div class="metric-value">3 / 4</div>
+    <span class="metric-label">stores stock it</span>
+  </div>
+
+  <div class="card span-8">
+    <div class="card-header">
+      <h3>Price history<small>UZS per kg</small></h3>
+      <div class="chart-legend" id="store-legend"></div>
+      <div class="segmented-control">
+        <button type="button">7d</button>
+        <button type="button" class="is-active">30d</button>
+        <button type="button">90d</button>
+      </div>
+    </div>
+    <div class="line-chart">
+      <canvas id="price-history-chart" role="img" aria-label="Price history"></canvas>
+    </div>
+  </div>
+
+  <div class="card span-4">
+    <div class="card-header">
+      <h3>Current prices</h3>
+      <small class="card-meta">Updated today</small>
+    </div>
+    <div class="card-list">
+      <div class="store-price is-best">
+        <b>Korzinka · Kokand</b>
+        <span class="store-price__value">10,400</span>
+        <small>Cheapest</small>
+        <small class="store-price__note">9 Dec</small>
+      </div>
+      <div class="store-price">
+        <b>Makro · Fergana</b>
+        <span class="store-price__value">10,900</span>
+        <small><span class="badge badge--promotion">Promo −5%</span></small>
+        <small class="store-price__note">+500 vs cheapest</small>
+      </div>
+      <div class="store-price">
+        <b>Havas · Andijan</b>
+        <span class="store-price__value">11,500</span>
+        <small>Regular price</small>
+        <small class="store-price__note">+1,100 vs cheapest</small>
+      </div>
+      <div class="store-price is-unavailable">
+        <b>Oqbilol · Margilan</b>
+        <span class="store-price__value">—</span>
+        <small>Not available at this store</small>
+        <small class="store-price__note"></small>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="vendor/chart.umd.min.js"></script>
+<script src="js/product.js"></script>
+{% endblock %}
