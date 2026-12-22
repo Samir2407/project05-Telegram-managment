@@ -8,26 +8,26 @@
   <div class="stat-cards">
     <div class="card stat-card stat-card--highlight">
       <span class="metric-label">Channel audience</span>
-      <div class="metric-value">12,480<span class="metric-delta is-positive">+312</span></div>
-      <span class="metric-label">new this week</span>
+      <div class="metric-value">—</div>
+      <span class="metric-label">Telegram audience not connected yet</span>
       <span class="stat-link"><i data-icon="arrow"></i></span>
     </div>
     <div class="card stat-card">
       <span class="metric-label">Products</span>
-      <div class="metric-value">1,240<span class="metric-delta is-positive">+32</span></div>
-      <span class="metric-label">new this month</span>
+      <div class="metric-value">{{ product_count }}</div>
+      <span class="metric-label">in {{ category_count }} categories</span>
       <span class="stat-link"><i data-icon="arrow"></i></span>
     </div>
     <div class="card stat-card">
       <span class="metric-label">Stores</span>
-      <div class="metric-value">48</div>
-      <span class="metric-label">across 5 cities</span>
+      <div class="metric-value">{{ store_count }}</div>
+      <span class="metric-label">across {{ city_count }} cities</span>
       <span class="stat-link"><i data-icon="arrow"></i></span>
     </div>
     <div class="card stat-card">
       <span class="metric-label">Active promotions</span>
-      <div class="metric-value">67<span class="metric-delta is-negative">9 ending</span></div>
-      <span class="metric-label">within 48 hours</span>
+      <div class="metric-value">{{ promo_count }}{% if ending_soon %}<span class="metric-delta is-negative">{{ ending_soon }} ending</span>{% endif %}</div>
+      <span class="metric-label">{% if ending_soon %}within 48 hours{% else %}running now{% endif %}</span>
       <span class="stat-link"><i data-icon="arrow"></i></span>
     </div>
   </div>
@@ -91,6 +91,7 @@
 {% endblock %}
 
 {% block scripts %}
+{{ chart_data|json_script:"dashboard-data" }}
 <script src="{% static 'vendor/chart.umd.min.js' %}"></script>
 <script src="{% static 'js/charts.js' %}"></script>
 <script src="{% static 'js/dashboard.js' %}"></script>
