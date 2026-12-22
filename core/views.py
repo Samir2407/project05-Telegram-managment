@@ -15,6 +15,7 @@ from .forms import (
     CityForm,
     ListingActiveForm,
     ListingForm,
+    PriceForm,
     ProductForm,
     StoreForm,
 )
@@ -497,6 +498,30 @@ def listing_edit(request, pk):
             "product": listing.product,
             "listing": listing,
             "page_title": "Edit listing",
+            "form": form,
+        },
+    )
+
+
+def price_create(request, listing_id):
+    listing = get_object_or_404(
+        Listing.objects.select_related("product", "store__city"),
+        pk=listing_id,
+    )
+    form = PriceForm(request.POST if request.method == "POST" else None)
+    if request.method == "POST" and form.is_valid():
+        listing.record_price(form.cleaned_data["value_uzs"])
+        messages.success(request, f"New price recorded for {listing.store.name}.")
+        return redirect("product_detail", pk=listing.product_id)
+    return render(
+        request,
+        "price_form.html",
+        {
+            "today": timezone.localdate(),
+            "product_count": Product.objects.count(),
+            "product": listing.product,
+            "listing": listing,
+            "page_title": "Record price",
             "form": form,
         },
     )

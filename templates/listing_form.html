@@ -12,14 +12,16 @@
     </div>
   </div>
 
-  {% if listing %}
-  <div class="card listing-target">
-    <span class="metric-label">Store</span>
-    <b>{{ listing.store.name }} · {{ listing.store.city.name }}</b>
-  </div>
-  {% endif %}
+  <div class="form-stack">
+    {% if listing %}
+    <div class="card listing-target">
+      <span class="metric-label">Store</span>
+      <b>{{ listing.store.name }} · {{ listing.store.city.name }}</b>
+    </div>
+    {% endif %}
 
-  {% url 'product_detail' product.pk as cancel_url %}
-  {% include "_form_card.html" with cancel_url=cancel_url submit_label="Save listing" %}
+    {% url 'product_detail' product.pk as cancel_url %}
+    {% include "_form_card.html" with cancel_url=cancel_url submit_label="Save listing" %}
+  </div>
 </section>
 {% endblock %}

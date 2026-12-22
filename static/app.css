@@ -402,6 +402,14 @@ a {
   flex-wrap: wrap;
 }
 
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  overflow: auto;
+}
+
 /* Listing actions on the product page. */
 .card-header__aside {
   display: flex;

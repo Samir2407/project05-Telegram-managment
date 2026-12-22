@@ -68,3 +68,12 @@ class ListingActiveForm(forms.ModelForm):
     class Meta:
         model = Listing
         fields = ["is_active"]
+
+
+class PriceForm(forms.Form):
+    value_uzs = forms.DecimalField(
+        label="New price (UZS)",
+        max_digits=16,
+        decimal_places=2,
+        min_value=0,
+    )
