@@ -1,5 +1,5 @@
 from collections import defaultdict
-from datetime import timedelta
+from datetime import datetime, time, timedelta
 from decimal import ROUND_HALF_UP, Decimal
 
 from django.contrib import messages
@@ -34,15 +34,23 @@ def dashboard(request):
         listing__latest_promo_seq=F("seq"),
         starts_at__lte=now,
     ).filter(Q(ends_at__isnull=True) | Q(ends_at__gt=now))
-    ending_soon = active_promos.filter(
-        ends_at__isnull=False,
-        ends_at__lte=now + timedelta(hours=48),
-    ).count()
+    promo_stats = active_promos.aggregate(
+        total=Count("id"),
+        ending_soon=Count(
+            "id",
+            filter=Q(ends_at__isnull=False, ends_at__lte=now + timedelta(hours=48)),
+        ),
+    )
 
     first_day = today - timedelta(days=27)
+    window_start = timezone.make_aware(datetime.combine(first_day, time.min))
+    window_end = timezone.make_aware(datetime.combine(first_day + timedelta(days=28), time.min))
     per_day = {
         row["day"]: row["total"]
-        for row in Price.objects.filter(recorded_at__date__gte=first_day)
+        for row in Price.objects.filter(
+            recorded_at__gte=window_start,
+            recorded_at__lt=window_end,
+        )
         .annotate(day=TruncDate("recorded_at"))
         .values("day")
         .annotate(total=Count("id"))
@@ -73,8 +81,8 @@ def dashboard(request):
             "store_count": active_stores.count(),
             "city_count": City.objects.filter(stores__is_active=True).distinct().count(),
             "category_count": Product.objects.values("category_id").distinct().count(),
-            "promo_count": active_promos.count(),
-            "ending_soon": ending_soon,
+            "promo_count": promo_stats["total"],
+            "ending_soon": promo_stats["ending_soon"],
             "chart_data": {
                 "initialPeriod": "week",
                 "unit": "entries",

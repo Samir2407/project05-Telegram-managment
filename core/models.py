@@ -127,10 +127,10 @@ class Listing(models.Model):
             self.refresh_from_db(fields=["latest_price_seq"])
             # None -> 1; otherwise the next number.
             seq = (self.latest_price_seq or 0) + 1
-            
-            new_price = Price(listing=self, seq=seq, value_uzs=value)  
+
+            new_price = Price(listing=self, seq=seq, value_uzs=value)
             new_price.save()
-            
+
             self.latest_price_seq = seq
             self.save(update_fields=["latest_price_seq", "updated_at"])
 
@@ -149,7 +149,7 @@ class Listing(models.Model):
                 ends_at=ends_at,
             )
             new_promo.save()
-            
+
             self.latest_promo_seq = seq
             self.save(update_fields=["latest_promo_seq", "updated_at"])
 
@@ -159,7 +159,7 @@ class Price(models.Model):
     listing = models.ForeignKey(Listing, on_delete=models.CASCADE, related_name="prices")
     seq = models.PositiveIntegerField()
     value_uzs = models.DecimalField("value", max_digits=16, decimal_places=2)
-    recorded_at = models.DateTimeField(default=timezone.now)
+    recorded_at = models.DateTimeField(default=timezone.now, db_index=True)
 
     class Meta:
         # `-seq` gives us decreasing order, so the latest price will be the first one.
@@ -209,8 +209,7 @@ class Promo(models.Model):
                 name="promo_old_value_non_negative",
             ),
             models.CheckConstraint(
-                condition=Q(ends_at__isnull=True)
-                | Q(ends_at__gt=F("starts_at")),
+                condition=Q(ends_at__isnull=True) | Q(ends_at__gt=F("starts_at")),
                 name="promo_ends_after_starts",
             ),
         ]
