@@ -187,6 +187,17 @@ svg {
   min-height: 0;
 }
 
+.main-content--no-topbar {
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.sidebar .search-field {
+  flex: none;
+  max-width: none;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
 .topbar {
   display: flex;
   gap: 10px;
@@ -209,6 +220,7 @@ svg {
 .search-field input {
   all: unset;
   flex: 1;
+  min-width: 0;
   color: var(--color-text);
 }
 
@@ -1311,6 +1323,12 @@ textarea:focus {
   .brand,
   .spacer {
     display: none;
+  }
+
+  .sidebar .search-field {
+    width: 180px;
+    flex: 0 0 180px;
+    margin-bottom: 0;
   }
 
   .main-content {

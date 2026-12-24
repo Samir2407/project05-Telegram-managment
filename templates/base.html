@@ -17,6 +17,11 @@
   <aside class="sidebar">
     <a class="brand" href="{% url 'dashboard' %}"><i class="brand__mark"><span data-icon="logo"></span></i>Valley Deals</a>
 
+    <form class="search-field sidebar-search" action="{% url 'product_list' %}" method="get" role="search">
+      <i data-icon="search"></i>
+      <input type="search" name="search" value="{{ request.GET.search }}" placeholder="Search products" aria-label="Search products" autocomplete="off">
+    </form>
+
     <a class="nav-item{% if url_name == 'dashboard' %} is-active{% endif %}" href="{% url 'dashboard' %}">
       <i data-icon="grid"></i>Dashboard
     </a>
@@ -32,14 +37,11 @@
     <a class="nav-item{% if url_name == 'settings' %} is-active{% endif %}" href="{% url 'settings' %}"><i data-icon="gear"></i>Settings</a>
   </aside>
 
-  <div class="main-content">
+  <div class="main-content{% if url_name != 'dashboard' %} main-content--no-topbar{% endif %}">
+    {% if url_name == 'dashboard' %}
     <header class="topbar">
-      <form class="search-field" action="{% url 'product_list' %}" method="get" role="search">
-        <i data-icon="search"></i>
-        <input type="search" name="search" value="{{ request.GET.search }}" placeholder="Search products" aria-label="Search products" autocomplete="off">
-      </form>
+      <span class="date-chip">{{ today|date:"l, j M Y" }}</span>
       <span class="spacer"></span>
-      <span class="date-chip">{{ today|date:"D, j M Y" }}</span>
       <button class="icon-button icon-button--notification" type="button" aria-label="Notifications" title="Notifications are not built yet" disabled>
         <i data-icon="bell"></i>
       </button>
@@ -48,6 +50,7 @@
       </button>
       <div class="avatar">V</div>
     </header>
+    {% endif %}
 
     {% block content %}{% endblock %}
   </div>
