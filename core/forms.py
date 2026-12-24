@@ -29,9 +29,7 @@ class BrandForm(forms.ModelForm):
         model = Brand
         fields = ["name"]
         widgets = {
-            "name": forms.TextInput(
-                attrs={"placeholder": "New brand", "aria-label": "Brand name"}
-            ),
+            "name": forms.TextInput(attrs={"placeholder": "New brand", "aria-label": "Brand name"}),
         }
 
 
@@ -77,6 +75,11 @@ class PriceForm(forms.Form):
         max_digits=16,
         decimal_places=2,
         min_value=0,
+    )
+    price_date = forms.DateField(
+        label="Price date",
+        initial=timezone.localdate,
+        widget=forms.DateInput(attrs={"type": "date"}),
     )
 
 

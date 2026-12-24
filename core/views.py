@@ -132,6 +132,7 @@ def product_detail(request, pk):
         pk=pk,
     )
     now = timezone.now()
+    today = timezone.localdate()
     listings = list(product.listings.select_related("store__city").order_by("store__name"))
 
     # Fetch the latest price and promo for every active listing in two queries.
@@ -167,11 +168,11 @@ def product_detail(request, pk):
         if promo is not None:
             current_price = promo.value_uzs
             previous_price = price.value_uzs if price is not None else promo.old_value_uzs
-            price_at = promo.starts_at
+            price_at = timezone.localtime(promo.starts_at).date()
         elif price is not None:
             current_price = price.value_uzs
             previous_price = None
-            price_at = price.recorded_at
+            price_at = price.price_date
         else:
             current_price = None
             previous_price = None
@@ -211,7 +212,7 @@ def product_detail(request, pk):
                 "price": current_price,
                 "price_display": (f"{current_price:,.0f}" if current_price is not None else None),
                 "previous_price_display": previous_price_display,
-                "price_date": timezone.localtime(price_at) if price_at is not None else None,
+                "price_date": price_at,
                 "promo_percent": promo_percent,
                 "has_promo": promo is not None,
                 "is_best": False,
@@ -259,9 +260,9 @@ def product_detail(request, pk):
         baseline = (
             Price.objects.filter(
                 listing=cheapest["listing"],
-                recorded_at__lte=now - timedelta(days=30),
+                price_date__lte=today - timedelta(days=30),
             )
-            .order_by("-recorded_at", "-seq")
+            .order_by("-price_date", "-seq")
             .first()
         )
         if baseline is None or baseline.value_uzs == 0:
@@ -289,19 +290,18 @@ def product_detail(request, pk):
     requested_range = request.GET.get("range", "30")
     days = {"7": 7, "30": 30, "90": 90}.get(requested_range, 30)
     range_key = str(days)
-    start = now - timedelta(days=days)
+    start_date = today - timedelta(days=days - 1)
     history = Price.objects.filter(
         listing__product=product,
         listing__is_active=True,
         listing__store__is_active=True,
-        recorded_at__gte=start,
-        recorded_at__lte=now,
-    ).order_by("recorded_at", "seq")
+        price_date__gte=start_date,
+        price_date__lte=today,
+    ).order_by("price_date", "seq")
 
     per_day = defaultdict(dict)
     for price in history:
-        day = timezone.localtime(price.recorded_at).date()
-        per_day[day][price.listing_id] = price.value_uzs
+        per_day[price.price_date][price.listing_id] = price.value_uzs
 
     history_days = sorted(per_day)
     labels = [f"{day.day} {day.strftime('%b')}" for day in history_days]
@@ -326,7 +326,7 @@ def product_detail(request, pk):
         request,
         "product_detail.html",
         {
-            "today": timezone.localdate(),
+            "today": today,
             "product_count": Product.objects.count(),
             "product": product,
             "rows": rows,
@@ -543,7 +543,10 @@ def price_create(request, listing_id):
     )
     form = PriceForm(request.POST if request.method == "POST" else None)
     if request.method == "POST" and form.is_valid():
-        listing.record_price(form.cleaned_data["value_uzs"])
+        listing.record_price(
+            form.cleaned_data["value_uzs"],
+            price_date=form.cleaned_data["price_date"],
+        )
         messages.success(request, f"New price recorded for {listing.store.name}.")
         return redirect("product_detail", pk=listing.product_id)
     return render(
