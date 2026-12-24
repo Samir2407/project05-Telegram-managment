@@ -18,28 +18,7 @@
     </button>
   </div>
 
-  <div class="card metric-card">
-    <span class="metric-label">Lowest price</span>
-    <div class="metric-value is-best">{% if lowest_price_display %}{{ lowest_price_display }}{% else %}—{% endif %}</div>
-    <span class="metric-label">{% if lowest_store %}UZS · {{ lowest_store }}{% else %}no current prices{% endif %}</span>
-  </div>
-  <div class="card metric-card">
-    <span class="metric-label">Average</span>
-    <div class="metric-value">{% if average_display %}{{ average_display }}{% else %}—{% endif %}</div>
-    <span class="metric-label">UZS across {{ available_count }} store{{ available_count|pluralize }}</span>
-  </div>
-  <div class="card metric-card">
-    <span class="metric-label">30-day change</span>
-    <div class="metric-value">{{ change_display }}{% if change_tone %}<span class="metric-delta is-{{ change_tone }}">{{ change_label }}</span>{% endif %}</div>
-    <span class="metric-label">{{ change_context }}</span>
-  </div>
-  <div class="card metric-card">
-    <span class="metric-label">Availability</span>
-    <div class="metric-value">{{ available_count }} / {{ total_count }}</div>
-    <span class="metric-label">stores stock it</span>
-  </div>
-
-  <div class="card span-4">
+  <div class="card product-prices">
     <div class="card-header">
       <h3>Current prices</h3>
       <div class="card-header__aside">
@@ -87,7 +66,18 @@
     </div>
   </div>
 
-  <div class="card span-8">
+  <div class="card metric-card product-metric product-metric--average">
+    <span class="metric-label">Average</span>
+    <div class="metric-value">{% if average_display %}{{ average_display }}{% else %}—{% endif %}</div>
+    <span class="metric-label">UZS across {{ available_count }} store{{ available_count|pluralize }}</span>
+  </div>
+  <div class="card metric-card product-metric product-metric--availability">
+    <span class="metric-label">Availability</span>
+    <div class="metric-value">{{ available_count }} / {{ total_count }}</div>
+    <span class="metric-label">stores stock it</span>
+  </div>
+
+  <div class="card product-history">
     <div class="card-header">
       <h3>Price history<small>{% if selected_store_name %}{{ selected_store_name }} · {% endif %}UZS per {{ product.size|floatformat:"-3" }} {{ product.get_unit_display }}</small></h3>
       <div class="segmented-control" aria-label="Price history range">

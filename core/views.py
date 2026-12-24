@@ -239,49 +239,11 @@ def product_detail(request, pk):
             day = row["starts_at"]
             row["date_display"] = f"{day.day} {day.strftime('%b')}"
 
-    lowest_price_display = f"{cheapest['price']:,.0f}" if cheapest is not None else None
-    lowest_store = cheapest["store_name"] if cheapest is not None else None
-
     average_display = None
     if available_rows:
         average = sum((row["price"] for row in available_rows), Decimal(0)) / len(available_rows)
         average = average.quantize(Decimal("1"), rounding=ROUND_HALF_UP)
         average_display = f"{average:,.0f}"
-
-    change_display = "—"
-    change_label = ""
-    change_tone = ""
-    change_context = "no current prices"
-    if cheapest is not None:
-        baseline = (
-            Price.objects.filter(
-                listing=cheapest["listing"],
-                starts_at__lte=today - timedelta(days=30),
-            )
-            .order_by("-starts_at", "-seq")
-            .first()
-        )
-        if baseline is None or baseline.value_uzs == 0:
-            change_context = "not enough history"
-        else:
-            percent = (
-                (cheapest["price"] - baseline.value_uzs) / baseline.value_uzs * 100
-            ).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
-            if percent < 0:
-                change_display = f"−{abs(percent):.1f}%"
-                change_label = "cheaper"
-                change_tone = "positive"
-            elif percent > 0:
-                change_display = f"+{percent:.1f}%"
-                change_label = "more expensive"
-                change_tone = "negative"
-            else:
-                change_display = "0.0%"
-            change_context = (
-                "at the cheapest store, incl. current promo"
-                if cheapest["has_promo"]
-                else "at the cheapest store"
-            )
 
     requested_listing = request.GET.get("listing", "")
     selected_listing = next(
@@ -339,15 +301,9 @@ def product_detail(request, pk):
             "product_count": Product.objects.count(),
             "product": product,
             "rows": rows,
-            "lowest_price_display": lowest_price_display,
-            "lowest_store": lowest_store,
             "average_display": average_display,
             "available_count": len(available_rows),
             "total_count": len(rows),
-            "change_display": change_display,
-            "change_label": change_label,
-            "change_tone": change_tone,
-            "change_context": change_context,
             "range_key": range_key,
             "selected_listing_id": selected_listing.pk if selected_listing else None,
             "has_active_listings": bool(active_listings),

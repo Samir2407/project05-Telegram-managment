@@ -362,6 +362,10 @@ svg {
   grid-column: span 5;
 }
 
+.span-6 {
+  grid-column: span 6;
+}
+
 .span-7 {
   grid-column: span 7;
 }
@@ -673,6 +677,26 @@ svg {
 #product {
   grid-template-columns: repeat(12, minmax(0, 1fr));
   grid-template-rows: auto auto minmax(0, 1fr);
+}
+
+#product .product-prices {
+  grid-column: 1 / span 6;
+  grid-row: 2 / span 2;
+}
+
+#product .product-metric--average {
+  grid-column: 7 / span 3;
+  grid-row: 2;
+}
+
+#product .product-metric--availability {
+  grid-column: 10 / span 3;
+  grid-row: 2;
+}
+
+#product .product-history {
+  grid-column: 7 / span 6;
+  grid-row: 3;
 }
 
 .page-header {
