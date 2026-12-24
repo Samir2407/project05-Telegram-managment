@@ -76,8 +76,8 @@ class PriceForm(forms.Form):
         decimal_places=2,
         min_value=0,
     )
-    price_date = forms.DateField(
-        label="Price date",
+    starts_at = forms.DateField(
+        label="Starts at",
         initial=timezone.localdate,
         widget=forms.DateInput(attrs={"type": "date"}),
     )

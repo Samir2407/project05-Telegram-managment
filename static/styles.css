@@ -907,7 +907,6 @@ svg {
 }
 
 .store-price.is-best {
-  border-color: var(--color-green);
   background: linear-gradient(90deg, #7ee6a61c, var(--color-surface-raised));
 }
 

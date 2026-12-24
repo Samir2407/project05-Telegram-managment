@@ -1,42 +1,39 @@
 (() => {
   const canvas = document.getElementById('price-history-chart');
   const dataNode = document.getElementById('price-history-data');
-  const legend = document.getElementById('store-legend');
-  if (!canvas || !dataNode || !legend) return;
+  if (!canvas || !dataNode) return;
 
   const data = JSON.parse(dataNode.textContent);
   const style = getComputedStyle(document.documentElement);
   const muted = style.getPropertyValue('--color-text-muted').trim();
   const border = style.getPropertyValue('--color-border').trim();
+  const green = style.getPropertyValue('--color-green').trim();
   const compact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 });
-  const legendButtons = [...legend.querySelectorAll('button[data-series]')];
-  const colors = legendButtons.map(
-    (button) => getComputedStyle(button.querySelector('i')).backgroundColor,
-  );
   const labelStep = Math.max(1, Math.ceil((data.labels.length - 1) / 6));
 
   Chart.defaults.font.family = 'Manrope, system-ui, sans-serif';
   Chart.defaults.font.size = 12;
   Chart.defaults.color = muted;
 
-  const chart = new Chart(canvas, {
+  new Chart(canvas, {
     type: 'line',
     data: {
       labels: data.labels,
-      datasets: data.series.map((series, index) => ({
-        label: series.name,
-        data: series.values,
-        borderColor: colors[index],
-        backgroundColor: index === 0 ? style.getPropertyValue('--chart-area-fill').trim() : 'transparent',
-        fill: index === 0 ? 'origin' : false,
-        borderWidth: 3,
-        pointRadius: 0,
-        pointHoverRadius: 5,
-        pointHoverBorderWidth: 3,
-        pointHoverBorderColor: style.getPropertyValue('--color-surface').trim(),
-        tension: 0.35,
-        spanGaps: true,
-      })),
+      datasets: [
+        {
+          data: data.values,
+          borderColor: green,
+          backgroundColor: style.getPropertyValue('--chart-area-fill').trim(),
+          fill: 'origin',
+          borderWidth: 3,
+          pointRadius: 0,
+          pointHoverRadius: 5,
+          pointHoverBorderWidth: 3,
+          pointHoverBorderColor: style.getPropertyValue('--color-surface').trim(),
+          stepped: 'after',
+          spanGaps: true,
+        },
+      ],
     },
     options: {
       responsive: true,
@@ -54,8 +51,7 @@
           titleFont: { weight: '700' },
           bodyFont: { weight: '600' },
           callbacks: {
-            label: (context) =>
-              `${context.dataset.label}: ${context.parsed.y.toLocaleString('en-US')} UZS`,
+            label: (context) => `${context.parsed.y.toLocaleString('en-US')} UZS`,
           },
         },
       },
@@ -86,17 +82,5 @@
         },
       },
     },
-  });
-
-  legend.addEventListener('click', (event) => {
-    const button = event.target.closest('button[data-series]');
-    if (!button) return;
-
-    const index = Number(button.dataset.series);
-    const visible = chart.isDatasetVisible(index);
-    chart.setDatasetVisibility(index, !visible);
-    chart.update();
-    button.classList.toggle('is-active', !visible);
-    button.setAttribute('aria-pressed', String(!visible));
   });
 })();

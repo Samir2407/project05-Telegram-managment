@@ -490,3 +490,11 @@ a {
   color: var(--color-text-muted);
   text-decoration: line-through;
 }
+
+.store-price.is-selected {
+  border-color: var(--color-blue);
+}
+
+.store-price b a:hover {
+  color: var(--color-blue);
+}

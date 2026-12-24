@@ -1,4 +1,3 @@
-from collections import defaultdict
 from datetime import datetime, time, timedelta
 from decimal import ROUND_HALF_UP, Decimal
 
@@ -172,7 +171,7 @@ def product_detail(request, pk):
         elif price is not None:
             current_price = price.value_uzs
             previous_price = None
-            price_at = price.price_date
+            price_at = price.starts_at
         else:
             current_price = None
             previous_price = None
@@ -212,11 +211,11 @@ def product_detail(request, pk):
                 "price": current_price,
                 "price_display": (f"{current_price:,.0f}" if current_price is not None else None),
                 "previous_price_display": previous_price_display,
-                "price_date": price_at,
+                "starts_at": price_at,
                 "promo_percent": promo_percent,
                 "has_promo": promo is not None,
                 "is_best": False,
-                "note": "Excluded from averages",
+                "date_display": None,
             }
         )
 
@@ -237,11 +236,8 @@ def product_detail(request, pk):
         for row in rows:
             if not row["available"]:
                 continue
-            if row["is_best"]:
-                day = row["price_date"]
-                row["note"] = f"{day.day} {day.strftime('%b')}"
-            else:
-                row["note"] = f"+{row['price'] - cheapest['price']:,.0f} vs cheapest"
+            day = row["starts_at"]
+            row["date_display"] = f"{day.day} {day.strftime('%b')}"
 
     lowest_price_display = f"{cheapest['price']:,.0f}" if cheapest is not None else None
     lowest_store = cheapest["store_name"] if cheapest is not None else None
@@ -260,9 +256,9 @@ def product_detail(request, pk):
         baseline = (
             Price.objects.filter(
                 listing=cheapest["listing"],
-                price_date__lte=today - timedelta(days=30),
+                starts_at__lte=today - timedelta(days=30),
             )
-            .order_by("-price_date", "-seq")
+            .order_by("-starts_at", "-seq")
             .first()
         )
         if baseline is None or baseline.value_uzs == 0:
@@ -287,40 +283,53 @@ def product_detail(request, pk):
                 else "at the cheapest store"
             )
 
+    requested_listing = request.GET.get("listing", "")
+    selected_listing = next(
+        (listing for listing in active_listings if str(listing.pk) == requested_listing),
+        None,
+    )
+    if selected_listing is None:
+        if cheapest is not None:
+            selected_listing = cheapest["listing"]
+        elif active_listings:
+            selected_listing = active_listings[0]
+
     requested_range = request.GET.get("range", "30")
     days = {"7": 7, "30": 30, "90": 90}.get(requested_range, 30)
     range_key = str(days)
     start_date = today - timedelta(days=days - 1)
-    history = Price.objects.filter(
-        listing__product=product,
-        listing__is_active=True,
-        listing__store__is_active=True,
-        price_date__gte=start_date,
-        price_date__lte=today,
-    ).order_by("price_date", "seq")
+    chart_days = [start_date + timedelta(days=offset) for offset in range(days)]
+    labels = [f"{day.day} {day.strftime('%b')}" for day in chart_days]
 
-    per_day = defaultdict(dict)
-    for price in history:
-        per_day[price.price_date][price.listing_id] = price.value_uzs
-
-    history_days = sorted(per_day)
-    labels = [f"{day.day} {day.strftime('%b')}" for day in history_days]
-    series = []
-    for listing in active_listings:
-        values = []
-        has_value = False
-        for day in history_days:
-            value = per_day[day].get(listing.pk)
-            if value is not None:
-                has_value = True
-            values.append(float(value) if value is not None else None)
-        if has_value:
-            series.append(
-                {
-                    "name": listing.store.name,
-                    "values": values,
-                }
+    values = []
+    selected_store_name = None
+    if selected_listing is not None:
+        selected_store_name = f"{selected_listing.store.name} · {selected_listing.store.city.name}"
+        prices_by_day = dict(
+            Price.objects.filter(
+                listing=selected_listing,
+                starts_at__lte=today,
             )
+            .order_by("starts_at", "seq")
+            .values_list("starts_at", "value_uzs")
+        )
+        last_price = None
+        for day in sorted(prices_by_day):
+            if day > start_date:
+                break
+            last_price = prices_by_day[day]
+
+        values = []
+        for day in chart_days:
+            if day in prices_by_day:
+                last_price = prices_by_day[day]
+            values.append(float(last_price) if last_price is not None else None)
+
+    chart_data = (
+        {"labels": labels, "values": values}
+        if any(value is not None for value in values)
+        else {"labels": [], "values": []}
+    )
 
     return render(
         request,
@@ -340,7 +349,10 @@ def product_detail(request, pk):
             "change_tone": change_tone,
             "change_context": change_context,
             "range_key": range_key,
-            "chart_data": {"labels": labels, "series": series},
+            "selected_listing_id": selected_listing.pk if selected_listing else None,
+            "has_active_listings": bool(active_listings),
+            "selected_store_name": selected_store_name,
+            "chart_data": chart_data,
         },
     )
 
@@ -545,7 +557,7 @@ def price_create(request, listing_id):
     if request.method == "POST" and form.is_valid():
         listing.record_price(
             form.cleaned_data["value_uzs"],
-            price_date=form.cleaned_data["price_date"],
+            starts_at=form.cleaned_data["starts_at"],
         )
         messages.success(request, f"New price recorded for {listing.store.name}.")
         return redirect("product_detail", pk=listing.product_id)

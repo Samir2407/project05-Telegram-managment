@@ -120,7 +120,7 @@ class Listing(models.Model):
         return self.product.name + " from " + self.store.name
 
     # Record a new price for this listing, and update the pointer to the latest price.
-    def record_price(self, value, price_date=None):
+    def record_price(self, value, starts_at=None):
         # We use a transaction.atomic() to ensure safety: it will apply all changes or none
         with transaction.atomic():
             # Re-read the pointer
@@ -132,7 +132,7 @@ class Listing(models.Model):
                 listing=self,
                 seq=seq,
                 value_uzs=value,
-                price_date=price_date or timezone.localdate(),
+                starts_at=starts_at or timezone.localdate(),
             )
             new_price.save()
 
@@ -164,7 +164,7 @@ class Price(models.Model):
     listing = models.ForeignKey(Listing, on_delete=models.CASCADE, related_name="prices")
     seq = models.PositiveIntegerField()
     value_uzs = models.DecimalField("value", max_digits=16, decimal_places=2)
-    price_date = models.DateField("price date", default=timezone.localdate, db_index=True)
+    starts_at = models.DateField("starts at", default=timezone.localdate, db_index=True)
     recorded_at = models.DateTimeField(default=timezone.now, db_index=True)
 
     class Meta:

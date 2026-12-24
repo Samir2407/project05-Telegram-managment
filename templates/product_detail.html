@@ -39,34 +39,6 @@
     <span class="metric-label">stores stock it</span>
   </div>
 
-  <div class="card span-8">
-    <div class="card-header">
-      <h3>Regular price history<small>UZS per {{ product.size|floatformat:"-3" }} {{ product.get_unit_display }}</small></h3>
-      {% if chart_data.series %}
-      <div class="chart-legend" id="store-legend">
-        {% for series in chart_data.series %}
-        <button type="button" class="is-active" data-series="{{ forloop.counter0 }}" aria-pressed="true"><i></i>{{ series.name }}</button>
-        {% endfor %}
-      </div>
-      {% endif %}
-      <div class="segmented-control" aria-label="Price history range">
-        <a class="{% if range_key == '7' %}is-active{% endif %}" href="?range=7">7d</a>
-        <a class="{% if range_key == '30' %}is-active{% endif %}" href="?range=30">30d</a>
-        <a class="{% if range_key == '90' %}is-active{% endif %}" href="?range=90">90d</a>
-      </div>
-    </div>
-    {% if chart_data.series %}
-    <div class="line-chart">
-      <canvas id="price-history-chart" role="img" aria-label="Price history"></canvas>
-    </div>
-    {% else %}
-    <div class="empty-note">
-      <b>No price history</b>
-      <span>No prices were recorded in this period.</span>
-    </div>
-    {% endif %}
-  </div>
-
   <div class="card span-4">
     <div class="card-header">
       <h3>Current prices</h3>
@@ -77,8 +49,8 @@
     </div>
     <div class="card-list">
       {% for row in rows %}
-      <div class="store-price{% if row.is_best %} is-best{% endif %}{% if not row.available %} is-unavailable{% endif %}">
-        <b>{{ row.store_name }}</b>
+      <div class="store-price{% if row.is_best %} is-best{% endif %}{% if not row.available %} is-unavailable{% endif %}{% if row.listing.pk == selected_listing_id %} is-selected{% endif %}">
+        <b>{% if row.listing.is_active and row.listing.store.is_active %}<a href="?listing={{ row.listing.pk }}&range={{ range_key }}">{{ row.store_name }}</a>{% else %}{{ row.store_name }}{% endif %}</b>
         <span class="store-price__value">
           {% if row.available %}
             {% if row.previous_price_display %}<s class="store-price__previous">{{ row.previous_price_display }}</s>{% endif %}
@@ -88,15 +60,16 @@
         <small>
           {% if not row.available %}
             {{ row.status }}
-          {% elif row.promo_percent %}
-            <span class="badge badge--promotion">Promo −{{ row.promo_percent }}%</span>
-          {% elif row.is_best %}
-            Cheapest
           {% else %}
-            Regular price
+            {% if row.has_promo %}
+              <span class="badge badge--promotion">Promo{% if row.promo_percent %} −{{ row.promo_percent }}%{% endif %}</span>
+            {% else %}
+              Regular price
+            {% endif %}
+            {% if row.is_best %}· Cheapest{% endif %}
           {% endif %}
         </small>
-        <small class="store-price__note">{{ row.note }}</small>
+        <small class="store-price__note">{% if row.available %}{{ row.date_display }}{% else %}Excluded from averages{% endif %}</small>
         <div class="store-price__actions">
           <a href="{% url 'listing_edit' row.listing.pk %}">Edit listing</a>
           {% if row.listing.is_active and row.listing.store.is_active %}
@@ -113,11 +86,42 @@
       {% endfor %}
     </div>
   </div>
+
+  <div class="card span-8">
+    <div class="card-header">
+      <h3>Price history<small>{% if selected_store_name %}{{ selected_store_name }} · {% endif %}UZS per {{ product.size|floatformat:"-3" }} {{ product.get_unit_display }}</small></h3>
+      <div class="segmented-control" aria-label="Price history range">
+        <a class="{% if range_key == '7' %}is-active{% endif %}" href="?{% if selected_listing_id %}listing={{ selected_listing_id }}&{% endif %}range=7">7d</a>
+        <a class="{% if range_key == '30' %}is-active{% endif %}" href="?{% if selected_listing_id %}listing={{ selected_listing_id }}&{% endif %}range=30">30d</a>
+        <a class="{% if range_key == '90' %}is-active{% endif %}" href="?{% if selected_listing_id %}listing={{ selected_listing_id }}&{% endif %}range=90">90d</a>
+      </div>
+    </div>
+    {% if chart_data.values %}
+    <div class="line-chart">
+      <canvas id="price-history-chart" role="img" aria-label="Price history"></canvas>
+    </div>
+    {% elif selected_listing_id %}
+    <div class="empty-note">
+      <b>No price history</b>
+      <span>No prices were recorded for this store in this period.</span>
+    </div>
+    {% elif has_active_listings %}
+    <div class="empty-note">
+      <b>Select a store</b>
+      <span>Choose a store from Current prices to see its price history.</span>
+    </div>
+    {% else %}
+    <div class="empty-note">
+      <b>No price history</b>
+      <span>No active store listings to chart.</span>
+    </div>
+    {% endif %}
+  </div>
 </section>
 {% endblock %}
 
 {% block scripts %}
-{% if chart_data.series %}
+{% if chart_data.values %}
 {{ chart_data|json_script:"price-history-data" }}
 <script src="{% static 'vendor/chart.umd.min.js' %}"></script>
 <script src="{% static 'js/product.js' %}"></script>
