@@ -14,3 +14,4 @@ media/
 # Tooling
 .pytest_cache/
 .ruff_cache/
+*.md

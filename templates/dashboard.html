@@ -12,18 +12,18 @@
       <span class="metric-label">Telegram audience not connected yet</span>
       <span class="stat-link"><i data-icon="arrow"></i></span>
     </div>
-    <div class="card stat-card">
+    <a class="card stat-card stat-card--link" href="{% url 'product_list' %}">
       <span class="metric-label">Products</span>
       <div class="metric-value">{{ product_count }}</div>
       <span class="metric-label">in {{ category_count }} categories</span>
       <span class="stat-link"><i data-icon="arrow"></i></span>
-    </div>
-    <div class="card stat-card">
+    </a>
+    <a class="card stat-card stat-card--link" href="{% url 'store_list' %}">
       <span class="metric-label">Stores</span>
       <div class="metric-value">{{ store_count }}</div>
       <span class="metric-label">across {{ city_count }} cities</span>
       <span class="stat-link"><i data-icon="arrow"></i></span>
-    </div>
+    </a>
     <div class="card stat-card">
       <span class="metric-label">Active promotions</span>
       <div class="metric-value">{{ promo_count }}{% if ending_soon %}<span class="metric-delta is-negative">{{ ending_soon }} ending</span>{% endif %}</div>
