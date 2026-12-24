@@ -482,3 +482,11 @@ a {
   border-color: var(--color-blue);
   transform: translateY(-2px);
 }
+
+.store-price__previous {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}

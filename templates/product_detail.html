@@ -41,7 +41,7 @@
 
   <div class="card span-8">
     <div class="card-header">
-      <h3>Price history<small>UZS per {{ product.size|floatformat:"-3" }} {{ product.get_unit_display }}</small></h3>
+      <h3>Regular price history<small>UZS per {{ product.size|floatformat:"-3" }} {{ product.get_unit_display }}</small></h3>
       {% if chart_data.series %}
       <div class="chart-legend" id="store-legend">
         {% for series in chart_data.series %}
@@ -79,7 +79,12 @@
       {% for row in rows %}
       <div class="store-price{% if row.is_best %} is-best{% endif %}{% if not row.available %} is-unavailable{% endif %}">
         <b>{{ row.store_name }}</b>
-        <span class="store-price__value">{% if row.available %}{{ row.price_display }}{% else %}—{% endif %}</span>
+        <span class="store-price__value">
+          {% if row.available %}
+            {% if row.previous_price_display %}<s class="store-price__previous">{{ row.previous_price_display }}</s>{% endif %}
+            {{ row.price_display }}
+          {% else %}—{% endif %}
+        </span>
         <small>
           {% if not row.available %}
             {{ row.status }}

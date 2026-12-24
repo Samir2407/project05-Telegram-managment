@@ -60,10 +60,7 @@ def dashboard(request):
         bucket_start = first_day + timedelta(days=7 * index)
         month_labels.append(f"{bucket_start.strftime('%b')} {bucket_start.day}")
         month_values.append(
-            sum(
-                per_day.get(bucket_start + timedelta(days=offset), 0)
-                for offset in range(7)
-            )
+            sum(per_day.get(bucket_start + timedelta(days=offset), 0) for offset in range(7))
         )
 
     product_count = Product.objects.count()
@@ -127,68 +124,95 @@ def product_detail(request, pk):
         pk=pk,
     )
     now = timezone.now()
-    listings = list(
-        product.listings.select_related("store__city").order_by("store__name")
-    )
+    listings = list(product.listings.select_related("store__city").order_by("store__name"))
+
+    # Fetch the latest price and promo for every active listing in two queries.
+    active_listings = [
+        listing for listing in listings if listing.is_active and listing.store.is_active
+    ]
+    latest_prices = {
+        price.listing_id: price
+        for price in Price.objects.filter(
+            listing__product=product,
+            listing__is_active=True,
+            listing__store__is_active=True,
+            seq=F("listing__latest_price_seq"),
+        )
+    }
+    active_promos = {
+        promo.listing_id: promo
+        for promo in Promo.objects.filter(
+            listing__product=product,
+            listing__is_active=True,
+            listing__store__is_active=True,
+            seq=F("listing__latest_promo_seq"),
+            starts_at__lte=now,
+        ).filter(Q(ends_at__isnull=True) | Q(ends_at__gt=now))
+    }
 
     rows = []
     for listing in listings:
         store_available = listing.is_active and listing.store.is_active
-        price = None
-        if store_available and listing.latest_price_seq is not None:
-            price = Price.objects.filter(
-                listing=listing,
-                seq=listing.latest_price_seq,
-            ).first()
+        price = latest_prices.get(listing.pk) if store_available else None
+        promo = active_promos.get(listing.pk) if store_available else None
 
-        promo = None
-        if store_available and listing.latest_promo_seq is not None:
-            promo = (
-                Promo.objects.filter(
-                    listing=listing,
-                    seq=listing.latest_promo_seq,
-                    starts_at__lte=now,
-                )
-                .filter(Q(ends_at__isnull=True) | Q(ends_at__gt=now))
-                .first()
-            )
+        if promo is not None:
+            current_price = promo.value_uzs
+            previous_price = price.value_uzs if price is not None else promo.old_value_uzs
+            price_at = promo.starts_at
+        elif price is not None:
+            current_price = price.value_uzs
+            previous_price = None
+            price_at = price.recorded_at
+        else:
+            current_price = None
+            previous_price = None
+            price_at = None
 
+        available = store_available and current_price is not None
         if not store_available:
             status = "Not available at this store"
-        elif price is None:
+        elif current_price is None:
             status = "No price recorded"
         else:
             status = ""
 
         promo_percent = None
-        if promo is not None and promo.old_value_uzs and promo.old_value_uzs > 0:
-            percent = (
-                (promo.old_value_uzs - promo.value_uzs) / promo.old_value_uzs * 100
-            ).quantize(Decimal("1"), rounding=ROUND_HALF_UP)
+        if promo is not None and previous_price and previous_price > promo.value_uzs:
+            percent = ((previous_price - promo.value_uzs) / previous_price * 100).quantize(
+                Decimal("1"), rounding=ROUND_HALF_UP
+            )
             if percent > 0:
                 promo_percent = int(percent)
+
+        previous_price_display = None
+        if (
+            promo is not None
+            and previous_price is not None
+            and current_price is not None
+            and previous_price > current_price
+        ):
+            previous_price_display = f"{previous_price:,.0f}"
 
         rows.append(
             {
                 "listing": listing,
                 "store_name": f"{listing.store.name} · {listing.store.city.name}",
-                "available": store_available and price is not None,
+                "available": available,
                 "status": status,
-                "price": price.value_uzs if price is not None else None,
-                "price_display": f"{price.value_uzs:,.0f}" if price is not None else None,
-                "price_date": timezone.localtime(price.recorded_at) if price is not None else None,
+                "price": current_price,
+                "price_display": (f"{current_price:,.0f}" if current_price is not None else None),
+                "previous_price_display": previous_price_display,
+                "price_date": timezone.localtime(price_at) if price_at is not None else None,
                 "promo_percent": promo_percent,
+                "has_promo": promo is not None,
                 "is_best": False,
                 "note": "Excluded from averages",
             }
         )
 
     available_rows = [row for row in rows if row["available"]]
-    cheapest = (
-        min(available_rows, key=lambda row: row["price"])
-        if available_rows
-        else None
-    )
+    cheapest = min(available_rows, key=lambda row: row["price"]) if available_rows else None
 
     if cheapest is not None:
         for row in rows:
@@ -248,23 +272,23 @@ def product_detail(request, pk):
                 change_tone = "negative"
             else:
                 change_display = "0.0%"
-            change_context = "at the cheapest store"
+            change_context = (
+                "at the cheapest store, incl. current promo"
+                if cheapest["has_promo"]
+                else "at the cheapest store"
+            )
 
     requested_range = request.GET.get("range", "30")
     days = {"7": 7, "30": 30, "90": 90}.get(requested_range, 30)
     range_key = str(days)
-    active_listings = [
-        listing for listing in listings if listing.is_active and listing.store.is_active
-    ]
     start = now - timedelta(days=days)
-    history = (
-        Price.objects.filter(
-            listing__in=active_listings,
-            recorded_at__gte=start,
-            recorded_at__lte=now,
-        )
-        .order_by("recorded_at", "seq")
-    )
+    history = Price.objects.filter(
+        listing__product=product,
+        listing__is_active=True,
+        listing__store__is_active=True,
+        recorded_at__gte=start,
+        recorded_at__lte=now,
+    ).order_by("recorded_at", "seq")
 
     per_day = defaultdict(dict)
     for price in history:
