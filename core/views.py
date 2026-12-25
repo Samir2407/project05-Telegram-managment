@@ -337,7 +337,8 @@ def city_create(request):
         form.save()
         messages.success(request, "City added.")
     else:
-        messages.error(request, "City was not added. A city with that name may already exist.")
+        errors = " ".join(error for field in form.errors.values() for error in field)
+        messages.error(request, f"City was not added. {errors}")
     return redirect("settings")
 
 

@@ -1,16 +1,27 @@
 from django import forms
 from django.utils import timezone
 
+from bot.tg import check_hashtag
+
 from .models import Brand, Category, City, Listing, Product, Store
 
 
 class CityForm(forms.ModelForm):
     class Meta:
         model = City
-        fields = ["name"]
+        fields = ["name", "hashtag"]
         widgets = {
             "name": forms.TextInput(attrs={"placeholder": "New city", "aria-label": "City name"}),
+            "hashtag": forms.TextInput(
+                attrs={"placeholder": "#citytag", "aria-label": "City hashtag"}
+            ),
         }
+
+    def clean_hashtag(self):
+        hashtag = self.cleaned_data["hashtag"]
+        if error := check_hashtag(hashtag):
+            raise forms.ValidationError(error)
+        return hashtag
 
 
 class CategoryForm(forms.ModelForm):

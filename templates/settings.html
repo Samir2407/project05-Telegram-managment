@@ -20,7 +20,7 @@
       </div>
       <ul class="plain-list">
         {% for city in cities %}
-        <li>{{ city.name }}</li>
+        <li>{{ city.name }} <small class="card-meta">{{ city.hashtag }}</small></li>
         {% empty %}
         <li>No cities yet.</li>
         {% endfor %}
@@ -28,6 +28,7 @@
       <form class="inline-form" method="post" action="{% url 'city_create' %}">
         {% csrf_token %}
         {{ city_form.name }}
+        {{ city_form.hashtag }}
         <button class="button" type="submit">Add city</button>
       </form>
     </div>

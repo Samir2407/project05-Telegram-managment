@@ -5,7 +5,7 @@ from django.utils import timezone
 
 class City(models.Model):
     name = models.CharField("name", max_length=128, unique=True)
-    hashtag = models.CharField("hashtag", max_length=64, blank=True, null=True, unique=True)
+    hashtag = models.CharField("hashtag", max_length=64, unique=True)
 
     class Meta:
         verbose_name_plural = "cities"
