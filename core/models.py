@@ -5,6 +5,7 @@ from django.utils import timezone
 
 class City(models.Model):
     name = models.CharField("name", max_length=128, unique=True)
+    hashtag = models.CharField("hashtag", max_length=64, blank=True, null=True, unique=True)
 
     class Meta:
         verbose_name_plural = "cities"
@@ -222,3 +223,15 @@ class Promo(models.Model):
 
     def __str__(self):
         return f"{self.value_uzs} (#{self.seq})"
+
+
+class Rubric(models.TextChoices):
+    # the value of a rubric is also its hashtag
+    PROMO = "chegirma", "Promotions"
+    PRICE = "narxlar", "Prices"
+    COMPARE = "arzon_savat", "Price comparison"
+    REVIEW = "obzor", "Product review"
+    TIP = "maslahat", "Life hacks"
+    NEWS = "yangilik", "News"
+
+
