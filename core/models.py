@@ -235,3 +235,52 @@ class Rubric(models.TextChoices):
     NEWS = "yangilik", "News"
 
 
+class Post(models.Model):
+    class Status(models.TextChoices):
+        DRAFT = "draft", "Draft"
+        SCHEDULED = "scheduled", "Scheduled"
+        PUBLISHING = "publishing", "Publishing"
+        PUBLISHED = "published", "Published"
+        FAILED = "failed", "Failed"
+
+    rubric = models.CharField("rubric", max_length=32, choices=Rubric.choices)
+    language = models.CharField("language", max_length=8, default="uz")
+    text = models.TextField("text")
+    photo = models.ImageField(upload_to="posts/", blank=True)
+    cities = models.ManyToManyField(City, blank=True, related_name="posts")
+    # optional links, filled by the post generators
+    stores = models.ManyToManyField(Store, blank=True, related_name="posts")
+    products = models.ManyToManyField(Product, blank=True, related_name="posts")
+    extra_hashtags = models.CharField("extra hashtags", max_length=255, blank=True)
+    scheduled_at = models.DateTimeField("scheduled at", null=True, blank=True)
+    # set by the bot, only after the post is actually published
+    published_at = models.DateTimeField("published at", null=True, blank=True, editable=False)
+    comments_enabled = models.BooleanField("comments enabled", default=True)
+
+    # filled by the bot, not by the operator
+    status = models.CharField(max_length=16, choices=Status.choices, default=Status.DRAFT)
+    telegram_message_id = models.BigIntegerField(null=True, blank=True, editable=False)
+    # copy of the post in the discussion group, needed to remove comments
+    discussion_message_id = models.BigIntegerField(null=True, blank=True, editable=False)
+    error = models.TextField(blank=True, editable=False)
+
+    class Meta:
+        ordering = ["-scheduled_at", "-pk"]
+
+    def __str__(self):
+        return f"#{self.pk} {self.get_rubric_display()}"
+
+
+class SubscriberCount(models.Model):
+    """The last known number of channel subscribers."""
+
+    count = models.PositiveIntegerField(default=0)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(condition=Q(id=1), name="subscriber_count_single_row"),
+        ]
+
+    def __str__(self):
+        return str(self.count)
