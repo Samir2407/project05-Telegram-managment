@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static i18n %}
 
 {% block title %}{{ basket.name }} · Valley Deals{% endblock %}
 
@@ -8,25 +8,25 @@
   <div class="page-header">
     <div class="product-icon"><i data-icon="cart"></i></div>
     <div>
-      <p>Baskets</p>
+      <p>{% trans "Baskets" %}</p>
       <h1>{{ basket.name }}</h1>
     </div>
     <span class="spacer"></span>
-    <a class="button button--secondary" href="{% url 'basket_edit' basket.pk %}{% querystring %}">Edit basket</a>
+    <a class="button button--secondary" href="{% url 'basket_edit' basket.pk %}{% querystring %}">{% trans "Edit basket" %}</a>
   </div>
 
   <div class="card product-prices">
     <div class="card-header">
-      <div class="segmented-control" aria-label="Basket view">
-        <a class="{% if not editing_items %}is-active{% endif %}" href="{% url 'basket_detail' basket.pk %}{% querystring tab=None %}">Current totals</a>
-        <a class="{% if editing_items %}is-active{% endif %}" href="{% url 'basket_detail' basket.pk %}{% querystring tab='items' %}">Items</a>
+      <div class="segmented-control" aria-label="{% trans "Basket view" %}">
+        <a class="{% if not editing_items %}is-active{% endif %}" href="{% url 'basket_detail' basket.pk %}{% querystring tab=None %}">{% trans "Current totals" %}</a>
+        <a class="{% if editing_items %}is-active{% endif %}" href="{% url 'basket_detail' basket.pk %}{% querystring tab='items' %}">{% trans "Items" %}</a>
       </div>
       <div class="card-header__aside">
         {% if editing_items %}
-        <small class="card-meta">{{ items|length }} product{{ items|length|pluralize }}</small>
-        <a class="text-link" href="{% url 'basket_item_create' basket.pk %}{% querystring %}">Add product</a>
+        <small class="card-meta">{% blocktrans count counter=items|length trimmed %}{{ counter }} product{% plural %}{{ counter }} products{% endblocktrans %}</small>
+        <a class="text-link" href="{% url 'basket_item_create' basket.pk %}{% querystring %}">{% trans "Add product" %}</a>
         {% else %}
-        <small class="card-meta">{{ available_count }} of {{ total_count }} store{{ total_count|pluralize }}</small>
+        <small class="card-meta">{% blocktrans count counter=total_count with available=available_count trimmed %}{{ available }} of {{ counter }} store{% plural %}{{ available }} of {{ counter }} stores{% endblocktrans %}</small>
         {% endif %}
       </div>
     </div>
@@ -39,19 +39,19 @@
         <span class="store-price__value">{% if row.available %}{{ row.total_display }}{% else %}—{% endif %}</span>
         <small>
           {% if row.available %}
-            Full basket{% if row.is_best %} · Cheapest{% endif %}
+            {% trans "Full basket" %}{% if row.is_best %} · {% trans "Cheapest" %}{% endif %}
           {% else %}
-            Missing {{ row.missing_count }} product{{ row.missing_count|pluralize }}
+            {% blocktrans count counter=row.missing_count trimmed %}Missing {{ counter }} product{% plural %}Missing {{ counter }} products{% endblocktrans %}
           {% endif %}
         </small>
         <small class="store-price__note">
-          {% if row.available %}All {{ items|length }} item{{ items|length|pluralize }} priced{% else %}Excluded from averages{% endif %}
+          {% if row.available %}{% blocktrans count counter=items|length trimmed %}All {{ counter }} item priced{% plural %}All {{ counter }} items priced{% endblocktrans %}{% else %}{% trans "Excluded from averages" %}{% endif %}
         </small>
       </div>
       {% empty %}
       <div class="empty-note">
-        <b>No stores yet</b>
-        <span>None of these products has a store listing.</span>
+        <b>{% trans "No stores yet" %}</b>
+        <span>{% trans "None of these products has a store listing." %}</span>
       </div>
       {% endfor %}
     </div>
@@ -65,17 +65,17 @@
         <span class="basket-item__quantity">× {{ item.quantity }}</span>
         <small>{{ item.product.size|floatformat:"-3" }} {{ item.product.get_unit_display }}{% if item.product.brand %} · {{ item.product.brand.name }}{% endif %}</small>
         <div class="basket-item__actions">
-          <a href="{% url 'basket_item_edit' item.pk %}{% querystring %}">Edit quantity</a>
+          <a href="{% url 'basket_item_edit' item.pk %}{% querystring %}">{% trans "Edit quantity" %}</a>
           <form method="post" action="{% url 'basket_item_delete' item.pk %}{% querystring %}">
             {% csrf_token %}
-            <button class="text-link" type="submit">Remove</button>
+            <button class="text-link" type="submit">{% trans "Remove" %}</button>
           </form>
         </div>
       </div>
       {% empty %}
       <div class="empty-note">
-        <b>No products yet</b>
-        <span>Add products to compare basket totals across stores.</span>
+        <b>{% trans "No products yet" %}</b>
+        <span>{% trans "Add products to compare basket totals across stores." %}</span>
       </div>
       {% endfor %}
     </div>
@@ -83,33 +83,33 @@
   </div>
 
   <div class="card metric-card product-metric product-metric--average">
-    <span class="metric-label">Average</span>
+    <span class="metric-label">{% trans "Average" %}</span>
     <div class="metric-value">{% if average_display %}{{ average_display }}{% else %}—{% endif %}</div>
-    <span class="metric-label">UZS across {{ available_count }} store{{ available_count|pluralize }}</span>
+    <span class="metric-label">{% blocktrans count counter=available_count trimmed %}UZS across {{ counter }} store{% plural %}UZS across {{ counter }} stores{% endblocktrans %}</span>
   </div>
   <div class="card metric-card product-metric product-metric--availability">
-    <span class="metric-label">Availability</span>
+    <span class="metric-label">{% trans "Availability" %}</span>
     <div class="metric-value">{{ available_count }} / {{ total_count }}</div>
-    <span class="metric-label">stores stock the full basket</span>
+    <span class="metric-label">{% blocktrans count counter=available_count %}store stocks the full basket{% plural %}stores stock the full basket{% endblocktrans %}</span>
   </div>
 
   <div class="card product-history">
     <div class="card-header">
-      <h3>Current prices<small>{% if selected_store_name %}{{ selected_store_name }} · {% endif %}UZS per item</small></h3>
+      <h3>{% trans "Current prices" %}<small>{% if selected_store_name %}{{ selected_store_name }} · {% endif %}{% trans "UZS per item" %}</small></h3>
     </div>
     {% if chart_data.values %}
     <div class="bar-chart">
-      <canvas id="basket-price-chart" role="img" aria-label="Current prices by product"></canvas>
+      <canvas id="basket-price-chart" role="img" aria-label="{% trans "Current prices by product" %}"></canvas>
     </div>
     {% elif not items %}
     <div class="empty-note">
-      <b>No items yet</b>
-      <span>Add products to see their current prices.</span>
+      <b>{% trans "No items yet" %}</b>
+      <span>{% trans "Add products to see their current prices." %}</span>
     </div>
     {% else %}
     <div class="empty-note">
-      <b>No full basket yet</b>
-      <span>No store has a current price for every item.</span>
+      <b>{% trans "No full basket yet" %}</b>
+      <span>{% trans "No store has a current price for every item." %}</span>
     </div>
     {% endif %}
   </div>

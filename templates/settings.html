@@ -1,73 +1,74 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Settings · Valley Deals{% endblock %}
+{% block title %}{% trans "Settings" %} · Valley Deals{% endblock %}
 
 {% block content %}
 <section class="view is-active page-view" id="settings">
   <div class="page-header">
     <div class="product-icon"><i data-icon="gear"></i></div>
     <div>
-      <p>Reference data</p>
-      <h1>Settings</h1>
+      <p>{% trans "Reference data" %}</p>
+      <h1>{% trans "Settings" %}</h1>
     </div>
   </div>
 
   <div class="settings-grid">
     <div class="card settings-card">
       <div class="card-header">
-        <h3>Cities</h3>
+        <h3>{% trans "Cities" %}</h3>
         <small class="card-meta">{{ cities|length }}</small>
       </div>
       <ul class="plain-list">
         {% for city in cities %}
         <li>{{ city.name }} <small class="card-meta">{{ city.hashtag }}</small></li>
         {% empty %}
-        <li>No cities yet.</li>
+        <li>{% trans "No cities yet." %}</li>
         {% endfor %}
       </ul>
       <form class="inline-form" method="post" action="{% url 'city_create' %}">
         {% csrf_token %}
         {{ city_form.name }}
         {{ city_form.hashtag }}
-        <button class="button" type="submit">Add city</button>
+        <button class="button" type="submit">{% trans "Add city" %}</button>
       </form>
     </div>
 
     <div class="card settings-card">
       <div class="card-header">
-        <h3>Categories</h3>
+        <h3>{% trans "Categories" %}</h3>
         <small class="card-meta">{{ categories|length }}</small>
       </div>
       <ul class="plain-list">
         {% for category in categories %}
         <li>{{ category.name }}</li>
         {% empty %}
-        <li>No categories yet.</li>
+        <li>{% trans "No categories yet." %}</li>
         {% endfor %}
       </ul>
       <form class="inline-form" method="post" action="{% url 'category_create' %}">
         {% csrf_token %}
         {{ category_form.name }}
-        <button class="button" type="submit">Add category</button>
+        <button class="button" type="submit">{% trans "Add category" %}</button>
       </form>
     </div>
 
     <div class="card settings-card">
       <div class="card-header">
-        <h3>Brands</h3>
+        <h3>{% trans "Brands" %}</h3>
         <small class="card-meta">{{ brands|length }}</small>
       </div>
       <ul class="plain-list">
         {% for brand in brands %}
         <li>{{ brand.name }}</li>
         {% empty %}
-        <li>No brands yet.</li>
+        <li>{% trans "No brands yet." %}</li>
         {% endfor %}
       </ul>
       <form class="inline-form" method="post" action="{% url 'brand_create' %}">
         {% csrf_token %}
         {{ brand_form.name }}
-        <button class="button" type="submit">Add brand</button>
+        <button class="button" type="submit">{% trans "Add brand" %}</button>
       </form>
     </div>
   </div>

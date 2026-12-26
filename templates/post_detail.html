@@ -1,41 +1,42 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static i18n %}
 
-{% block title %}Post #{{ post.pk }} · Valley Deals{% endblock %}
+{% block title %}{% trans "Post" %} #{{ post.pk }} · Valley Deals{% endblock %}
 
 {% block content %}
 <section class="view is-active post-view" id="post">
   <div class="page-header">
     <div class="product-icon product-icon--post"><i data-icon="send"></i></div>
     <div>
-      <p><a href="{% url 'post_list' %}">Posts</a> / {{ post.get_status_display }}</p>
-      <h1>Post #{{ post.pk }}</h1>
+      <p><a href="{% url 'post_list' %}">{% trans "Posts" %}</a> / {{ post.get_status_display }}</p>
+      <h1>{% trans "Post" %} #{{ post.pk }}</h1>
     </div>
     <span class="spacer"></span>
     <span class="badge badge--{{ post.status }}">{{ post.get_status_display }}</span>
   </div>
 
   <form class="post-workspace" id="post-form" method="post" enctype="multipart/form-data"
-        data-autosave="{{ editable|yesno:'true,false' }}" data-tab="{{ active_tab }}">
+        data-autosave="{{ editable|yesno:'true,false' }}" data-tab="{{ active_tab }}"
+        data-saving="{% trans "Saving…" %}" data-saved="{% trans "Saved" %}" data-not-saved="{% trans "Not saved" %}">
     {% csrf_token %}
 
     <div class="card post-editor">
       <div class="card-header">
         {% if editable %}
-        <div class="segmented-control" aria-label="Edit or preview">
-          <button type="submit" name="action" value="edit" class="{% if active_tab == 'text' %}is-active{% endif %}">Edit</button>
-          <button type="submit" name="action" value="preview" class="{% if active_tab == 'preview' %}is-active{% endif %}">Preview</button>
+        <div class="segmented-control" aria-label="{% trans "Edit or preview" %}">
+          <button type="submit" name="action" value="edit" class="{% if active_tab == 'text' %}is-active{% endif %}">{% trans "Edit" %}</button>
+          <button type="submit" name="action" value="preview" class="{% if active_tab == 'preview' %}is-active{% endif %}">{% trans "Preview" %}</button>
         </div>
-        <small class="card-meta" id="post-save-state" aria-live="polite">Changes save automatically</small>
+        <small class="card-meta" id="post-save-state" aria-live="polite">{% trans "Changes save automatically" %}</small>
         {% else %}
-        <h3>Preview</h3>
-        <small class="card-meta">Read only</small>
+        <h3>{% trans "Preview" %}</h3>
+        <small class="card-meta">{% trans "Read only" %}</small>
         {% endif %}
       </div>
 
       {% if editable %}
       <div class="post-pane post-pane--compose{% if active_tab == 'text' %} is-active{% endif %}">
-        <label class="post-text-label" for="{{ form.text.id_for_label }}">Text</label>
+        <label class="post-text-label" for="{{ form.text.id_for_label }}">{% trans "Text" %}</label>
         {{ form.text }}
         {{ form.text.errors }}
       </div>
@@ -48,7 +49,7 @@
 
     <div class="card post-settings">
       <div class="card-header">
-        <h3>Settings</h3>
+        <h3>{% trans "Settings" %}</h3>
       </div>
 
       {% if editable %}
@@ -59,37 +60,37 @@
         <div class="post-fields form-card">
           {{ form.non_field_errors }}
           <div>
-            <label for="{{ form.rubric.id_for_label }}">Rubric</label>
+            <label for="{{ form.rubric.id_for_label }}">{% trans "Rubric" %}</label>
             {{ form.rubric }}
             {{ form.rubric.errors }}
           </div>
           <div>
-            <label for="{{ form.language.id_for_label }}">Language</label>
+            <label for="{{ form.language.id_for_label }}">{% trans "Language" %}</label>
             {{ form.language }}
             {{ form.language.errors }}
           </div>
           <div>
-            <span class="post-label">Cities <small>hashtags are added automatically</small></span>
+            <span class="post-label">{% trans "Cities" %} <small>{% trans "hashtags are added automatically" %}</small></span>
             {{ form.cities }}
             {{ form.cities.errors }}
           </div>
           <div>
-            <label for="{{ form.extra_hashtags.id_for_label }}">Extra hashtags</label>
+            <label for="{{ form.extra_hashtags.id_for_label }}">{% trans "Extra hashtags" %}</label>
             {{ form.extra_hashtags }}
             {{ form.extra_hashtags.errors }}
           </div>
           <div>
-            <span class="post-label">Stores</span>
+            <span class="post-label">{% trans "Stores" %}</span>
             {{ form.stores }}
             {{ form.stores.errors }}
           </div>
           <div>
-            <span class="post-label">Products</span>
+            <span class="post-label">{% trans "Products" %}</span>
             {{ form.products }}
             {{ form.products.errors }}
           </div>
           <div>
-            <label for="{{ form.photo.id_for_label }}">Photo</label>
+            <label for="{{ form.photo.id_for_label }}">{% trans "Photo" %}</label>
             {{ form.photo }}
             {{ form.photo.errors }}
           </div>
@@ -101,23 +102,23 @@
             <label for="{{ schedule_form.scheduled_at.id_for_label }}">{{ schedule_form.scheduled_at.label }}</label>
             {{ schedule_form.scheduled_at }}
             {{ schedule_form.scheduled_at.errors }}
-            <small class="helptext">Set a future time, then press Schedule.</small>
+            <small class="helptext">{% trans "Set a future time, then press Schedule." %}</small>
           </div>
         </div>
       </div>
       <div class="post-actions">
         <div class="post-actions__row">
-          <button class="button button--secondary" type="submit" name="action" value="send_test">Send test to me</button>
+          <button class="button button--secondary" type="submit" name="action" value="send_test">{% trans "Send test to me" %}</button>
           <span class="spacer"></span>
-          <button class="button button--secondary" type="submit" name="action" value="send_now">Send now</button>
-          <button class="button" type="submit" name="action" value="schedule">Schedule</button>
+          <button class="button button--secondary" type="submit" name="action" value="send_now">{% trans "Send now" %}</button>
+          <button class="button" type="submit" name="action" value="schedule">{% trans "Schedule" %}</button>
         </div>
         {% if post.status == 'draft' or post.status == 'scheduled' %}
         <div class="post-actions__row">
           {% if post.status == 'draft' %}
-          <button class="text-link" type="submit" name="action" value="delete_draft">Delete draft</button>
+          <button class="text-link" type="submit" name="action" value="delete_draft">{% trans "Delete draft" %}</button>
           {% elif post.status == 'scheduled' %}
-          <button class="text-link" type="submit" name="action" value="move_to_draft">Move to draft</button>
+          <button class="text-link" type="submit" name="action" value="move_to_draft">{% trans "Move to draft" %}</button>
           {% endif %}
         </div>
         {% endif %}
@@ -125,28 +126,28 @@
       {% else %}
       <div class="post-settings__body">
         {% if post.status == 'publishing' %}
-        <div class="post-note">Publishing to Telegram…</div>
+        <div class="post-note">{% trans "Publishing to Telegram…" %}</div>
         {% endif %}
         <dl class="post-summary">
-          <dt>Rubric</dt>
+          <dt>{% trans "Rubric" %}</dt>
           <dd>{% if post.rubric %}{{ post.get_rubric_display }}{% else %}—{% endif %}</dd>
-          <dt>Language</dt>
+          <dt>{% trans "Language" %}</dt>
           <dd>{{ post.get_language_display }}</dd>
-          <dt>Cities</dt>
+          <dt>{% trans "Cities" %}</dt>
           <dd>{% for city in post.cities.all %}{{ city.name }}{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</dd>
-          <dt>Extra hashtags</dt>
+          <dt>{% trans "Extra hashtags" %}</dt>
           <dd>{% if post.extra_hashtags %}{{ post.extra_hashtags }}{% else %}—{% endif %}</dd>
-          <dt>Stores</dt>
+          <dt>{% trans "Stores" %}</dt>
           <dd>{% for store in post.stores.all %}{{ store.name }}{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</dd>
-          <dt>Products</dt>
+          <dt>{% trans "Products" %}</dt>
           <dd>{% for product in post.products.all %}{{ product.name }}{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</dd>
-          <dt>Comments</dt>
-          <dd>{% if post.comments_enabled %}Enabled{% else %}Disabled{% endif %}</dd>
+          <dt>{% trans "Comments" %}</dt>
+          <dd>{% if post.comments_enabled %}{% trans "Enabled" %}{% else %}{% trans "Disabled" %}{% endif %}</dd>
           {% if post.published_at %}
-          <dt>Published</dt>
+          <dt>{% trans "Published" %}</dt>
           <dd>{{ post.published_at|date:"j M Y, H:i" }}</dd>
           {% elif post.scheduled_at %}
-          <dt>Scheduled</dt>
+          <dt>{% trans "Scheduled" %}</dt>
           <dd>{{ post.scheduled_at|date:"j M Y, H:i" }}</dd>
           {% endif %}
         </dl>
@@ -154,9 +155,9 @@
       {% if post.status == 'published' %}
       <div class="post-actions">
         {% if post.comments_enabled %}
-        <button class="button button--secondary" type="submit" name="action" value="comments_off">Turn off comments</button>
+        <button class="button button--secondary" type="submit" name="action" value="comments_off">{% trans "Turn off comments" %}</button>
         {% else %}
-        <small class="card-meta">Comments are off for this post.</small>
+        <small class="card-meta">{% trans "Comments are off for this post." %}</small>
         {% endif %}
       </div>
       {% endif %}

@@ -11,6 +11,7 @@ from aiogram.types import FSInputFile
 from asgiref.sync import async_to_sync, sync_to_async
 from django.conf import settings
 from django.utils import timezone
+from django.utils.translation import gettext as _
 
 from core.models import SubscriberCount
 
@@ -33,14 +34,14 @@ HASHTAG_BODY = re.compile(r"\w+")  # letters, digits, underscores, Unicode aware
 def check_hashtag(value):
     """For form validation: return an error message or None."""
     if not value.startswith("#"):
-        return "A hashtag must start with #, for example #qoqon."
+        return _("A hashtag must start with #, for example #qoqon.")
     body = value[1:]
     if not body:
-        return "A hashtag needs a word after #."
+        return _("A hashtag needs a word after #.")
     if not HASHTAG_BODY.fullmatch(body):
-        return "A hashtag can contain only letters, digits and underscores."
+        return _("A hashtag can contain only letters, digits and underscores.")
     if not any(char.isalpha() for char in body):
-        return "A hashtag must contain at least one letter."
+        return _("A hashtag must contain at least one letter.")
     return None
 
 
@@ -113,7 +114,7 @@ async def send_preview_to_operator(post):
 async def remove_comments(post):
     """Turn comments off for an already published post."""
     if not post.discussion_message_id:
-        raise ValueError("The worker has not seen this post in the discussion group")
+        raise ValueError(_("The worker has not seen this post in the discussion group"))
     async with make_bot() as bot:
         await delete_discussion_copy(bot, post.discussion_message_id)
     post.comments_enabled = False

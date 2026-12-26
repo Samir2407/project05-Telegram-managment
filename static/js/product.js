@@ -8,7 +8,8 @@
   const muted = style.getPropertyValue('--color-text-muted').trim();
   const border = style.getPropertyValue('--color-border').trim();
   const green = style.getPropertyValue('--color-green').trim();
-  const compact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 });
+  const locale = document.documentElement.lang || 'en-US';
+  const compact = new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 1 });
   const labelStep = Math.max(1, Math.ceil((data.labels.length - 1) / 6));
 
   Chart.defaults.font.family = 'Manrope, system-ui, sans-serif';
@@ -51,7 +52,7 @@
           titleFont: { weight: '700' },
           bodyFont: { weight: '600' },
           callbacks: {
-            label: (context) => `${context.parsed.y.toLocaleString('en-US')} UZS`,
+            label: (context) => `${context.parsed.y.toLocaleString(locale)} UZS`,
           },
         },
       },

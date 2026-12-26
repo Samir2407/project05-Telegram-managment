@@ -3,13 +3,18 @@ from decimal import ROUND_HALF_UP, Decimal
 from urllib.parse import urlencode
 
 from django.contrib import messages
+from django.contrib.auth.decorators import login_not_required
 from django.db.models import Count, F, Q
 from django.db.models.functions import TruncDate
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.formats import date_format
+from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy
 from django.views.decorators.http import require_POST
+from django.views.i18n import set_language as set_language_view
 
 from bot import tg
 
@@ -43,6 +48,12 @@ from .models import (
     Store,
 )
 from .services import get_active_promos, get_latest_prices, resolve_current_price
+
+
+@login_not_required
+def set_language(request):
+    """The language switch must work on the login page too."""
+    return set_language_view(request)
 
 
 def dashboard(request):
@@ -80,7 +91,7 @@ def dashboard(request):
 
     week_days = [today - timedelta(days=offset) for offset in range(6, -1, -1)]
     week = {
-        "labels": [day.strftime("%a") for day in week_days],
+        "labels": [date_format(day, "D") for day in week_days],
         "values": [per_day.get(day, 0) for day in week_days],
     }
 
@@ -88,7 +99,7 @@ def dashboard(request):
     month_values = []
     for index in range(4):
         bucket_start = first_day + timedelta(days=7 * index)
-        month_labels.append(f"{bucket_start.strftime('%b')} {bucket_start.day}")
+        month_labels.append(f"{date_format(bucket_start, 'M')} {bucket_start.day}")
         month_values.append(
             sum(per_day.get(bucket_start + timedelta(days=offset), 0) for offset in range(7))
         )
@@ -99,6 +110,7 @@ def dashboard(request):
         "dashboard.html",
         {
             "today": today,
+            "today_label": date_format(today, "l, j M Y"),
             "product_count": product_count,
             "store_count": active_stores.count(),
             "city_count": City.objects.filter(stores__is_active=True).distinct().count(),
@@ -107,7 +119,7 @@ def dashboard(request):
             "ending_soon": promo_stats["ending_soon"],
             "chart_data": {
                 "initialPeriod": "week",
-                "unit": "entries",
+                "unit": _("entries"),
                 "periods": {
                     "week": week,
                     "month": {"labels": month_labels, "values": month_values},
@@ -180,9 +192,9 @@ def product_detail(request, pk):
 
         available = store_available and current_price is not None
         if not store_available:
-            status = "Not available at this store"
+            status = _("Not available at this store")
         elif current_price is None:
-            status = "No price recorded"
+            status = _("No price recorded")
         else:
             status = ""
 
@@ -238,7 +250,7 @@ def product_detail(request, pk):
             if not row["available"]:
                 continue
             day = row["starts_at"]
-            row["date_display"] = f"{day.day} {day.strftime('%b')}"
+            row["date_display"] = f"{day.day} {date_format(day, 'M')}"
 
     average_display = None
     if available_rows:
@@ -262,7 +274,7 @@ def product_detail(request, pk):
     range_key = str(days)
     start_date = today - timedelta(days=days - 1)
     chart_days = [start_date + timedelta(days=offset) for offset in range(days)]
-    labels = [f"{day.day} {day.strftime('%b')}" for day in chart_days]
+    labels = [f"{day.day} {date_format(day, 'M')}" for day in chart_days]
 
     values = []
     selected_store_name = None
@@ -342,7 +354,7 @@ def basket_create(request):
     form = BasketForm(request.POST or None)
     if request.method == "POST" and form.is_valid():
         basket = form.save()
-        messages.success(request, f"Basket “{basket.name}” added.")
+        messages.success(request, _("Basket “%(name)s” added.") % {"name": basket.name})
         return redirect(reverse("basket_detail", args=[basket.pk]) + "?tab=items")
     return render(
         request,
@@ -350,7 +362,7 @@ def basket_create(request):
         {
             "today": timezone.localdate(),
             "product_count": Product.objects.count(),
-            "page_title": "Add basket",
+            "page_title": _("Add basket"),
             "form": form,
             "cancel_url": reverse("basket_list"),
         },
@@ -367,7 +379,7 @@ def basket_edit(request, pk):
     form = BasketForm(request.POST or None, instance=basket)
     if request.method == "POST" and form.is_valid():
         basket = form.save()
-        messages.success(request, f"Basket “{basket.name}” updated.")
+        messages.success(request, _("Basket “%(name)s” updated.") % {"name": basket.name})
         return redirect(basket_url)
     return render(
         request,
@@ -375,7 +387,7 @@ def basket_edit(request, pk):
         {
             "today": timezone.localdate(),
             "product_count": Product.objects.count(),
-            "page_title": f"Edit {basket.name}",
+            "page_title": _("Edit %(name)s") % {"name": basket.name},
             "basket": basket,
             "form": form,
             "cancel_url": basket_url,
@@ -499,7 +511,11 @@ def basket_item_create(request, basket_id):
     )
     if request.method == "POST" and form.is_valid():
         item = form.save()
-        messages.success(request, f"{item.product.name} added to {basket.name}.")
+        messages.success(
+            request,
+            _("%(product)s added to %(basket)s.")
+            % {"product": item.product.name, "basket": basket.name},
+        )
         return redirect(basket_url)
     return render(
         request,
@@ -508,7 +524,7 @@ def basket_item_create(request, basket_id):
             "today": timezone.localdate(),
             "product_count": Product.objects.count(),
             "basket": basket,
-            "page_title": "Add product",
+            "page_title": _("Add product"),
             "form": form,
             "cancel_url": basket_url,
         },
@@ -531,7 +547,10 @@ def basket_item_edit(request, pk):
     )
     if request.method == "POST" and form.is_valid():
         form.save()
-        messages.success(request, f"Quantity of {item.product.name} updated.")
+        messages.success(
+            request,
+            _("Quantity of %(product)s updated.") % {"product": item.product.name},
+        )
         return redirect(basket_url)
     return render(
         request,
@@ -541,7 +560,7 @@ def basket_item_edit(request, pk):
             "product_count": Product.objects.count(),
             "basket": item.basket,
             "item": item,
-            "page_title": "Edit quantity",
+            "page_title": _("Edit quantity"),
             "form": form,
             "cancel_url": basket_url,
         },
@@ -554,7 +573,7 @@ def basket_item_delete(request, pk):
     basket_id = item.basket_id
     name = item.product.name
     item.delete()
-    messages.success(request, f"{name} removed from basket.")
+    messages.success(request, _("%(product)s removed from basket.") % {"product": name})
     return redirect(
         build_basket_detail_url(basket_id, tab="items", store=request.GET.get("store"))
     )
@@ -582,10 +601,10 @@ def city_create(request):
     form = CityForm(request.POST)
     if form.is_valid():
         form.save()
-        messages.success(request, "City added.")
+        messages.success(request, _("City added."))
     else:
         errors = " ".join(error for field in form.errors.values() for error in field)
-        messages.error(request, f"City was not added. {errors}")
+        messages.error(request, _("City was not added. %(errors)s") % {"errors": errors})
     return redirect("settings")
 
 
@@ -594,11 +613,11 @@ def category_create(request):
     form = CategoryForm(request.POST)
     if form.is_valid():
         form.save()
-        messages.success(request, "Category added.")
+        messages.success(request, _("Category added."))
     else:
         messages.error(
             request,
-            "Category was not added. A category with that name may already exist.",
+            _("Category was not added. A category with that name may already exist."),
         )
     return redirect("settings")
 
@@ -608,9 +627,12 @@ def brand_create(request):
     form = BrandForm(request.POST)
     if form.is_valid():
         form.save()
-        messages.success(request, "Brand added.")
+        messages.success(request, _("Brand added."))
     else:
-        messages.error(request, "Brand was not added. A brand with that name may already exist.")
+        messages.error(
+            request,
+            _("Brand was not added. A brand with that name may already exist."),
+        )
     return redirect("settings")
 
 
@@ -630,7 +652,7 @@ def store_create(request):
     form = StoreForm(request.POST or None)
     if request.method == "POST" and form.is_valid():
         store = form.save()
-        messages.success(request, f"Store “{store.name}” added.")
+        messages.success(request, _("Store “%(name)s” added.") % {"name": store.name})
         return redirect("store_list")
     return render(
         request,
@@ -638,7 +660,7 @@ def store_create(request):
         {
             "today": timezone.localdate(),
             "product_count": Product.objects.count(),
-            "page_title": "Add store",
+            "page_title": _("Add store"),
             "form": form,
         },
     )
@@ -649,7 +671,7 @@ def store_edit(request, pk):
     form = StoreForm(request.POST or None, instance=store)
     if request.method == "POST" and form.is_valid():
         store = form.save()
-        messages.success(request, f"Store “{store.name}” updated.")
+        messages.success(request, _("Store “%(name)s” updated.") % {"name": store.name})
         return redirect("store_list")
     return render(
         request,
@@ -657,7 +679,7 @@ def store_edit(request, pk):
         {
             "today": timezone.localdate(),
             "product_count": Product.objects.count(),
-            "page_title": f"Edit {store.name}",
+            "page_title": _("Edit %(name)s") % {"name": store.name},
             "form": form,
         },
     )
@@ -667,7 +689,7 @@ def product_create(request):
     form = ProductForm(request.POST or None)
     if request.method == "POST" and form.is_valid():
         product = form.save()
-        messages.success(request, f"Product “{product.name}” added.")
+        messages.success(request, _("Product “%(name)s” added.") % {"name": product.name})
         return redirect("product_detail", pk=product.pk)
     return render(
         request,
@@ -675,7 +697,7 @@ def product_create(request):
         {
             "today": timezone.localdate(),
             "product_count": Product.objects.count(),
-            "page_title": "Add product",
+            "page_title": _("Add product"),
             "form": form,
         },
     )
@@ -686,7 +708,7 @@ def product_edit(request, pk):
     form = ProductForm(request.POST or None, instance=product)
     if request.method == "POST" and form.is_valid():
         product = form.save()
-        messages.success(request, f"Product “{product.name}” updated.")
+        messages.success(request, _("Product “%(name)s” updated.") % {"name": product.name})
         return redirect("product_detail", pk=product.pk)
     return render(
         request,
@@ -694,7 +716,7 @@ def product_edit(request, pk):
         {
             "today": timezone.localdate(),
             "product_count": Product.objects.count(),
-            "page_title": f"Edit {product.name}",
+            "page_title": _("Edit %(name)s") % {"name": product.name},
             "product": product,
             "form": form,
         },
@@ -710,7 +732,11 @@ def listing_create(request, product_id):
     )
     if request.method == "POST" and form.is_valid():
         listing = form.save()
-        messages.success(request, f"{product.name} is now listed at {listing.store.name}.")
+        messages.success(
+            request,
+            _("%(product)s is now listed at %(store)s.")
+            % {"product": product.name, "store": listing.store.name},
+        )
         return redirect("product_detail", pk=product.pk)
     return render(
         request,
@@ -719,7 +745,7 @@ def listing_create(request, product_id):
             "today": timezone.localdate(),
             "product_count": Product.objects.count(),
             "product": product,
-            "page_title": "Add store",
+            "page_title": _("Add store"),
             "form": form,
         },
     )
@@ -736,7 +762,10 @@ def listing_edit(request, pk):
     )
     if request.method == "POST" and form.is_valid():
         form.save()
-        messages.success(request, f"Listing for {listing.store.name} updated.")
+        messages.success(
+            request,
+            _("Listing for %(store)s updated.") % {"store": listing.store.name},
+        )
         return redirect("product_detail", pk=listing.product_id)
     return render(
         request,
@@ -746,7 +775,7 @@ def listing_edit(request, pk):
             "product_count": Product.objects.count(),
             "product": listing.product,
             "listing": listing,
-            "page_title": "Edit listing",
+            "page_title": _("Edit listing"),
             "form": form,
         },
     )
@@ -763,7 +792,10 @@ def price_create(request, listing_id):
             form.cleaned_data["value_uzs"],
             starts_at=form.cleaned_data["starts_at"],
         )
-        messages.success(request, f"New price recorded for {listing.store.name}.")
+        messages.success(
+            request,
+            _("New price recorded for %(store)s.") % {"store": listing.store.name},
+        )
         return redirect("product_detail", pk=listing.product_id)
     return render(
         request,
@@ -773,7 +805,7 @@ def price_create(request, listing_id):
             "product_count": Product.objects.count(),
             "product": listing.product,
             "listing": listing,
-            "page_title": "Record price",
+            "page_title": _("Record price"),
             "form": form,
         },
     )
@@ -792,7 +824,10 @@ def promo_create(request, listing_id):
             starts_at=form.cleaned_data["starts_at"],
             ends_at=form.cleaned_data["ends_at"],
         )
-        messages.success(request, f"Promo recorded for {listing.store.name}.")
+        messages.success(
+            request,
+            _("Promo recorded for %(store)s.") % {"store": listing.store.name},
+        )
         return redirect("product_detail", pk=listing.product_id)
     return render(
         request,
@@ -802,17 +837,17 @@ def promo_create(request, listing_id):
             "product_count": Product.objects.count(),
             "product": listing.product,
             "listing": listing,
-            "page_title": "Record promo",
+            "page_title": _("Record promo"),
             "form": form,
         },
     )
 
 
 POST_STATUS_FILTERS = [
-    (Post.Status.DRAFT, "Drafts"),
-    (Post.Status.SCHEDULED, "Scheduled"),
-    (Post.Status.FAILED, "Failed"),
-    (Post.Status.PUBLISHED, "Published"),
+    (Post.Status.DRAFT, gettext_lazy("Drafts")),
+    (Post.Status.SCHEDULED, gettext_lazy("Scheduled")),
+    (Post.Status.FAILED, gettext_lazy("Failed")),
+    (Post.Status.PUBLISHED, gettext_lazy("Published")),
 ]
 EDITABLE_POST_STATUSES = {
     Post.Status.DRAFT,
@@ -824,12 +859,12 @@ EDITABLE_POST_STATUSES = {
 def post_problem(post):
     """Why this post cannot be sent yet, or None when it is ready."""
     if not post.rubric:
-        return "Choose a rubric."
+        return _("Choose a rubric.")
     if not post.text.strip() and not post.photo:
-        return "Add text or a photo."
+        return _("Add text or a photo.")
     length = tg.check_length(post.text, tg.hashtags(post), bool(post.photo))
     if length:
-        return f"The post is too long for Telegram: {length}."
+        return _("The post is too long for Telegram: %(length)s.") % {"length": length}
     return None
 
 
@@ -880,7 +915,7 @@ def post_list(request):
             "posts": posts,
             "status": status,
             "status_filters": POST_STATUS_FILTERS,
-            "empty_message": "No posts yet." if not status else "No posts match this filter.",
+            "empty_message": _("No posts yet.") if not status else _("No posts match this filter."),
         },
     )
 
@@ -910,27 +945,29 @@ def post_detail(request, pk):
         if action == "delete_draft":
             if post.status == Post.Status.DRAFT:
                 post.delete()
-                messages.success(request, "Draft deleted.")
+                messages.success(request, _("Draft deleted."))
             else:
-                messages.error(request, "Only drafts can be deleted.")
+                messages.error(request, _("Only drafts can be deleted."))
             return redirect("post_list")
 
         if action == "comments_off":
             if post.status != Post.Status.PUBLISHED or not post.comments_enabled:
-                messages.error(request, "Comments cannot be changed for this post.")
+                messages.error(request, _("Comments cannot be changed for this post."))
                 return redirect(build_post_detail_url(post, tab))
             try:
                 tg.remove_comments(post)
             except Exception as error:
-                messages.error(request, f"Comments were not turned off: {error}")
+                messages.error(
+                    request, _("Comments were not turned off: %(error)s") % {"error": error}
+                )
             else:
-                messages.success(request, "Comments turned off.")
+                messages.success(request, _("Comments turned off."))
             return redirect(build_post_detail_url(post, tab))
 
         if not editable:
             if action in ("edit", "preview"):
                 return redirect(build_post_detail_url(post, "preview"))
-            messages.error(request, "This post is read-only.")
+            messages.error(request, _("This post is read-only."))
             return redirect(build_post_detail_url(post, "preview"))
 
         form = PostForm(request.POST, request.FILES, instance=post)
@@ -961,9 +998,11 @@ def post_detail(request, pk):
             try:
                 tg.send_preview_to_operator(post)
             except Exception as error:
-                messages.error(request, f"Could not send the test: {error}")
+                messages.error(
+                    request, _("Could not send the test: %(error)s") % {"error": error}
+                )
             else:
-                messages.success(request, "Test post sent to your Telegram.")
+                messages.success(request, _("Test post sent to your Telegram."))
             return redirect(build_post_detail_url(post, tab))
 
         if action == "schedule":
@@ -976,12 +1015,14 @@ def post_detail(request, pk):
                 errors = schedule_form.errors.get("scheduled_at", [])
                 messages.error(
                     request,
-                    errors[0] if errors else "Choose a date and time to schedule the post.",
+                    errors[0]
+                    if errors
+                    else _("Choose a date and time to schedule the post."),
                 )
                 return redirect(build_post_detail_url(post, tab))
             scheduled_at = schedule_form.cleaned_data.get("scheduled_at")
             if scheduled_at is None:
-                messages.error(request, "Choose a date and time to schedule the post.")
+                messages.error(request, _("Choose a date and time to schedule the post."))
                 return redirect(build_post_detail_url(post, tab))
             post.status = Post.Status.SCHEDULED
             post.scheduled_at = scheduled_at
@@ -989,7 +1030,8 @@ def post_detail(request, pk):
             post.save(update_fields=["status", "scheduled_at", "error"])
             messages.success(
                 request,
-                f"Post scheduled for {timezone.localtime(scheduled_at):%d %b %Y, %H:%M}.",
+                _("Post scheduled for %(when)s.")
+                % {"when": date_format(timezone.localtime(scheduled_at), "j M Y, H:i")},
             )
             return redirect(build_post_detail_url(post, tab))
 
@@ -1002,21 +1044,21 @@ def post_detail(request, pk):
             post.scheduled_at = timezone.now()
             post.error = ""
             post.save(update_fields=["status", "scheduled_at", "error"])
-            messages.success(request, "Post queued for immediate sending.")
+            messages.success(request, _("Post queued for immediate sending."))
             return redirect(build_post_detail_url(post, tab))
 
         if action == "move_to_draft":
             if post.status != Post.Status.SCHEDULED:
-                messages.error(request, "Only scheduled posts can be moved to drafts.")
+                messages.error(request, _("Only scheduled posts can be moved to drafts."))
             else:
                 post.status = Post.Status.DRAFT
                 post.scheduled_at = None
                 post.error = ""
                 post.save(update_fields=["status", "scheduled_at", "error"])
-                messages.success(request, "Post moved to drafts.")
+                messages.success(request, _("Post moved to drafts."))
             return redirect(build_post_detail_url(post, tab))
 
-        messages.error(request, "Unknown action.")
+        messages.error(request, _("Unknown action."))
         return redirect(build_post_detail_url(post, tab))
 
     return render_post_page(request, post, form, schedule_form, tab)

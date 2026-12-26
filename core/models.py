@@ -1,11 +1,13 @@
 from django.db import models, transaction
 from django.db.models import F, Q
 from django.utils import timezone
+from django.utils.translation import gettext
+from django.utils.translation import gettext_lazy as _
 
 
 class City(models.Model):
-    name = models.CharField("name", max_length=128, unique=True)
-    hashtag = models.CharField("hashtag", max_length=64, unique=True)
+    name = models.CharField(_("name"), max_length=128, unique=True)
+    hashtag = models.CharField(_("hashtag"), max_length=64, unique=True)
 
     class Meta:
         verbose_name_plural = "cities"
@@ -16,13 +18,13 @@ class City(models.Model):
 
 
 class Unit(models.TextChoices):
-    KG = "kg", "kg"
-    L = "l", "l"
-    PCS = "pcs", "pcs"
+    KG = "kg", _("kg")
+    L = "l", _("l")
+    PCS = "pcs", _("pcs")
 
 
 class Category(models.Model):
-    name = models.CharField("name", max_length=128, unique=True)
+    name = models.CharField(_("name"), max_length=128, unique=True)
 
     class Meta:
         verbose_name_plural = "categories"
@@ -33,7 +35,7 @@ class Category(models.Model):
 
 
 class Brand(models.Model):
-    name = models.CharField("name", max_length=128, unique=True)
+    name = models.CharField(_("name"), max_length=128, unique=True)
 
     class Meta:
         ordering = ["name"]
@@ -43,23 +45,25 @@ class Brand(models.Model):
 
 
 class Product(models.Model):
-    name = models.CharField("name", max_length=200)
-    size = models.DecimalField(max_digits=16, decimal_places=3)
-    unit = models.CharField("unit", max_length=8, choices=Unit.choices)
+    name = models.CharField(_("name"), max_length=200)
+    size = models.DecimalField(_("size"), max_digits=16, decimal_places=3)
+    unit = models.CharField(_("unit"), max_length=8, choices=Unit.choices)
     category = models.ForeignKey(
         Category,
+        verbose_name=_("category"),
         on_delete=models.PROTECT,
         related_name="products",
     )
     brand = models.ForeignKey(
         Brand,
+        verbose_name=_("brand"),
         null=True,
         blank=True,
         on_delete=models.PROTECT,
         related_name="products",
     )
-    description = models.TextField(blank=True)
-    photo = models.ImageField(upload_to="products/", blank=True)
+    description = models.TextField(_("description"), blank=True)
+    photo = models.ImageField(_("photo"), upload_to="products/", blank=True)
 
     class Meta:
         ordering = ["name"]
@@ -82,7 +86,7 @@ class Product(models.Model):
 
 
 class Basket(models.Model):
-    name = models.CharField("name", max_length=200)
+    name = models.CharField(_("name"), max_length=200)
 
     class Meta:
         ordering = ["name"]
@@ -92,9 +96,13 @@ class Basket(models.Model):
 
 
 class BasketItem(models.Model):
-    basket = models.ForeignKey(Basket, on_delete=models.CASCADE, related_name="items")
-    product = models.ForeignKey(Product, on_delete=models.PROTECT, related_name="basket_items")
-    quantity = models.PositiveSmallIntegerField("quantity", default=1)
+    basket = models.ForeignKey(
+        Basket, verbose_name=_("basket"), on_delete=models.CASCADE, related_name="items"
+    )
+    product = models.ForeignKey(
+        Product, verbose_name=_("product"), on_delete=models.PROTECT, related_name="basket_items"
+    )
+    quantity = models.PositiveSmallIntegerField(_("quantity"), default=1)
 
     class Meta:
         ordering = ["product__name"]
@@ -114,13 +122,15 @@ class BasketItem(models.Model):
 
 
 class Store(models.Model):
-    name = models.CharField("name", max_length=128)
-    city = models.ForeignKey(City, on_delete=models.PROTECT, related_name="stores")
-    address = models.CharField("address", max_length=512, blank=True)
-    map_url = models.URLField("map url", max_length=512, blank=True)
-    opening_date = models.DateField("opening date", null=True, blank=True)
-    is_active = models.BooleanField("is active", default=True)
-    is_new = models.BooleanField("is new", default=False)
+    name = models.CharField(_("name"), max_length=128)
+    city = models.ForeignKey(
+        City, verbose_name=_("city"), on_delete=models.PROTECT, related_name="stores"
+    )
+    address = models.CharField(_("address"), max_length=512, blank=True)
+    map_url = models.URLField(_("map url"), max_length=512, blank=True)
+    opening_date = models.DateField(_("opening date"), null=True, blank=True)
+    is_active = models.BooleanField(_("is active"), default=True)
+    is_new = models.BooleanField(_("is new"), default=False)
 
     class Meta:
         ordering = ["name"]
@@ -130,15 +140,19 @@ class Store(models.Model):
 
 
 class Listing(models.Model):
-    product = models.ForeignKey(Product, on_delete=models.PROTECT, related_name="listings")
-    store = models.ForeignKey(Store, on_delete=models.PROTECT, related_name="listings")
+    product = models.ForeignKey(
+        Product, verbose_name=_("product"), on_delete=models.PROTECT, related_name="listings"
+    )
+    store = models.ForeignKey(
+        Store, verbose_name=_("store"), on_delete=models.PROTECT, related_name="listings"
+    )
 
     # pointers (integers) to the latest price and promo rows
     # editable=False means they won't show up in the admin form
     latest_price_seq = models.PositiveIntegerField(null=True, blank=True, editable=False)
     latest_promo_seq = models.PositiveIntegerField(null=True, blank=True, editable=False)
 
-    is_active = models.BooleanField("is active", default=True)
+    is_active = models.BooleanField(_("is active"), default=True)
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
@@ -150,7 +164,10 @@ class Listing(models.Model):
         ]
 
     def __str__(self):
-        return self.product.name + " from " + self.store.name
+        return gettext("%(product)s from %(store)s") % {
+            "product": self.product.name,
+            "store": self.store.name,
+        }
 
     # Record a new price for this listing, and update the pointer to the latest price.
     def record_price(self, value, starts_at=None):
@@ -194,11 +211,13 @@ class Listing(models.Model):
 
 class Price(models.Model):
     # CASCADE is used here because if a listing is deleted, we want to delete all its prices as well.
-    listing = models.ForeignKey(Listing, on_delete=models.CASCADE, related_name="prices")
-    seq = models.PositiveIntegerField()
-    value_uzs = models.DecimalField("value", max_digits=16, decimal_places=2)
-    starts_at = models.DateField("starts at", default=timezone.localdate, db_index=True)
-    recorded_at = models.DateTimeField(default=timezone.now, db_index=True)
+    listing = models.ForeignKey(
+        Listing, verbose_name=_("listing"), on_delete=models.CASCADE, related_name="prices"
+    )
+    seq = models.PositiveIntegerField(_("seq"))
+    value_uzs = models.DecimalField(_("value"), max_digits=16, decimal_places=2)
+    starts_at = models.DateField(_("starts at"), default=timezone.localdate, db_index=True)
+    recorded_at = models.DateTimeField(_("recorded at"), default=timezone.now, db_index=True)
 
     class Meta:
         # `-seq` gives us decreasing order, so the latest price will be the first one.
@@ -221,15 +240,17 @@ class Price(models.Model):
 
 
 class Promo(models.Model):
-    listing = models.ForeignKey(Listing, on_delete=models.CASCADE, related_name="promos")
-    seq = models.PositiveIntegerField()
-    value_uzs = models.DecimalField("value", max_digits=16, decimal_places=2)
-    old_value_uzs = models.DecimalField(
-        "old value", max_digits=16, decimal_places=2, null=True, blank=True
+    listing = models.ForeignKey(
+        Listing, verbose_name=_("listing"), on_delete=models.CASCADE, related_name="promos"
     )
-    starts_at = models.DateTimeField(default=timezone.now)
-    ends_at = models.DateTimeField(null=True, blank=True)
-    recorded_at = models.DateTimeField(default=timezone.now)
+    seq = models.PositiveIntegerField(_("seq"))
+    value_uzs = models.DecimalField(_("value"), max_digits=16, decimal_places=2)
+    old_value_uzs = models.DecimalField(
+        _("old value"), max_digits=16, decimal_places=2, null=True, blank=True
+    )
+    starts_at = models.DateTimeField(_("starts at"), default=timezone.now)
+    ends_at = models.DateTimeField(_("ends at"), null=True, blank=True)
+    recorded_at = models.DateTimeField(_("recorded at"), default=timezone.now)
 
     class Meta:
         ordering = ["-seq"]
@@ -259,51 +280,65 @@ class Promo(models.Model):
 
 class Rubric(models.TextChoices):
     # the value of a rubric is also its hashtag
-    PROMO = "chegirma", "Promotions"
-    PRICE = "narxlar", "Prices"
-    COMPARE = "arzon_savat", "Price comparison"
-    REVIEW = "obzor", "Product review"
-    TIP = "maslahat", "Life hacks"
-    NEWS = "yangilik", "News"
+    PROMO = "chegirma", _("Promotions")
+    PRICE = "narxlar", _("Prices")
+    COMPARE = "arzon_savat", _("Price comparison")
+    REVIEW = "obzor", _("Product review")
+    TIP = "maslahat", _("Life hacks")
+    NEWS = "yangilik", _("News")
 
 
 class Language(models.TextChoices):
-    UZ = "uz", "Uzbek"
-    RU = "ru", "Russian"
-    EN = "en", "English"
+    UZ = "uz", _("Uzbek")
+    RU = "ru", _("Russian")
+    EN = "en", _("English")
 
 
 class Post(models.Model):
     class Status(models.TextChoices):
-        DRAFT = "draft", "Draft"
-        SCHEDULED = "scheduled", "Scheduled"
-        PUBLISHING = "publishing", "Publishing"
-        PUBLISHED = "published", "Published"
-        FAILED = "failed", "Failed"
+        DRAFT = "draft", _("Draft")
+        SCHEDULED = "scheduled", _("Scheduled")
+        PUBLISHING = "publishing", _("Publishing")
+        PUBLISHED = "published", _("Published")
+        FAILED = "failed", _("Failed")
 
     # drafts may be incomplete, so rubric and text can be empty until scheduling
-    rubric = models.CharField("rubric", max_length=32, choices=Rubric.choices, blank=True)
+    rubric = models.CharField(_("rubric"), max_length=32, choices=Rubric.choices, blank=True)
     language = models.CharField(
-        "language", max_length=8, choices=Language.choices, default=Language.UZ
+        _("language"), max_length=8, choices=Language.choices, default=Language.UZ
     )
-    text = models.TextField("text", blank=True)
-    photo = models.ImageField(upload_to="posts/", blank=True)
-    cities = models.ManyToManyField(City, blank=True, related_name="posts")
+    text = models.TextField(_("text"), blank=True)
+    photo = models.ImageField(_("photo"), upload_to="posts/", blank=True)
+    cities = models.ManyToManyField(
+        City, verbose_name=_("cities"), blank=True, related_name="posts"
+    )
     # optional links, filled by the post generators
-    stores = models.ManyToManyField(Store, blank=True, related_name="posts")
-    products = models.ManyToManyField(Product, blank=True, related_name="posts")
-    extra_hashtags = models.CharField("extra hashtags", max_length=255, blank=True)
-    scheduled_at = models.DateTimeField("scheduled at", null=True, blank=True)
+    stores = models.ManyToManyField(
+        Store, verbose_name=_("stores"), blank=True, related_name="posts"
+    )
+    products = models.ManyToManyField(
+        Product, verbose_name=_("products"), blank=True, related_name="posts"
+    )
+    extra_hashtags = models.CharField(_("extra hashtags"), max_length=255, blank=True)
+    scheduled_at = models.DateTimeField(_("scheduled at"), null=True, blank=True)
     # set by the bot, only after the post is actually published
-    published_at = models.DateTimeField("published at", null=True, blank=True, editable=False)
-    comments_enabled = models.BooleanField("comments enabled", default=True)
+    published_at = models.DateTimeField(
+        _("published at"), null=True, blank=True, editable=False
+    )
+    comments_enabled = models.BooleanField(_("comments enabled"), default=True)
 
     # filled by the bot, not by the operator
-    status = models.CharField(max_length=16, choices=Status.choices, default=Status.DRAFT)
-    telegram_message_id = models.BigIntegerField(null=True, blank=True, editable=False)
+    status = models.CharField(
+        _("status"), max_length=16, choices=Status.choices, default=Status.DRAFT
+    )
+    telegram_message_id = models.BigIntegerField(
+        _("telegram message id"), null=True, blank=True, editable=False
+    )
     # copy of the post in the discussion group, needed to remove comments
-    discussion_message_id = models.BigIntegerField(null=True, blank=True, editable=False)
-    error = models.TextField(blank=True, editable=False)
+    discussion_message_id = models.BigIntegerField(
+        _("discussion message id"), null=True, blank=True, editable=False
+    )
+    error = models.TextField(_("error"), blank=True, editable=False)
 
     class Meta:
         ordering = ["-scheduled_at", "-pk"]
@@ -315,8 +350,8 @@ class Post(models.Model):
 class SubscriberCount(models.Model):
     """The last known number of channel subscribers."""
 
-    count = models.PositiveIntegerField(default=0)
-    updated_at = models.DateTimeField(auto_now=True)
+    count = models.PositiveIntegerField(_("count"), default=0)
+    updated_at = models.DateTimeField(_("updated at"), auto_now=True)
 
     class Meta:
         constraints = [

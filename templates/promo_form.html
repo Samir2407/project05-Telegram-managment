@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load i18n %}
 
 {% block title %}{{ page_title }} · Valley Deals{% endblock %}
 
@@ -7,19 +8,20 @@
   <div class="page-header">
     <div class="product-icon"><i data-icon="percent"></i></div>
     <div>
-      <p>Products / {{ product.name }} / {{ listing.store.name }}</p>
+      <p>{% trans "Products" %} / {{ product.name }} / {{ listing.store.name }}</p>
       <h1>{{ page_title }}</h1>
     </div>
   </div>
 
   <div class="form-stack">
     <div class="card listing-target">
-      <span class="metric-label">Store</span>
+      <span class="metric-label">{% trans "Store" %}</span>
       <b>{{ listing.store.name }} · {{ listing.store.city.name }}</b>
     </div>
 
     {% url 'product_detail' product.pk as cancel_url %}
-    {% include "_form_card.html" with cancel_url=cancel_url submit_label="Record promo" %}
+    {% trans "Record promo" as submit_label %}
+    {% include "_form_card.html" with cancel_url=cancel_url submit_label=submit_label %}
   </div>
 </section>
 {% endblock %}

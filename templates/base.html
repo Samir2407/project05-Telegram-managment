@@ -1,6 +1,7 @@
-{% load static %}
+{% load static i18n %}
 <!DOCTYPE html>
-<html lang="en">
+{% get_current_language as LANGUAGE_CODE %}
+<html lang="{{ LANGUAGE_CODE }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -19,41 +20,43 @@
 
     <form class="search-field sidebar-search" action="{% url 'product_list' %}" method="get" role="search">
       <i data-icon="search"></i>
-      <input type="search" name="search" value="{{ request.GET.search }}" placeholder="Search products" aria-label="Search products" autocomplete="off">
+      <input type="search" name="search" value="{{ request.GET.search }}" placeholder="{% trans "Search products" %}" aria-label="{% trans "Search products" %}" autocomplete="off">
     </form>
 
     <a class="nav-item{% if url_name == 'dashboard' %} is-active{% endif %}" data-section="dashboard" href="{% url 'dashboard' %}">
-      <i data-icon="grid"></i>Dashboard
+      <i data-icon="grid"></i>{% trans "Dashboard" %}
     </a>
     <a class="nav-item{% if url_name == 'product_list' or url_name == 'product_detail' or url_name == 'product_create' or url_name == 'product_edit' or url_name == 'listing_create' or url_name == 'listing_edit' or url_name == 'price_create' or url_name == 'promo_create' %} is-active{% endif %}" data-section="products" href="{% url 'product_list' %}">
-      <i data-icon="box"></i>Products{% if product_count %}<b class="nav-badge">{{ product_count }}</b>{% endif %}
+      <i data-icon="box"></i>{% trans "Products" %}{% if product_count %}<b class="nav-badge">{{ product_count }}</b>{% endif %}
     </a>
-    <a class="nav-item{% if url_name == 'post_list' or url_name == 'post_detail' or url_name == 'post_create' %} is-active{% endif %}" data-section="posts" href="{% url 'post_list' %}"><i data-icon="send"></i>Posts</a>
-    <a class="nav-item{% if url_name == 'store_list' or url_name == 'store_create' or url_name == 'store_edit' %} is-active{% endif %}" data-section="stores" href="{% url 'store_list' %}"><i data-icon="store"></i>Stores</a>
+    <a class="nav-item{% if url_name == 'post_list' or url_name == 'post_detail' or url_name == 'post_create' %} is-active{% endif %}" data-section="posts" href="{% url 'post_list' %}"><i data-icon="send"></i>{% trans "Posts" %}</a>
+    <a class="nav-item{% if url_name == 'store_list' or url_name == 'store_create' or url_name == 'store_edit' %} is-active{% endif %}" data-section="stores" href="{% url 'store_list' %}"><i data-icon="store"></i>{% trans "Stores" %}</a>
     <a class="nav-item{% if url_name == 'basket_list' or url_name == 'basket_detail' or url_name == 'basket_create' or url_name == 'basket_edit' or url_name == 'basket_item_create' or url_name == 'basket_item_edit' %} is-active{% endif %}" data-section="baskets" href="{% url 'basket_list' %}">
-      <i data-icon="cart"></i>Baskets
+      <i data-icon="cart"></i>{% trans "Baskets" %}
     </a>
 
     <div class="spacer"></div>
 
-    <a class="nav-item{% if url_name == 'settings' %} is-active{% endif %}" data-section="settings" href="{% url 'settings' %}"><i data-icon="gear"></i>Settings</a>
+    {% include "_language_switch.html" %}
+
+    <a class="nav-item{% if url_name == 'settings' %} is-active{% endif %}" data-section="settings" href="{% url 'settings' %}"><i data-icon="gear"></i>{% trans "Settings" %}</a>
 
     <form class="sidebar-logout" method="post" action="{% url 'logout' %}">
       {% csrf_token %}
-      <button class="nav-item" type="submit">Log out</button>
+      <button class="nav-item" type="submit">{% trans "Log out" %}</button>
     </form>
   </aside>
 
   <div class="main-content{% if url_name != 'dashboard' %} main-content--no-topbar{% endif %}">
     {% if url_name == 'dashboard' %}
     <header class="topbar">
-      <span class="date-chip">{{ today|date:"l, j M Y" }}</span>
+      <span class="date-chip">{{ today_label }}</span>
       <span class="spacer"></span>
-      <button class="icon-button icon-button--notification" type="button" aria-label="Notifications" title="Notifications are not built yet" disabled>
+      <button class="icon-button icon-button--notification" type="button" aria-label="{% trans "Notifications" %}" title="{% trans "Notifications are not built yet" %}" disabled>
         <i data-icon="bell"></i>
       </button>
-      <button class="button" type="button" disabled title="Posts are not built yet">
-        <i data-icon="plus"></i>New post
+      <button class="button" type="button" disabled title="{% trans "Posts are not built yet" %}">
+        <i data-icon="plus"></i>{% trans "New post" %}
       </button>
       <div class="avatar">V</div>
     </header>

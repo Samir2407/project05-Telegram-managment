@@ -1,21 +1,22 @@
+{% load i18n %}
 {% if preview_ready %}
 <div class="telegram-screen">
   <div class="telegram-message">
     {% if post.photo %}
-    <img class="telegram-message__image" src="{{ post.photo.url }}" alt="Attached photo">
+    <img class="telegram-message__image" src="{{ post.photo.url }}" alt="{% trans "Attached photo" %}">
     {% endif %}
     <div class="telegram-message__text">{{ preview_html|safe }}</div>
   </div>
   {% if post.comments_enabled %}
   <div class="telegram-comments">
-    <span>Leave a comment</span>
+    <span>{% trans "Leave a comment" %}</span>
     <span>›</span>
   </div>
   {% endif %}
 </div>
 {% else %}
 <div class="empty-note">
-  <b>Nothing to preview yet</b>
-  <span>Choose a rubric and add text or a photo.</span>
+  <b>{% trans "Nothing to preview yet" %}</b>
+  <span>{% trans "Choose a rubric and add text or a photo." %}</span>
 </div>
 {% endif %}

@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load i18n %}
 
 {% block title %}{{ page_title }} · Valley Deals{% endblock %}
 
@@ -7,7 +8,7 @@
   <div class="page-header">
     <div class="product-icon"><i data-icon="box"></i></div>
     <div>
-      <p>Catalog</p>
+      <p>{% trans "Catalog" %}</p>
       <h1>{{ page_title }}</h1>
     </div>
   </div>
@@ -17,6 +18,7 @@
   {% else %}
     {% url 'product_list' as cancel_url %}
   {% endif %}
-  {% include "_form_card.html" with cancel_url=cancel_url submit_label="Save product" %}
+  {% trans "Save product" as submit_label %}
+  {% include "_form_card.html" with cancel_url=cancel_url submit_label=submit_label %}
 </section>
 {% endblock %}

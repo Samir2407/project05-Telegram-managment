@@ -1,5 +1,7 @@
 from django import forms
+from django.contrib.auth.forms import AuthenticationForm
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 
 from bot.tg import check_hashtag
 
@@ -52,9 +54,11 @@ class CityForm(forms.ModelForm):
         model = City
         fields = ["name", "hashtag"]
         widgets = {
-            "name": forms.TextInput(attrs={"placeholder": "New city", "aria-label": "City name"}),
+            "name": forms.TextInput(
+                attrs={"placeholder": _("New city"), "aria-label": _("City name")}
+            ),
             "hashtag": forms.TextInput(
-                attrs={"placeholder": "#citytag", "aria-label": "City hashtag"}
+                attrs={"placeholder": "#citytag", "aria-label": _("City hashtag")}
             ),
         }
 
@@ -71,7 +75,7 @@ class CategoryForm(forms.ModelForm):
         fields = ["name"]
         widgets = {
             "name": forms.TextInput(
-                attrs={"placeholder": "New category", "aria-label": "Category name"}
+                attrs={"placeholder": _("New category"), "aria-label": _("Category name")}
             ),
         }
 
@@ -81,7 +85,9 @@ class BrandForm(forms.ModelForm):
         model = Brand
         fields = ["name"]
         widgets = {
-            "name": forms.TextInput(attrs={"placeholder": "New brand", "aria-label": "Brand name"}),
+            "name": forms.TextInput(
+                attrs={"placeholder": _("New brand"), "aria-label": _("Brand name")}
+            ),
         }
 
 
@@ -123,13 +129,13 @@ class ListingActiveForm(forms.ModelForm):
 
 class PriceForm(forms.Form):
     value_uzs = forms.DecimalField(
-        label="New price (UZS)",
+        label=_("New price (UZS)"),
         max_digits=16,
         decimal_places=2,
         min_value=0,
     )
     starts_at = forms.DateField(
-        label="Starts at",
+        label=_("Starts at"),
         initial=timezone.localdate,
         widget=forms.DateInput(attrs={"type": "date"}),
     )
@@ -137,20 +143,20 @@ class PriceForm(forms.Form):
 
 class PromoForm(forms.Form):
     value_uzs = forms.DecimalField(
-        label="Promo price (UZS)",
+        label=_("Promo price (UZS)"),
         max_digits=16,
         decimal_places=2,
         min_value=0,
     )
     old_value_uzs = forms.DecimalField(
-        label="Old price (UZS)",
+        label=_("Old price (UZS)"),
         max_digits=16,
         decimal_places=2,
         min_value=0,
         required=False,
     )
     starts_at = forms.DateTimeField(
-        label="Starts at",
+        label=_("Starts at"),
         initial=timezone.now,
         widget=forms.DateTimeInput(
             attrs={"type": "datetime-local"},
@@ -159,7 +165,7 @@ class PromoForm(forms.Form):
         input_formats=["%Y-%m-%dT%H:%M", "%Y-%m-%d %H:%M", "%Y-%m-%d %H:%M:%S"],
     )
     ends_at = forms.DateTimeField(
-        label="Ends at",
+        label=_("Ends at"),
         required=False,
         widget=forms.DateTimeInput(
             attrs={"type": "datetime-local"},
@@ -173,7 +179,7 @@ class PromoForm(forms.Form):
         starts_at = cleaned_data.get("starts_at")
         ends_at = cleaned_data.get("ends_at")
         if starts_at and ends_at and ends_at <= starts_at:
-            self.add_error("ends_at", "End time must be after start time.")
+            self.add_error("ends_at", _("End time must be after start time."))
         return cleaned_data
 
 
@@ -193,7 +199,7 @@ class PostForm(forms.ModelForm):
         ]
         widgets = {
             "text": forms.Textarea(
-                attrs={"rows": 12, "placeholder": "Write the post..."}
+                attrs={"rows": 12, "placeholder": _("Write the post...")}
             ),
             "photo": forms.ClearableFileInput(attrs={"accept": "image/*"}),
             "cities": forms.CheckboxSelectMultiple(attrs={"class": "check-list"}),
@@ -204,12 +210,12 @@ class PostForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields["rubric"].choices = [("", "Choose a rubric"), *Rubric.choices]
+        self.fields["rubric"].choices = [("", _("Choose a rubric")), *Rubric.choices]
 
 
 class ScheduleForm(forms.Form):
     scheduled_at = forms.DateTimeField(
-        label="Publish at",
+        label=_("Publish at"),
         required=False,
         widget=forms.DateTimeInput(
             attrs={"type": "datetime-local"},
@@ -221,5 +227,22 @@ class ScheduleForm(forms.Form):
     def clean_scheduled_at(self):
         scheduled_at = self.cleaned_data.get("scheduled_at")
         if scheduled_at and scheduled_at <= timezone.now():
-            raise forms.ValidationError("Choose a time in the future.")
+            raise forms.ValidationError(_("Choose a time in the future."))
         return scheduled_at
+
+
+class LoginForm(AuthenticationForm):
+    error_messages = {
+        "invalid_login": _(
+            "Please enter a correct username and password. "
+            "Note that both fields may be case-sensitive."
+        ),
+        "inactive": _("This account is inactive."),
+    }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["username"].label = _("Username")
+        self.fields["password"].label = _("Password")
+        for field in self.fields.values():
+            field.error_messages["required"] = _("This field is required.")

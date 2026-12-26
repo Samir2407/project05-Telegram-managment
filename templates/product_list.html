@@ -1,18 +1,19 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Products · Valley Deals{% endblock %}
+{% block title %}{% trans "Products" %} · Valley Deals{% endblock %}
 
 {% block content %}
 <section class="view is-active page-view" id="products">
   <div class="page-header">
     <div class="product-icon"><i data-icon="box"></i></div>
     <div>
-      <p>Catalog{% if search %} / search{% endif %}</p>
-      <h1>{% if search %}Results for “{{ search }}”{% else %}Products{% endif %}</h1>
+      <p>{% trans "Catalog" %}{% if search %} / {% trans "search" %}{% endif %}</p>
+      <h1>{% if search %}{% blocktrans with query=search %}Results for “{{ query }}”{% endblocktrans %}{% else %}{% trans "Products" %}{% endif %}</h1>
     </div>
     <span class="spacer"></span>
-    <span class="header-meta">{{ products|length }} product{{ products|length|pluralize }}</span>
-    <a class="button" href="{% url 'product_create' %}"><i data-icon="plus"></i>Add product</a>
+    <span class="header-meta">{% blocktrans count counter=products|length trimmed %}{{ counter }} product{% plural %}{{ counter }} products{% endblocktrans %}</span>
+    <a class="button" href="{% url 'product_create' %}"><i data-icon="plus"></i>{% trans "Add product" %}</a>
   </div>
 
   {% if products %}
@@ -26,8 +27,8 @@
       <h2>{{ product.name }}</h2>
       <p class="product-card__meta">{{ product.size|floatformat:"-3" }} {{ product.get_unit_display }}{% if product.brand %} · {{ product.brand.name }}{% endif %}</p>
       <div class="product-card__footer">
-        <span>{{ product.active_listings }} store{{ product.active_listings|pluralize }}</span>
-        <span class="product-card__link">Price history <i data-icon="arrow"></i></span>
+        <span>{% blocktrans count counter=product.active_listings trimmed %}{{ counter }} store{% plural %}{{ counter }} stores{% endblocktrans %}</span>
+        <span class="product-card__link">{% trans "Price history" %} <i data-icon="arrow"></i></span>
       </div>
     </a>
     {% endfor %}
@@ -36,12 +37,12 @@
   <div class="card empty-panel">
     <i data-icon="box"></i>
     {% if search %}
-    <h2>No products match “{{ search }}”</h2>
-    <p>Try a different name, brand or category. <a href="{% url 'product_list' %}">Clear search</a></p>
+    <h2>{% blocktrans with query=search %}No products match “{{ query }}”{% endblocktrans %}</h2>
+    <p>{% trans "Try a different name, brand or category." %} <a href="{% url 'product_list' %}">{% trans "Clear search" %}</a></p>
     {% else %}
-    <h2>No products yet</h2>
-    <p>Products will appear here once they are added.</p>
-    <a class="button button--secondary" href="{% url 'product_create' %}">Add product</a>
+    <h2>{% trans "No products yet" %}</h2>
+    <p>{% trans "Products will appear here once they are added." %}</p>
+    <a class="button button--secondary" href="{% url 'product_create' %}">{% trans "Add product" %}</a>
     {% endif %}
   </div>
   {% endif %}

@@ -3,6 +3,9 @@
   if (!form || form.dataset.autosave !== 'true') return;
 
   const state = document.getElementById('post-save-state');
+  const savingText = form.dataset.saving;
+  const savedText = form.dataset.saved;
+  const notSavedText = form.dataset.notSaved;
   const previewPane = form.querySelector('.post-pane--preview');
   const previewTab = form.dataset.tab === 'preview';
   // The submit buttons are named "action", so form.action is not a URL.
@@ -18,7 +21,7 @@
     const data = new FormData(form);
     data.delete('scheduled_at'); // the date is only applied by the Schedule button
     const requestId = refresh ? ++previewRequest : 0;
-    setState('Saving…');
+    setState(savingText);
     try {
       const response = await fetch(saveUrl, {
         method: 'POST',
@@ -29,9 +32,9 @@
         const html = await response.text();
         if (requestId === previewRequest && previewPane) previewPane.innerHTML = html;
       }
-      setState(response.ok ? 'Saved' : 'Not saved');
+      setState(response.ok ? savedText : notSavedText);
     } catch {
-      setState('Not saved');
+      setState(notSavedText);
     }
   };
 

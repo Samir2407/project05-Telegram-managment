@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static i18n %}
 
 {% block title %}{{ product.name }} · Valley Deals{% endblock %}
 
@@ -8,22 +8,22 @@
   <div class="page-header">
     <div class="product-icon"><i data-icon="box"></i></div>
     <div>
-      <p>Products / {{ product.category.name }}{% if product.brand %} / {{ product.brand.name }}{% endif %}</p>
+      <p>{% trans "Products" %} / {{ product.category.name }}{% if product.brand %} / {{ product.brand.name }}{% endif %}</p>
       <h1>{{ product.name }}, {{ product.size|floatformat:"-3" }} {{ product.get_unit_display }}</h1>
     </div>
     <span class="spacer"></span>
-    <a class="button button--secondary" href="{% url 'product_edit' product.pk %}">Edit product</a>
-    <button class="button" type="button" disabled title="Posts are not built yet">
-      <i data-icon="send"></i>Create price post
+    <a class="button button--secondary" href="{% url 'product_edit' product.pk %}">{% trans "Edit product" %}</a>
+    <button class="button" type="button" disabled title="{% trans "Posts are not built yet" %}">
+      <i data-icon="send"></i>{% trans "Create price post" %}
     </button>
   </div>
 
   <div class="card product-prices">
     <div class="card-header">
-      <h3>Current prices</h3>
+      <h3>{% trans "Current prices" %}</h3>
       <div class="card-header__aside">
-        <small class="card-meta">{{ available_count }} of {{ total_count }} store{{ total_count|pluralize }}</small>
-        <a class="text-link" href="{% url 'listing_create' product.pk %}">Add store</a>
+        <small class="card-meta">{% blocktrans count counter=total_count with available=available_count trimmed %}{{ available }} of {{ counter }} store{% plural %}{{ available }} of {{ counter }} stores{% endblocktrans %}</small>
+        <a class="text-link" href="{% url 'listing_create' product.pk %}">{% trans "Add store" %}</a>
       </div>
     </div>
     <div class="card-list">
@@ -41,69 +41,69 @@
             {{ row.status }}
           {% else %}
             {% if row.has_promo %}
-              <span class="badge badge--promotion">Promo{% if row.promo_percent %} −{{ row.promo_percent }}%{% endif %}</span>
+              <span class="badge badge--promotion">{% trans "Promo" %}{% if row.promo_percent %} −{{ row.promo_percent }}%{% endif %}</span>
             {% else %}
-              Regular price
+              {% trans "Regular price" %}
             {% endif %}
-            {% if row.is_best %}· Cheapest{% endif %}
+            {% if row.is_best %}· {% trans "Cheapest" %}{% endif %}
           {% endif %}
         </small>
-        <small class="store-price__note">{% if row.available %}{{ row.date_display }}{% else %}Excluded from averages{% endif %}</small>
+        <small class="store-price__note">{% if row.available %}{{ row.date_display }}{% else %}{% trans "Excluded from averages" %}{% endif %}</small>
         <div class="store-price__actions">
-          <a href="{% url 'listing_edit' row.listing.pk %}">Edit listing</a>
+          <a href="{% url 'listing_edit' row.listing.pk %}">{% trans "Edit listing" %}</a>
           {% if row.listing.is_active and row.listing.store.is_active %}
-          <a href="{% url 'price_create' row.listing.pk %}">Record price</a>
-          <a href="{% url 'promo_create' row.listing.pk %}">Record promo</a>
+          <a href="{% url 'price_create' row.listing.pk %}">{% trans "Record price" %}</a>
+          <a href="{% url 'promo_create' row.listing.pk %}">{% trans "Record promo" %}</a>
           {% endif %}
         </div>
       </div>
       {% empty %}
       <div class="empty-note">
-        <b>No listings yet</b>
-        <span>This product has no stores.</span>
+        <b>{% trans "No listings yet" %}</b>
+        <span>{% trans "This product has no stores." %}</span>
       </div>
       {% endfor %}
     </div>
   </div>
 
   <div class="card metric-card product-metric product-metric--average">
-    <span class="metric-label">Average</span>
+    <span class="metric-label">{% trans "Average" %}</span>
     <div class="metric-value">{% if average_display %}{{ average_display }}{% else %}—{% endif %}</div>
-    <span class="metric-label">UZS across {{ available_count }} store{{ available_count|pluralize }}</span>
+    <span class="metric-label">{% blocktrans count counter=available_count trimmed %}UZS across {{ counter }} store{% plural %}UZS across {{ counter }} stores{% endblocktrans %}</span>
   </div>
   <div class="card metric-card product-metric product-metric--availability">
-    <span class="metric-label">Availability</span>
+    <span class="metric-label">{% trans "Availability" %}</span>
     <div class="metric-value">{{ available_count }} / {{ total_count }}</div>
-    <span class="metric-label">stores stock it</span>
+    <span class="metric-label">{% blocktrans count counter=available_count %}store stocks it{% plural %}stores stock it{% endblocktrans %}</span>
   </div>
 
   <div class="card product-history">
     <div class="card-header">
-      <h3>Price history<small>{% if selected_store_name %}{{ selected_store_name }} · {% endif %}UZS per {{ product.size|floatformat:"-3" }} {{ product.get_unit_display }}</small></h3>
-      <div class="segmented-control" aria-label="Price history range">
-        <a class="{% if range_key == '7' %}is-active{% endif %}" href="?{% if selected_listing_id %}listing={{ selected_listing_id }}&{% endif %}range=7">7d</a>
-        <a class="{% if range_key == '30' %}is-active{% endif %}" href="?{% if selected_listing_id %}listing={{ selected_listing_id }}&{% endif %}range=30">30d</a>
-        <a class="{% if range_key == '90' %}is-active{% endif %}" href="?{% if selected_listing_id %}listing={{ selected_listing_id }}&{% endif %}range=90">90d</a>
+      <h3>{% trans "Price history" %}<small>{% if selected_store_name %}{{ selected_store_name }} · {% endif %}{% blocktrans with size=product.size|floatformat:"-3" unit=product.get_unit_display %}UZS per {{ size }} {{ unit }}{% endblocktrans %}</small></h3>
+      <div class="segmented-control" aria-label="{% trans "Price history range" %}">
+        <a class="{% if range_key == '7' %}is-active{% endif %}" href="?{% if selected_listing_id %}listing={{ selected_listing_id }}&{% endif %}range=7">{% trans "7d" %}</a>
+        <a class="{% if range_key == '30' %}is-active{% endif %}" href="?{% if selected_listing_id %}listing={{ selected_listing_id }}&{% endif %}range=30">{% trans "30d" %}</a>
+        <a class="{% if range_key == '90' %}is-active{% endif %}" href="?{% if selected_listing_id %}listing={{ selected_listing_id }}&{% endif %}range=90">{% trans "90d" %}</a>
       </div>
     </div>
     {% if chart_data.values %}
     <div class="line-chart">
-      <canvas id="price-history-chart" role="img" aria-label="Price history"></canvas>
+      <canvas id="price-history-chart" role="img" aria-label="{% trans "Price history" %}"></canvas>
     </div>
     {% elif selected_listing_id %}
     <div class="empty-note">
-      <b>No price history</b>
-      <span>No prices were recorded for this store in this period.</span>
+      <b>{% trans "No price history" %}</b>
+      <span>{% trans "No prices were recorded for this store in this period." %}</span>
     </div>
     {% elif has_active_listings %}
     <div class="empty-note">
-      <b>Select a store</b>
-      <span>Choose a store from Current prices to see its price history.</span>
+      <b>{% trans "Select a store" %}</b>
+      <span>{% trans "Choose a store from Current prices to see its price history." %}</span>
     </div>
     {% else %}
     <div class="empty-note">
-      <b>No price history</b>
-      <span>No active store listings to chart.</span>
+      <b>{% trans "No price history" %}</b>
+      <span>{% trans "No active store listings to chart." %}</span>
     </div>
     {% endif %}
   </div>

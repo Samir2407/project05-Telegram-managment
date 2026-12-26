@@ -6,6 +6,7 @@
  */
 (() => {
 const Chart = window.Chart;
+const locale = document.documentElement.lang || 'en-US';
 
 const rootStyle = getComputedStyle(document.documentElement);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -85,7 +86,7 @@ function createBarChart(canvas, { labels, values, unit = 'entries', highlightLas
         tooltip: {
           ...tooltipStyles,
           callbacks: {
-            label: (context) => `${context.parsed.y.toLocaleString('en-US')} ${unit}`,
+            label: (context) => `${context.parsed.y.toLocaleString(locale)} ${unit}`,
           },
         },
       },
@@ -148,7 +149,7 @@ function createDoughnutChart(canvas, { labels, values, colors, unit = 'posts' })
               const total = context.dataset.data.reduce((sum, value) => sum + value, 0);
               const value = context.parsed;
               const percent = total ? Math.round((value / total) * 100) : 0;
-              return `${context.label}: ${value.toLocaleString('en-US')} ${unit} (${percent}%)`;
+              return `${context.label}: ${value.toLocaleString(locale)} ${unit} (${percent}%)`;
             },
           },
         },
