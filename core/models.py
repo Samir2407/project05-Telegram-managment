@@ -81,6 +81,38 @@ class Product(models.Model):
         return self.name
 
 
+class Basket(models.Model):
+    name = models.CharField("name", max_length=200)
+
+    class Meta:
+        ordering = ["name"]
+
+    def __str__(self):
+        return self.name
+
+
+class BasketItem(models.Model):
+    basket = models.ForeignKey(Basket, on_delete=models.CASCADE, related_name="items")
+    product = models.ForeignKey(Product, on_delete=models.PROTECT, related_name="basket_items")
+    quantity = models.PositiveSmallIntegerField("quantity", default=1)
+
+    class Meta:
+        ordering = ["product__name"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["basket", "product"],
+                name="unique_basket_product",
+            ),
+            models.CheckConstraint(
+                condition=Q(quantity__gte=1),
+                name="basket_item_quantity_gte_1",
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.quantity} × {self.product.name}"
+
+
 class Store(models.Model):
     name = models.CharField("name", max_length=128)
     city = models.ForeignKey(City, on_delete=models.PROTECT, related_name="stores")
