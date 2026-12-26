@@ -533,3 +533,307 @@ button.text-link {
 .store-price b a:hover {
   color: var(--color-blue);
 }
+
+/* --------------------------------------------------------------------------
+   Posts
+   -------------------------------------------------------------------------- */
+.product-icon--post {
+  background: var(--color-blue);
+  color: #0a1033;
+}
+
+.badge--draft {
+  --entity-color: var(--color-text-muted);
+}
+
+.badge--published {
+  --entity-color: var(--color-green);
+}
+
+.badge--failed {
+  --entity-color: var(--color-red);
+}
+
+.badge--publishing {
+  --entity-color: var(--color-violet);
+}
+
+.filter-tabs a {
+  padding: 6px 12px;
+  border-radius: 99px;
+  background: var(--color-surface-raised);
+  color: var(--color-text-muted);
+  font-weight: 600;
+  font-size: 12.5px;
+  transition: background .2s, color .2s;
+}
+
+.filter-tabs a:hover {
+  color: var(--color-text);
+}
+
+.filter-tabs a.is-active {
+  background: var(--color-text);
+  color: #0b0b10;
+}
+
+.post-list-view {
+  grid-template-rows: auto auto minmax(0, 1fr);
+}
+
+.post-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  align-content: start;
+  min-height: 0;
+  overflow: auto;
+}
+
+.post-card {
+  gap: 10px;
+  transition: border-color .2s, transform .2s;
+}
+
+.post-card:hover {
+  border-color: var(--color-blue);
+  transform: translateY(-2px);
+}
+
+.post-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.post-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.post-card__rubric,
+.post-card__top small {
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.post-card__text {
+  color: var(--color-text-muted);
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+.post-card__error {
+  color: var(--color-red);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.post-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 11px;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.post-view {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.post-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 14px;
+  min-height: 0;
+}
+
+.post-editor,
+.post-settings {
+  overflow: hidden;
+}
+
+.post-pane {
+  display: none;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+}
+
+.post-pane.is-active {
+  display: flex;
+}
+
+.post-pane--compose {
+  gap: 8px;
+}
+
+.post-text-label {
+  color: var(--color-text-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.post-pane--compose textarea {
+  flex: 1;
+  min-height: 240px;
+  margin-bottom: 0;
+  resize: none;
+}
+
+.post-pane--preview {
+  overflow: hidden;
+}
+
+.post-pane--preview .empty-note {
+  flex: 1;
+}
+
+.post-view .telegram-message__text {
+  white-space: pre-wrap;
+}
+
+.post-view .telegram-message__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 340px;
+  object-fit: cover;
+}
+
+.post-settings__body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.post-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: none;
+  align-self: stretch;
+}
+
+.post-label {
+  color: var(--color-text-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.post-label small {
+  color: var(--color-text-muted);
+  font-weight: 500;
+  margin-left: 5px;
+}
+
+.post-fields div.check-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 170px;
+  overflow: auto;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface-raised);
+}
+
+.post-fields div.check-list label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.post-fields .check-row label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text);
+}
+
+.post-schedule {
+  padding-top: 14px;
+  border-top: 1px solid var(--color-border);
+}
+
+.post-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-border);
+}
+
+.post-actions__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.post-actions__row .text-link {
+  color: var(--color-text-muted);
+}
+
+.post-error {
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--color-red) 40%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--color-red) 12%, transparent);
+  color: var(--color-red);
+  font-size: 12.5px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.post-note {
+  margin-bottom: 14px;
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.post-summary {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 9px 12px;
+  font-size: 13px;
+}
+
+.post-summary dt {
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.post-summary dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .post-workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+.post-fields div.check-list input[type="checkbox"],
+.post-fields .check-row input[type="checkbox"] {
+  align-self: center;
+}

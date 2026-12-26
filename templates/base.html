@@ -28,7 +28,7 @@
     <a class="nav-item{% if url_name == 'product_list' or url_name == 'product_detail' or url_name == 'product_create' or url_name == 'product_edit' or url_name == 'listing_create' or url_name == 'listing_edit' or url_name == 'price_create' or url_name == 'promo_create' %} is-active{% endif %}" href="{% url 'product_list' %}">
       <i data-icon="box"></i>Products{% if product_count %}<b class="nav-badge">{{ product_count }}</b>{% endif %}
     </a>
-    <span class="nav-item is-disabled" title="Posts are not built yet"><i data-icon="send"></i>Posts</span>
+    <a class="nav-item{% if url_name == 'post_list' or url_name == 'post_detail' or url_name == 'post_create' %} is-active{% endif %}" href="{% url 'post_list' %}"><i data-icon="send"></i>Posts</a>
     <a class="nav-item{% if url_name == 'store_list' or url_name == 'store_create' or url_name == 'store_edit' %} is-active{% endif %}" href="{% url 'store_list' %}"><i data-icon="store"></i>Stores</a>
     <a class="nav-item{% if url_name == 'basket_list' or url_name == 'basket_detail' or url_name == 'basket_create' or url_name == 'basket_edit' or url_name == 'basket_item_create' or url_name == 'basket_item_edit' %} is-active{% endif %}" href="{% url 'basket_list' %}">
       <i data-icon="cart"></i>Baskets

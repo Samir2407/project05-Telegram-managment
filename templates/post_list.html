@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Posts · Valley Deals{% endblock %}
+
+{% block content %}
+<section class="view is-active post-list-view" id="post-list">
+  <div class="page-header">
+    <div class="product-icon product-icon--post"><i data-icon="send"></i></div>
+    <div>
+      <p>Channel</p>
+      <h1>Posts</h1>
+    </div>
+    <span class="spacer"></span>
+    <span class="header-meta">{{ posts|length }} post{{ posts|length|pluralize }}</span>
+    <form method="post" action="{% url 'post_create' %}">
+      {% csrf_token %}
+      <button class="button" type="submit"><i data-icon="plus"></i>New post</button>
+    </form>
+  </div>
+
+  <div class="filter-tabs" aria-label="Filter posts by status">
+    <a class="{% if not status %}is-active{% endif %}" href="{% url 'post_list' %}">All</a>
+    {% for value, label in status_filters %}
+    <a class="{% if status == value %}is-active{% endif %}" href="{% url 'post_list' %}?status={{ value }}">{{ label }}</a>
+    {% endfor %}
+  </div>
+
+  {% if posts %}
+  <div class="post-list">
+    {% for post in posts %}
+    <a class="card post-card" href="{% url 'post_detail' post.pk %}">
+      <div class="post-card__top">
+        <div class="post-card__meta">
+          <span class="badge badge--{{ post.status }}">{{ post.get_status_display }}</span>
+          {% if post.rubric %}<span class="post-card__rubric">{{ post.get_rubric_display }}</span>{% endif %}
+        </div>
+        {% if post.status == 'scheduled' and post.scheduled_at %}
+        <small>{{ post.scheduled_at|date:"j M, H:i" }}</small>
+        {% elif post.status == 'published' and post.published_at %}
+        <small>{{ post.published_at|date:"j M, H:i" }}</small>
+        {% endif %}
+      </div>
+      <p class="post-card__text">
+        {% if post.text %}{{ post.text|striptags|truncatechars:170 }}{% else %}No text yet{% endif %}
+      </p>
+      {% if post.status == 'failed' and post.error %}
+      <p class="post-card__error">{{ post.error|truncatechars:140 }}</p>
+      {% endif %}
+      <div class="post-card__footer">
+        <span>{{ post.city_count }} cit{{ post.city_count|pluralize:"y,ies" }}</span>
+        <span class="product-card__link">Open <i data-icon="arrow"></i></span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="card empty-panel">
+    <i data-icon="send"></i>
+    <h2>{{ empty_message }}</h2>
+    <p>Drafts, scheduled and published posts will appear here.</p>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}
