@@ -50,13 +50,14 @@ const tooltipStyles = {
   bodyFont: { weight: '600' },
 };
 
-function createBarChart(canvas, { labels, values, unit = 'entries' }) {
+function createBarChart(canvas, { labels, values, unit = 'entries', highlightLast = true }) {
   if (!Chart) throw new Error('Chart.js is not loaded');
 
   const blue = token('--color-blue');
   const border = token('--color-border');
   const muted = token('--color-text-muted');
-  const fill = (index, list) => (index === list.length - 1 ? blue : withOpacity(blue, 0.55));
+  const fill = (index, list) =>
+    highlightLast && index === list.length - 1 ? blue : withOpacity(blue, 0.55);
 
   const chart = new Chart(canvas, {
     type: 'bar',

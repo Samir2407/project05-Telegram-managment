@@ -429,18 +429,53 @@ a {
   text-decoration: underline;
 }
 
-.store-price__actions {
+button.text-link {
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.store-price__actions,
+.basket-item__actions {
   grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 12px;
   padding-top: 2px;
   font-size: 12px;
   font-weight: 600;
 }
 
-.store-price__actions a {
+.store-price__actions a,
+.basket-item__actions a {
   color: var(--color-blue);
+}
+
+.basket-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 10px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--color-surface-raised);
+  margin-bottom: 8px;
+}
+
+.basket-item b {
+  font-weight: 700;
+}
+
+.basket-item .basket-item__quantity {
+  font-weight: 800;
+  font-size: 16px;
+  text-align: right;
+}
+
+.basket-item small {
+  color: var(--color-text-muted);
 }
 
 .listing-target {

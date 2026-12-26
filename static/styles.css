@@ -365,7 +365,7 @@ svg {
   --entity-color: var(--color-orange);
 }
 
-/* 12-column view helpers (#dashboard, #product) */
+/* 12-column view helpers (#dashboard, .product-view) */
 .span-4 {
   grid-column: span 4;
 }
@@ -686,27 +686,27 @@ svg {
 /* --------------------------------------------------------------------------
    7. Product view
    -------------------------------------------------------------------------- */
-#product {
+.product-view {
   grid-template-columns: repeat(12, minmax(0, 1fr));
   grid-template-rows: auto auto minmax(0, 1fr);
 }
 
-#product .product-prices {
+.product-view .product-prices {
   grid-column: 1 / span 6;
   grid-row: 2 / span 2;
 }
 
-#product .product-metric--average {
+.product-view .product-metric--average {
   grid-column: 7 / span 3;
   grid-row: 2;
 }
 
-#product .product-metric--availability {
+.product-view .product-metric--availability {
   grid-column: 10 / span 3;
   grid-row: 2;
 }
 
-#product .product-history {
+.product-view .product-history {
   grid-column: 7 / span 6;
   grid-row: 3;
 }

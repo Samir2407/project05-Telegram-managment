@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ basket.name }} · Valley Deals{% endblock %}
+
+{% block content %}
+<section class="view is-active product-view" id="basket">
+  <div class="page-header">
+    <div class="product-icon"><i data-icon="cart"></i></div>
+    <div>
+      <p>Baskets</p>
+      <h1>{{ basket.name }}</h1>
+    </div>
+    <span class="spacer"></span>
+    <a class="button button--secondary" href="{% url 'basket_edit' basket.pk %}{% querystring %}">Edit basket</a>
+  </div>
+
+  <div class="card product-prices">
+    <div class="card-header">
+      <div class="segmented-control" aria-label="Basket view">
+        <a class="{% if not editing_items %}is-active{% endif %}" href="{% url 'basket_detail' basket.pk %}{% querystring tab=None %}">Current totals</a>
+        <a class="{% if editing_items %}is-active{% endif %}" href="{% url 'basket_detail' basket.pk %}{% querystring tab='items' %}">Items</a>
+      </div>
+      <div class="card-header__aside">
+        {% if editing_items %}
+        <small class="card-meta">{{ items|length }} product{{ items|length|pluralize }}</small>
+        <a class="text-link" href="{% url 'basket_item_create' basket.pk %}{% querystring %}">Add product</a>
+        {% else %}
+        <small class="card-meta">{{ available_count }} of {{ total_count }} store{{ total_count|pluralize }}</small>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if not editing_items %}
+    <div class="card-list">
+      {% for row in rows %}
+      <div class="store-price{% if row.is_best %} is-best{% endif %}{% if not row.available %} is-unavailable{% endif %}{% if row.is_selected %} is-selected{% endif %}">
+        <b>{% if row.available %}<a href="{% querystring store=row.store.pk %}">{{ row.store_name }}</a>{% else %}{{ row.store_name }}{% endif %}</b>
+        <span class="store-price__value">{% if row.available %}{{ row.total_display }}{% else %}—{% endif %}</span>
+        <small>
+          {% if row.available %}
+            Full basket{% if row.is_best %} · Cheapest{% endif %}
+          {% else %}
+            Missing {{ row.missing_count }} product{{ row.missing_count|pluralize }}
+          {% endif %}
+        </small>
+        <small class="store-price__note">
+          {% if row.available %}All {{ items|length }} item{{ items|length|pluralize }} priced{% else %}Excluded from averages{% endif %}
+        </small>
+      </div>
+      {% empty %}
+      <div class="empty-note">
+        <b>No stores yet</b>
+        <span>None of these products has a store listing.</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if editing_items %}
+    <div class="card-list">
+      {% for item in items %}
+      <div class="basket-item">
+        <b><a href="{% url 'product_detail' item.product.pk %}">{{ item.product.name }}</a></b>
+        <span class="basket-item__quantity">× {{ item.quantity }}</span>
+        <small>{{ item.product.size|floatformat:"-3" }} {{ item.product.get_unit_display }}{% if item.product.brand %} · {{ item.product.brand.name }}{% endif %}</small>
+        <div class="basket-item__actions">
+          <a href="{% url 'basket_item_edit' item.pk %}{% querystring %}">Edit quantity</a>
+          <form method="post" action="{% url 'basket_item_delete' item.pk %}{% querystring %}">
+            {% csrf_token %}
+            <button class="text-link" type="submit">Remove</button>
+          </form>
+        </div>
+      </div>
+      {% empty %}
+      <div class="empty-note">
+        <b>No products yet</b>
+        <span>Add products to compare basket totals across stores.</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="card metric-card product-metric product-metric--average">
+    <span class="metric-label">Average</span>
+    <div class="metric-value">{% if average_display %}{{ average_display }}{% else %}—{% endif %}</div>
+    <span class="metric-label">UZS across {{ available_count }} store{{ available_count|pluralize }}</span>
+  </div>
+  <div class="card metric-card product-metric product-metric--availability">
+    <span class="metric-label">Availability</span>
+    <div class="metric-value">{{ available_count }} / {{ total_count }}</div>
+    <span class="metric-label">stores stock the full basket</span>
+  </div>
+
+  <div class="card product-history">
+    <div class="card-header">
+      <h3>Current prices<small>{% if selected_store_name %}{{ selected_store_name }} · {% endif %}UZS per item</small></h3>
+    </div>
+    {% if chart_data.values %}
+    <div class="bar-chart">
+      <canvas id="basket-price-chart" role="img" aria-label="Current prices by product"></canvas>
+    </div>
+    {% elif not items %}
+    <div class="empty-note">
+      <b>No items yet</b>
+      <span>Add products to see their current prices.</span>
+    </div>
+    {% else %}
+    <div class="empty-note">
+      <b>No full basket yet</b>
+      <span>No store has a current price for every item.</span>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+{% if chart_data.values %}
+{{ chart_data|json_script:"basket-price-data" }}
+<script src="{% static 'vendor/chart.umd.min.js' %}"></script>
+<script src="{% static 'js/charts.js' %}"></script>
+<script src="{% static 'js/basket.js' %}"></script>
+{% endif %}
+{% endblock %}

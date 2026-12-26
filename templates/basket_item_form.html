@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} · Valley Deals{% endblock %}
+
+{% block content %}
+<section class="view is-active page-view" id="basket-item-form">
+  <div class="page-header">
+    <div class="product-icon"><i data-icon="cart"></i></div>
+    <div>
+      <p>Baskets / {{ basket.name }}</p>
+      <h1>{{ page_title }}</h1>
+    </div>
+  </div>
+
+  <div class="form-stack">
+    {% if item %}
+    <div class="card listing-target">
+      <span class="metric-label">Product</span>
+      <b>{{ item.product.name }}</b>
+    </div>
+    {% endif %}
+
+    {% if item %}
+      {% include "_form_card.html" with cancel_url=cancel_url submit_label="Save quantity" %}
+    {% else %}
+      {% include "_form_card.html" with cancel_url=cancel_url submit_label="Add product" %}
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

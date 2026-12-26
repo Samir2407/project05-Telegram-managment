@@ -30,7 +30,9 @@
     </a>
     <span class="nav-item is-disabled" title="Posts are not built yet"><i data-icon="send"></i>Posts</span>
     <a class="nav-item{% if url_name == 'store_list' or url_name == 'store_create' or url_name == 'store_edit' %} is-active{% endif %}" href="{% url 'store_list' %}"><i data-icon="store"></i>Stores</a>
-    <span class="nav-item is-disabled" title="Baskets are not built yet"><i data-icon="cart"></i>Baskets</span>
+    <a class="nav-item{% if url_name == 'basket_list' or url_name == 'basket_detail' or url_name == 'basket_create' or url_name == 'basket_edit' or url_name == 'basket_item_create' or url_name == 'basket_item_edit' %} is-active{% endif %}" href="{% url 'basket_list' %}">
+      <i data-icon="cart"></i>Baskets
+    </a>
 
     <div class="spacer"></div>
 
