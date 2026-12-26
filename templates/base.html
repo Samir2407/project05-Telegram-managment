@@ -37,6 +37,11 @@
     <div class="spacer"></div>
 
     <a class="nav-item{% if url_name == 'settings' %} is-active{% endif %}" href="{% url 'settings' %}"><i data-icon="gear"></i>Settings</a>
+
+    <form class="sidebar-logout" method="post" action="{% url 'logout' %}">
+      {% csrf_token %}
+      <button class="nav-item" type="submit">Log out</button>
+    </form>
   </aside>
 
   <div class="main-content{% if url_name != 'dashboard' %} main-content--no-topbar{% endif %}">
