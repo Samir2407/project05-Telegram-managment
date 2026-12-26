@@ -3,7 +3,18 @@ from django.utils import timezone
 
 from bot.tg import check_hashtag
 
-from .models import Basket, BasketItem, Brand, Category, City, Listing, Product, Store
+from .models import (
+    Basket,
+    BasketItem,
+    Brand,
+    Category,
+    City,
+    Listing,
+    Post,
+    Product,
+    Rubric,
+    Store,
+)
 
 
 class BasketForm(forms.ModelForm):
@@ -164,3 +175,51 @@ class PromoForm(forms.Form):
         if starts_at and ends_at and ends_at <= starts_at:
             self.add_error("ends_at", "End time must be after start time.")
         return cleaned_data
+
+
+class PostForm(forms.ModelForm):
+    class Meta:
+        model = Post
+        fields = [
+            "rubric",
+            "language",
+            "text",
+            "photo",
+            "cities",
+            "stores",
+            "products",
+            "extra_hashtags",
+            "comments_enabled",
+        ]
+        widgets = {
+            "text": forms.Textarea(
+                attrs={"rows": 12, "placeholder": "Write the post..."}
+            ),
+            "photo": forms.ClearableFileInput(attrs={"accept": "image/*"}),
+            "cities": forms.CheckboxSelectMultiple(attrs={"class": "check-list"}),
+            "stores": forms.CheckboxSelectMultiple(attrs={"class": "check-list"}),
+            "products": forms.CheckboxSelectMultiple(attrs={"class": "check-list"}),
+            "extra_hashtags": forms.TextInput(attrs={"placeholder": "#qoqon #deals"}),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["rubric"].choices = [("", "Choose a rubric"), *Rubric.choices]
+
+
+class ScheduleForm(forms.Form):
+    scheduled_at = forms.DateTimeField(
+        label="Publish at",
+        required=False,
+        widget=forms.DateTimeInput(
+            attrs={"type": "datetime-local"},
+            format="%Y-%m-%dT%H:%M",
+        ),
+        input_formats=["%Y-%m-%dT%H:%M", "%Y-%m-%dT%H:%M:%S"],
+    )
+
+    def clean_scheduled_at(self):
+        scheduled_at = self.cleaned_data.get("scheduled_at")
+        if scheduled_at and scheduled_at <= timezone.now():
+            raise forms.ValidationError("Choose a time in the future.")
+        return scheduled_at

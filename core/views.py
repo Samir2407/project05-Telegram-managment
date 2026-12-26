@@ -5,10 +5,13 @@ from urllib.parse import urlencode
 from django.contrib import messages
 from django.db.models import Count, F, Q
 from django.db.models.functions import TruncDate
+from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.http import require_POST
+
+from bot import tg
 
 from .forms import (
     BasketForm,
@@ -19,12 +22,26 @@ from .forms import (
     CityForm,
     ListingActiveForm,
     ListingForm,
+    PostForm,
     PriceForm,
     ProductForm,
     PromoForm,
+    ScheduleForm,
     StoreForm,
 )
-from .models import Basket, BasketItem, Brand, Category, City, Listing, Price, Product, Promo, Store
+from .models import (
+    Basket,
+    BasketItem,
+    Brand,
+    Category,
+    City,
+    Listing,
+    Post,
+    Price,
+    Product,
+    Promo,
+    Store,
+)
 from .services import get_active_promos, get_latest_prices, resolve_current_price
 
 
@@ -789,3 +806,217 @@ def promo_create(request, listing_id):
             "form": form,
         },
     )
+
+
+POST_STATUS_FILTERS = [
+    (Post.Status.DRAFT, "Drafts"),
+    (Post.Status.SCHEDULED, "Scheduled"),
+    (Post.Status.FAILED, "Failed"),
+    (Post.Status.PUBLISHED, "Published"),
+]
+EDITABLE_POST_STATUSES = {
+    Post.Status.DRAFT,
+    Post.Status.SCHEDULED,
+    Post.Status.FAILED,
+}
+
+
+def post_problem(post):
+    """Why this post cannot be sent yet, or None when it is ready."""
+    if not post.rubric:
+        return "Choose a rubric."
+    if not post.text.strip() and not post.photo:
+        return "Add text or a photo."
+    length = tg.check_length(post.text, tg.hashtags(post), bool(post.photo))
+    if length:
+        return f"The post is too long for Telegram: {length}."
+    return None
+
+
+def build_post_detail_url(post, tab):
+    return reverse("post_detail", args=[post.pk]) + f"?tab={tab}"
+
+
+def preview_context(post):
+    preview_ready = bool(post.rubric) and bool(post.text.strip() or post.photo)
+    return {
+        "post": post,
+        "preview_ready": preview_ready,
+        "preview_html": tg.render(post) if preview_ready else "",
+    }
+
+
+def render_post_page(request, post, form, schedule_form, tab):
+    editable = post.status in EDITABLE_POST_STATUSES
+    if not editable:
+        tab = "preview"
+    context = {
+        "today": timezone.localdate(),
+        "product_count": Product.objects.count(),
+        "form": form,
+        "schedule_form": schedule_form,
+        "active_tab": tab,
+        "editable": editable,
+    }
+    context.update(preview_context(post))
+    return render(request, "post_detail.html", context)
+
+
+def post_list(request):
+    status = request.GET.get("status", "")
+    if status not in dict(POST_STATUS_FILTERS):
+        status = ""
+
+    posts = Post.objects.annotate(city_count=Count("cities"))
+    if status:
+        posts = posts.filter(status=status)
+
+    return render(
+        request,
+        "post_list.html",
+        {
+            "today": timezone.localdate(),
+            "product_count": Product.objects.count(),
+            "posts": posts,
+            "status": status,
+            "status_filters": POST_STATUS_FILTERS,
+            "empty_message": "No posts yet." if not status else "No posts match this filter.",
+        },
+    )
+
+
+@require_POST
+def post_create(request):
+    post = Post.objects.create(rubric="", text="")
+    return redirect("post_detail", pk=post.pk)
+
+
+def post_detail(request, pk):
+    post = get_object_or_404(Post, pk=pk)
+    editable = post.status in EDITABLE_POST_STATUSES
+    tab = request.GET.get("tab", "text")
+    if tab not in ("text", "preview"):
+        tab = "text"
+    if not editable:
+        tab = "preview"
+
+    form = PostForm(instance=post)
+    schedule_form = ScheduleForm(initial={"scheduled_at": post.scheduled_at})
+
+    if request.method == "POST":
+        action = request.POST.get("action", "")
+        is_fetch = request.headers.get("X-Requested-With") == "XMLHttpRequest"
+
+        if action == "delete_draft":
+            if post.status == Post.Status.DRAFT:
+                post.delete()
+                messages.success(request, "Draft deleted.")
+            else:
+                messages.error(request, "Only drafts can be deleted.")
+            return redirect("post_list")
+
+        if action == "comments_off":
+            if post.status != Post.Status.PUBLISHED or not post.comments_enabled:
+                messages.error(request, "Comments cannot be changed for this post.")
+                return redirect(build_post_detail_url(post, tab))
+            try:
+                tg.remove_comments(post)
+            except Exception as error:
+                messages.error(request, f"Comments were not turned off: {error}")
+            else:
+                messages.success(request, "Comments turned off.")
+            return redirect(build_post_detail_url(post, tab))
+
+        if not editable:
+            if action in ("edit", "preview"):
+                return redirect(build_post_detail_url(post, "preview"))
+            messages.error(request, "This post is read-only.")
+            return redirect(build_post_detail_url(post, "preview"))
+
+        form = PostForm(request.POST, request.FILES, instance=post)
+        if not form.is_valid():
+            if is_fetch:
+                return HttpResponse(status=400)
+            post = Post.objects.get(pk=pk)
+            return render_post_page(request, post, form, schedule_form, "text")
+
+        post = form.save()
+
+        if action == "":
+            if is_fetch:
+                return render(request, "_post_preview.html", preview_context(post))
+            return redirect(build_post_detail_url(post, tab))
+
+        if action == "edit":
+            return redirect(build_post_detail_url(post, "text"))
+
+        if action == "preview":
+            return redirect(build_post_detail_url(post, "preview"))
+
+        if action == "send_test":
+            problem = post_problem(post)
+            if problem:
+                messages.error(request, problem)
+                return redirect(build_post_detail_url(post, tab))
+            try:
+                tg.send_preview_to_operator(post)
+            except Exception as error:
+                messages.error(request, f"Could not send the test: {error}")
+            else:
+                messages.success(request, "Test post sent to your Telegram.")
+            return redirect(build_post_detail_url(post, tab))
+
+        if action == "schedule":
+            problem = post_problem(post)
+            if problem:
+                messages.error(request, problem)
+                return redirect(build_post_detail_url(post, tab))
+            schedule_form = ScheduleForm(request.POST)
+            if not schedule_form.is_valid():
+                errors = schedule_form.errors.get("scheduled_at", [])
+                messages.error(
+                    request,
+                    errors[0] if errors else "Choose a date and time to schedule the post.",
+                )
+                return redirect(build_post_detail_url(post, tab))
+            scheduled_at = schedule_form.cleaned_data.get("scheduled_at")
+            if scheduled_at is None:
+                messages.error(request, "Choose a date and time to schedule the post.")
+                return redirect(build_post_detail_url(post, tab))
+            post.status = Post.Status.SCHEDULED
+            post.scheduled_at = scheduled_at
+            post.error = ""
+            post.save(update_fields=["status", "scheduled_at", "error"])
+            messages.success(
+                request,
+                f"Post scheduled for {timezone.localtime(scheduled_at):%d %b %Y, %H:%M}.",
+            )
+            return redirect(build_post_detail_url(post, tab))
+
+        if action == "send_now":
+            problem = post_problem(post)
+            if problem:
+                messages.error(request, problem)
+                return redirect(build_post_detail_url(post, tab))
+            post.status = Post.Status.SCHEDULED
+            post.scheduled_at = timezone.now()
+            post.error = ""
+            post.save(update_fields=["status", "scheduled_at", "error"])
+            messages.success(request, "Post queued for immediate sending.")
+            return redirect(build_post_detail_url(post, tab))
+
+        if action == "move_to_draft":
+            if post.status != Post.Status.SCHEDULED:
+                messages.error(request, "Only scheduled posts can be moved to drafts.")
+            else:
+                post.status = Post.Status.DRAFT
+                post.scheduled_at = None
+                post.error = ""
+                post.save(update_fields=["status", "scheduled_at", "error"])
+                messages.success(request, "Post moved to drafts.")
+            return redirect(build_post_detail_url(post, tab))
+
+        messages.error(request, "Unknown action.")
+        return redirect(build_post_detail_url(post, tab))
+
+    return render_post_page(request, post, form, schedule_form, tab)

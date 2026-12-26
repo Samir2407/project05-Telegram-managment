@@ -267,6 +267,12 @@ class Rubric(models.TextChoices):
     NEWS = "yangilik", "News"
 
 
+class Language(models.TextChoices):
+    UZ = "uz", "Uzbek"
+    RU = "ru", "Russian"
+    EN = "en", "English"
+
+
 class Post(models.Model):
     class Status(models.TextChoices):
         DRAFT = "draft", "Draft"
@@ -275,9 +281,12 @@ class Post(models.Model):
         PUBLISHED = "published", "Published"
         FAILED = "failed", "Failed"
 
-    rubric = models.CharField("rubric", max_length=32, choices=Rubric.choices)
-    language = models.CharField("language", max_length=8, default="uz")
-    text = models.TextField("text")
+    # drafts may be incomplete, so rubric and text can be empty until scheduling
+    rubric = models.CharField("rubric", max_length=32, choices=Rubric.choices, blank=True)
+    language = models.CharField(
+        "language", max_length=8, choices=Language.choices, default=Language.UZ
+    )
+    text = models.TextField("text", blank=True)
     photo = models.ImageField(upload_to="posts/", blank=True)
     cities = models.ManyToManyField(City, blank=True, related_name="posts")
     # optional links, filled by the post generators
