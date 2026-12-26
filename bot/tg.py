@@ -46,7 +46,13 @@ def check_hashtag(value):
 
 def append_tags(text, tags):
     """Return the text with the hashtags on a separate line after it."""
-    return f"{text.strip()}\n\n{tags}"
+    text = text.strip()
+    tags = tags.strip()
+    if not text:
+        return tags
+    if not tags:
+        return text
+    return f"{text}\n\n{tags}"
 
 
 def check_length(text, tags, has_photo):
@@ -59,19 +65,21 @@ def check_length(text, tags, has_photo):
     return None
 
 
-def render(post):
-    """HTML that is sent to Telegram, also used for the preview."""
-    # hashtags are written by the admin: the rubric value and each city's own tag
-    tags = [
-        f"#{post.rubric}",
-        *(city.hashtag for city in post.cities.all()),
-        *post.extra_hashtags.split(),
-    ]
+def hashtags(post):
+    """The hashtags for a post: its rubric, city tags and extra tags."""
+    tags = [f"#{post.rubric}"] if post.rubric else []
+    tags.extend(city.hashtag for city in post.cities.all())
+    tags.extend(post.extra_hashtags.split())
     # Telegram tags are case-insensitive, so the first spelling wins
     unique = {}
     for tag in tags:
         unique.setdefault(tag.lower(), tag)
-    return html.escape(append_tags(post.text, " ".join(unique.values())), quote=False)
+    return " ".join(unique.values())
+
+
+def render(post):
+    """HTML that is sent to Telegram, also used for the preview."""
+    return html.escape(append_tags(post.text, hashtags(post)), quote=False)
 
 
 # --- Telegram calls ---

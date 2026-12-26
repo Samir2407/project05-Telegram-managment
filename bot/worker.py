@@ -46,7 +46,10 @@ async def publish_due(bot, lock):
                 post.status, post.error = Post.Status.FAILED, str(e)
             else:
                 post.status, post.error = Post.Status.PUBLISHED, ""
-            await post.asave(update_fields=["status", "error", "telegram_message_id"])
+                post.published_at = timezone.now()
+            await post.asave(
+                update_fields=["status", "error", "telegram_message_id", "published_at"]
+            )
 
 
 async def on_channel_copy(message: Message, bot, lock):
