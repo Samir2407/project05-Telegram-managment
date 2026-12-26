@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Baskets · Valley Deals{% endblock %}
+
+{% block content %}
+<section class="view is-active page-view" id="baskets">
+  <div class="page-header">
+    <div class="product-icon"><i data-icon="cart"></i></div>
+    <div>
+      <p>Catalog</p>
+      <h1>Baskets</h1>
+    </div>
+    <span class="spacer"></span>
+    <span class="header-meta">{{ baskets|length }} basket{{ baskets|length|pluralize }}</span>
+    <a class="button" href="{% url 'basket_create' %}"><i data-icon="plus"></i>Add basket</a>
+  </div>
+
+  {% if baskets %}
+  <div class="product-grid">
+    {% for basket in baskets %}
+    <a class="card product-card" href="{% url 'basket_detail' basket.pk %}">
+      <div class="product-card__top">
+        <div class="product-icon product-icon--small"><i data-icon="cart"></i></div>
+        <span class="product-card__category">Price comparison</span>
+      </div>
+      <h2>{{ basket.name }}</h2>
+      <p class="product-card__meta">{{ basket.item_count }} product{{ basket.item_count|pluralize }}</p>
+      <div class="product-card__footer">
+        <span>Compare across stores</span>
+        <span class="product-card__link">View basket <i data-icon="arrow"></i></span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="card empty-panel">
+    <i data-icon="cart"></i>
+    <h2>No baskets yet</h2>
+    <p>Baskets are groups of products whose total price you compare across stores.</p>
+    <a class="button button--secondary" href="{% url 'basket_create' %}">Add basket</a>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

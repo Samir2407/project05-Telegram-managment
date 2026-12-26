@@ -3,7 +3,37 @@ from django.utils import timezone
 
 from bot.tg import check_hashtag
 
-from .models import Brand, Category, City, Listing, Product, Store
+from .models import Basket, BasketItem, Brand, Category, City, Listing, Product, Store
+
+
+class BasketForm(forms.ModelForm):
+    class Meta:
+        model = Basket
+        fields = ["name"]
+
+
+class BasketItemForm(forms.ModelForm):
+    class Meta:
+        model = BasketItem
+        fields = ["product", "quantity"]
+        widgets = {
+            "quantity": forms.NumberInput(attrs={"min": 1}),
+        }
+
+    def __init__(self, *args, basket=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        if basket is not None:
+            added = BasketItem.objects.filter(basket=basket).values_list("product_id", flat=True)
+            self.fields["product"].queryset = Product.objects.exclude(pk__in=added).order_by("name")
+
+
+class BasketItemQuantityForm(forms.ModelForm):
+    class Meta:
+        model = BasketItem
+        fields = ["quantity"]
+        widgets = {
+            "quantity": forms.NumberInput(attrs={"min": 1}),
+        }
 
 
 class CityForm(forms.ModelForm):
