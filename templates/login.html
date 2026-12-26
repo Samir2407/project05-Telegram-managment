@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sign in · Valley Deals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'styles.css' %}">
+<link rel="stylesheet" href="{% static 'app.css' %}">
+</head>
+<body>
+<main class="login-page">
+  <form class="card form-card login-card" method="post">
+    {% csrf_token %}
+    <div>
+      <p class="login-brand">Valley Deals</p>
+      <h1>Sign in</h1>
+    </div>
+    {{ form.as_div }}
+    <input type="hidden" name="next" value="{{ next }}">
+    <div class="form-actions">
+      <button class="button" type="submit">Sign in</button>
+    </div>
+  </form>
+</main>
+</body>
+</html>
