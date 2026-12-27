@@ -882,7 +882,7 @@ a {
 }
 
 /* Catalog pages. */
-.product-grid {
+.card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
   gap: var(--space-7);
@@ -1217,7 +1217,7 @@ button.text-link {
   .view.page-view {
     display: block;
   }
-  .product-grid {
+  .card-grid {
     overflow: visible;
   }
   .list-row {
@@ -1441,10 +1441,6 @@ button.text-link {
 /* ==========================================================================
    Posts list screen
    ========================================================================== */
-#posts {
-  grid-template-columns: 300px minmax(0, 1fr);
-}
-
 .filter-tabs {
   display: flex;
   gap: var(--space-3);
@@ -1506,15 +1502,6 @@ button.text-link {
   grid-template-rows: auto auto minmax(0, 1fr);
 }
 
-.post-list-view__list {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-6);
-  align-content: start;
-  min-height: 0;
-  overflow: auto;
-}
-
 .post-card {
   gap: var(--space-5);
   transition: border-color var(--duration-base);
@@ -1549,6 +1536,10 @@ button.text-link {
   color: var(--color-text-muted);
   line-height: 1.5;
   white-space: pre-line;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .post-card__error {

@@ -17,7 +17,7 @@
   </div>
 
   {% if baskets %}
-  <div class="product-grid">
+  <div class="card-grid">
     {% for basket in baskets %}
     <a class="card product-card" href="{% url 'basket_detail' basket.pk %}">
       <div class="product-card__top">

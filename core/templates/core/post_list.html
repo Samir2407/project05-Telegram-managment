@@ -27,7 +27,7 @@
   </div>
 
   {% if posts %}
-  <div class="post-list-view__list">
+  <div class="card-grid">
     {% for post in posts %}
     <a class="card post-card" href="{% url 'post_detail' post.pk %}">
       <div class="post-card__top">
