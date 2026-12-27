@@ -1,9 +1,9 @@
+@charset "UTF-8";
 /* ==========================================================================
    Valley Deals — dashboard design prototype
    Single source of truth for every visual style in the prototype.
    Palette and radii live in :root; components consume tokens only.
    ========================================================================== */
-
 /* --------------------------------------------------------------------------
    1. Tokens
    -------------------------------------------------------------------------- */
@@ -14,7 +14,6 @@
   --color-border: #25252d;
   --color-text: #f4f4f8;
   --color-text-muted: #8b8b9a;
-
   --color-blue: #6f8dff;
   --color-orange: #ff9d78;
   --color-yellow: #ffd96b;
@@ -22,7 +21,6 @@
   --color-red: #ff6b7a;
   --color-violet: #c7a0ff;
   --color-pink: #ff8fc0;
-
   /* Rubric identity: the single hue map shared by the classes and the donut. */
   --color-rubric-promotions: var(--color-yellow);
   --color-rubric-prices: var(--color-blue);
@@ -30,11 +28,8 @@
   --color-rubric-review: var(--color-orange);
   --color-rubric-life-hack: var(--color-violet);
   --color-rubric-news: var(--color-pink);
-
   --chart-area-fill: rgba(126, 230, 166, 0.13);
-
   --radius-card: 22px;
-
   color-scheme: dark;
 }
 
@@ -57,7 +52,7 @@ body {
 body {
   background: var(--color-background);
   color: var(--color-text);
-  font: 500 13.5px/1.45 Manrope, system-ui, sans-serif;
+  font: 500 13.5px / 1.45 Manrope, system-ui, sans-serif;
 }
 
 button {
@@ -124,7 +119,7 @@ svg {
   padding: 4px 8px 20px;
   font-weight: 800;
   font-size: 17px;
-  letter-spacing: -.02em;
+  letter-spacing: -0.02em;
 }
 
 .brand__mark {
@@ -147,7 +142,7 @@ svg {
   font-weight: 600;
   width: 100%;
   text-align: left;
-  transition: background .2s, color .2s;
+  transition: background 0.2s, color 0.2s;
 }
 
 .nav-item:hover {
@@ -170,7 +165,7 @@ svg {
 }
 
 .nav-item.is-active .nav-badge {
-  background: #0001;
+  background: rgba(0, 0, 0, 0.0666666667);
   color: #0b0b10;
 }
 
@@ -286,7 +281,7 @@ svg {
   background: var(--color-blue);
   color: #0a1033;
   font-weight: 700;
-  transition: transform .15s, filter .2s;
+  transition: transform 0.15s, filter 0.2s;
   white-space: nowrap;
 }
 
@@ -335,7 +330,7 @@ svg {
 .card-header h3 {
   font-size: 16px;
   font-weight: 700;
-  letter-spacing: -.01em;
+  letter-spacing: -0.01em;
 }
 
 .card-header small {
@@ -452,7 +447,7 @@ svg {
 .stat-card .metric-value {
   font-size: 30px;
   font-weight: 800;
-  letter-spacing: -.03em;
+  letter-spacing: -0.03em;
   line-height: 1;
 }
 
@@ -498,17 +493,17 @@ svg {
 }
 
 .metric-delta.is-positive {
-  background: #7ee6a62b;
+  background: rgba(126, 230, 166, 0.168627451);
   color: var(--color-green);
 }
 
 .metric-delta.is-negative {
-  background: #ff6b7a2b;
+  background: rgba(255, 107, 122, 0.168627451);
   color: var(--color-red);
 }
 
 .stat-card--highlight .metric-delta.is-positive {
-  background: #16a34a22;
+  background: rgba(22, 163, 74, 0.1333333333);
   color: #15803d;
 }
 
@@ -645,7 +640,7 @@ svg {
   background: var(--entity-color);
   position: relative;
   overflow: hidden;
-  transition: transform .2s;
+  transition: transform 0.2s;
 }
 
 .quick-action:hover {
@@ -660,14 +655,14 @@ svg {
   width: 120px;
   height: 120px;
   border-radius: 50%;
-  background: #fff3;
+  background: rgba(255, 255, 255, 0.2);
 }
 
 .quick-action__icon {
   width: 36px;
   height: 36px;
   border-radius: 12px;
-  background: #0c0c1218;
+  background: rgba(12, 12, 18, 0.0941176471);
   display: grid;
   place-items: center;
 }
@@ -675,12 +670,12 @@ svg {
 .quick-action__title {
   font-size: 16px;
   font-weight: 800;
-  letter-spacing: -.01em;
+  letter-spacing: -0.01em;
   display: block;
 }
 
 .quick-action__subtitle {
-  opacity: .7;
+  opacity: 0.7;
   font-weight: 600;
   font-size: 12.5px;
 }
@@ -714,7 +709,7 @@ svg {
 }
 
 .page-header {
-  grid-column: 1/-1;
+  grid-column: 1 / -1;
   display: flex;
   align-items: center;
   gap: 16px;
@@ -738,7 +733,7 @@ svg {
 .page-header h1 {
   font-size: 26px;
   font-weight: 800;
-  letter-spacing: -.03em;
+  letter-spacing: -0.03em;
   line-height: 1.1;
 }
 
@@ -763,7 +758,7 @@ svg {
   color: var(--color-text-muted);
   font-weight: 600;
   font-size: 12.5px;
-  transition: .2s;
+  transition: 0.2s;
 }
 
 .segmented-control .is-active {
@@ -779,7 +774,7 @@ svg {
 .metric-card .metric-value {
   font-size: 26px;
   font-weight: 800;
-  letter-spacing: -.03em;
+  letter-spacing: -0.03em;
   line-height: 1.1;
 }
 
@@ -819,7 +814,7 @@ svg {
 
 .line-chart__area-top {
   stop-color: var(--color-green);
-  stop-opacity: .28;
+  stop-opacity: 0.28;
 }
 
 .line-chart__area-bottom {
@@ -853,7 +848,6 @@ svg {
     stroke-dashoffset: 0;
   }
 }
-
 .line-chart__tooltip {
   position: absolute;
   pointer-events: none;
@@ -864,9 +858,9 @@ svg {
   font-weight: 700;
   font-size: 12.5px;
   opacity: 0;
-  transition: opacity .15s;
+  transition: opacity 0.15s;
   min-width: 140px;
-  box-shadow: 0 10px 30px #0008;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5333333333);
 }
 
 .line-chart__tooltip div {
@@ -900,7 +894,7 @@ svg {
   color: var(--color-text-muted);
   font-weight: 600;
   font-size: 12.5px;
-  transition: .2s;
+  transition: 0.2s;
 }
 
 .chart-legend i {
@@ -945,7 +939,7 @@ svg {
 }
 
 .store-price.is-best {
-  background: linear-gradient(90deg, #7ee6a61c, var(--color-surface-raised));
+  background: linear-gradient(90deg, rgba(126, 230, 166, 0.1098039216), var(--color-surface-raised));
 }
 
 .store-price.is-best .store-price__value {
@@ -953,7 +947,7 @@ svg {
 }
 
 .store-price.is-unavailable {
-  opacity: .55;
+  opacity: 0.55;
   border: 1px dashed var(--color-border);
   background: none;
 }
@@ -994,7 +988,7 @@ svg {
   border-radius: 16px;
   border: 1px solid transparent;
   margin-bottom: 6px;
-  transition: .2s;
+  transition: 0.2s;
 }
 
 .post-item:hover {
@@ -1043,7 +1037,7 @@ svg {
   color: var(--color-text-muted);
   font-weight: 600;
   border: 1px solid transparent;
-  transition: .2s;
+  transition: 0.2s;
 }
 
 .option-chip:hover {
@@ -1063,7 +1057,7 @@ textarea {
   border: 1px solid var(--color-border);
   border-radius: 16px;
   color: var(--color-text);
-  font: 500 14px/1.6 Manrope;
+  font: 500 14px / 1.6 Manrope;
   padding: 14px;
   margin-bottom: 14px;
 }
@@ -1103,7 +1097,7 @@ textarea:focus {
   border-radius: 99px;
   background: var(--color-border);
   position: relative;
-  transition: .25s;
+  transition: 0.25s;
   flex: none;
 }
 
@@ -1116,7 +1110,7 @@ textarea:focus {
   height: 18px;
   border-radius: 50%;
   background: #fff;
-  transition: .25s cubic-bezier(.3, 1.5, .5, 1);
+  transition: 0.25s cubic-bezier(0.3, 1.5, 0.5, 1);
 }
 
 .toggle.is-active {
@@ -1145,7 +1139,7 @@ textarea:focus {
   background: #0b121a;
   border-radius: 20px;
   padding: 12px;
-  background-image: radial-gradient(circle at 0 0, #1c3a5a55, transparent 60%);
+  background-image: radial-gradient(circle at 0 0, rgba(28, 58, 90, 0.3333333333), transparent 60%);
 }
 
 .telegram-message {
@@ -1153,7 +1147,7 @@ textarea:focus {
   color: #e9f0f7;
   border-radius: 6px 16px 16px 16px;
   overflow: hidden;
-  box-shadow: 0 2px 0 #0005;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.3333333333);
 }
 
 .telegram-message__image {
@@ -1191,7 +1185,7 @@ textarea:focus {
   color: #6ab3f3;
   display: flex;
   justify-content: space-between;
-  transition: .3s;
+  transition: 0.3s;
   overflow: hidden;
   max-height: 40px;
 }
@@ -1215,7 +1209,7 @@ textarea:focus {
   display: block;
   height: 100%;
   background: var(--color-green);
-  transition: .2s;
+  transition: 0.2s;
 }
 
 .caption-meter i.is-warn {
@@ -1236,7 +1230,7 @@ textarea:focus {
    9. Empty state, split panes
    -------------------------------------------------------------------------- */
 .empty-state {
-  grid-column: 1/-1;
+  grid-column: 1 / -1;
   display: grid;
   place-items: center;
   text-align: center;
@@ -1249,7 +1243,7 @@ textarea:focus {
   color: var(--color-text);
   font-size: 22px;
   margin: 12px 0 4px;
-  letter-spacing: -.02em;
+  letter-spacing: -0.02em;
 }
 
 .editor-split {
@@ -1290,85 +1284,68 @@ textarea:focus {
   .editor-split {
     gap: 20px;
   }
-
   .editor-pane {
     display: flex !important;
   }
-
   .editor-pane--preview {
     flex: none;
     width: 340px;
   }
-
   #preview-tabs {
     display: none;
   }
 }
-
 @media (max-width: 900px) {
   html,
   body {
     overflow: auto;
   }
-
   .app-shell {
     display: block;
     height: auto;
   }
-
   .sidebar {
     flex-direction: row;
     overflow-x: auto;
     margin-bottom: 14px;
   }
-
   .brand,
   .spacer {
     display: none;
   }
-
   .sidebar .search-field {
     width: 180px;
     flex: 0 0 180px;
     margin-bottom: 0;
   }
-
   .main-content {
     display: block;
   }
-
   .view.is-active {
     display: block;
   }
-
   .view > * {
     margin-bottom: 14px;
   }
-
   .stat-cards .stat-card {
     margin-bottom: 14px;
   }
 }
-
 @media (prefers-reduced-motion: reduce) {
   * {
     animation: none !important;
     transition: none !important;
   }
-
   /* The draw-in animation is what reveals the lines; show them outright. */
   .line-chart__series.is-drawing {
     stroke-dasharray: none;
     stroke-dashoffset: 0;
   }
 }
-
 /* ==========================================================================
    11. Django-port additions
    ========================================================================== */
-
 /* Small additions needed to make the reference design work as Django pages. */
-
 a {
   color: inherit;
   text-decoration: none;
@@ -1376,7 +1353,7 @@ a {
 
 .button:disabled,
 .icon-button:disabled {
-  opacity: .4;
+  opacity: 0.4;
   cursor: not-allowed;
 }
 
@@ -1387,7 +1364,7 @@ a {
 }
 
 .nav-item.is-disabled {
-  opacity: .4;
+  opacity: 0.4;
   cursor: not-allowed;
 }
 
@@ -1397,7 +1374,7 @@ a {
 }
 
 .quick-action:disabled {
-  opacity: .5;
+  opacity: 0.5;
   cursor: not-allowed;
 }
 
@@ -1426,12 +1403,29 @@ a {
   white-space: nowrap;
 }
 
-.chart-legend button:nth-child(1) { --entity-color: var(--color-green); }
-.chart-legend button:nth-child(2) { --entity-color: var(--color-blue); }
-.chart-legend button:nth-child(3) { --entity-color: var(--color-yellow); }
-.chart-legend button:nth-child(4) { --entity-color: var(--color-orange); }
-.chart-legend button:nth-child(5) { --entity-color: var(--color-violet); }
-.chart-legend button:nth-child(6) { --entity-color: var(--color-pink); }
+.chart-legend button:nth-child(1) {
+  --entity-color: var(--color-green);
+}
+
+.chart-legend button:nth-child(2) {
+  --entity-color: var(--color-blue);
+}
+
+.chart-legend button:nth-child(3) {
+  --entity-color: var(--color-yellow);
+}
+
+.chart-legend button:nth-child(4) {
+  --entity-color: var(--color-orange);
+}
+
+.chart-legend button:nth-child(5) {
+  --entity-color: var(--color-violet);
+}
+
+.chart-legend button:nth-child(6) {
+  --entity-color: var(--color-pink);
+}
 
 /* Direct empty state for things that do not exist yet. */
 .empty-note {
@@ -1480,7 +1474,7 @@ a {
 
 .product-card {
   gap: 11px;
-  transition: border-color .2s, transform .2s;
+  transition: border-color 0.2s, transform 0.2s;
 }
 
 .product-card:hover {
@@ -1518,7 +1512,7 @@ a {
 .product-card h2 {
   font-size: 19px;
   font-weight: 800;
-  letter-spacing: -.02em;
+  letter-spacing: -0.02em;
   line-height: 1.2;
 }
 
@@ -1565,7 +1559,7 @@ a {
 .empty-panel h2 {
   color: var(--color-text);
   font-size: 20px;
-  letter-spacing: -.02em;
+  letter-spacing: -0.02em;
 }
 
 .empty-panel a {
@@ -1577,7 +1571,6 @@ a {
 .line-chart canvas {
   display: block;
 }
-
 
 /* Flash messages. */
 .toast-stack {
@@ -1598,12 +1591,17 @@ a {
   border-left: 3px solid var(--color-blue);
   border-radius: 14px;
   background: var(--color-surface);
-  box-shadow: 0 14px 40px #0008;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5333333333);
   font-weight: 600;
 }
 
-.toast--success { border-left-color: var(--color-green); }
-.toast--error { border-left-color: var(--color-red); }
+.toast--success {
+  border-left-color: var(--color-green);
+}
+
+.toast--error {
+  border-left-color: var(--color-red);
+}
 
 /* Forms. */
 .form-card {
@@ -1625,10 +1623,10 @@ a {
   font-weight: 600;
 }
 
-.form-card input:not([type="checkbox"]),
+.form-card input:not([type=checkbox]),
 .form-card select,
 .form-card textarea,
-.inline-form input:not([type="checkbox"]) {
+.inline-form input:not([type=checkbox]) {
   width: 100%;
   min-width: 0;
   padding: 10px 12px;
@@ -1639,7 +1637,7 @@ a {
   font: inherit;
 }
 
-.form-card input[type="checkbox"] {
+.form-card input[type=checkbox] {
   width: 18px;
   height: 18px;
   align-self: flex-start;
@@ -1697,7 +1695,7 @@ a {
   font-size: 12.5px;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: .08em;
+  letter-spacing: 0.08em;
 }
 
 .login-card h1 {
@@ -1815,7 +1813,7 @@ a {
 .list-row h3 {
   font-size: 16px;
   font-weight: 700;
-  letter-spacing: -.01em;
+  letter-spacing: -0.01em;
 }
 
 .list-row__meta {
@@ -1918,28 +1916,23 @@ button.text-link {
   .view.page-view {
     display: block;
   }
-
   .product-grid {
     overflow: visible;
   }
-
   .settings-grid {
     grid-template-columns: 1fr;
   }
-
   .list-row {
     flex-direction: column;
     align-items: flex-start;
   }
-
   .list-row__actions {
     justify-content: flex-start;
   }
 }
-
 /* Clickable dashboard stat cards (Products, Stores). */
 .stat-card--link {
-  transition: border-color .2s, transform .2s;
+  transition: border-color 0.2s, transform 0.2s;
 }
 
 .stat-card--link:hover {
@@ -1994,7 +1987,7 @@ button.text-link {
   color: var(--color-text-muted);
   font-weight: 600;
   font-size: 12.5px;
-  transition: background .2s, color .2s;
+  transition: background 0.2s, color 0.2s;
 }
 
 .filter-tabs a:hover {
@@ -2021,7 +2014,7 @@ button.text-link {
 
 .post-card {
   gap: 10px;
-  transition: border-color .2s, transform .2s;
+  transition: border-color 0.2s, transform 0.2s;
 }
 
 .post-card:hover {
@@ -2261,8 +2254,7 @@ button.text-link {
     grid-template-columns: 1fr;
   }
 }
-
-.post-fields div.check-list input[type="checkbox"],
-.post-fields .check-row input[type="checkbox"] {
+.post-fields div.check-list input[type=checkbox],
+.post-fields .check-row input[type=checkbox] {
   align-self: center;
 }

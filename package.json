@@ -1,0 +1,11 @@
+{
+  "name": "regional-prices",
+  "private": true,
+  "scripts": {
+    "build:css": "sass core/scss/styles.scss core/static/core/styles.css --style=expanded --no-source-map",
+    "dev:css": "sass --watch core/scss/styles.scss:core/static/core/styles.css --style=expanded --no-source-map"
+  },
+  "devDependencies": {
+    "sass": "^2.3.0"
+  }
+}
