@@ -1,7 +1,5 @@
 from pathlib import Path
 
-from django.utils.translation import gettext_lazy as _
-
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -97,9 +95,9 @@ LOGOUT_REDIRECT_URL = "login"
 LANGUAGE_CODE = 'en'
 
 LANGUAGES = [
-    ('en', _('English')),
-    ('ru', _('Russian')),
-    ('uz', _('Uzbek')),
+    ('en', 'English'),
+    ('ru', 'Russian'),
+    ('uz', 'Uzbek'),
 ]
 
 TIME_ZONE = 'Asia/Tashkent'
