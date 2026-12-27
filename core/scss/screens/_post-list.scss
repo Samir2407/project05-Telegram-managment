@@ -80,11 +80,10 @@
 
 .post-card {
   gap: var(--space-5);
-  transition: border-color var(--duration-base), transform var(--duration-base);
+  transition: border-color var(--duration-base);
 
   &:hover {
     border-color: var(--color-blue);
-    transform: translateY(-2px);
   }
 
   &__top {

@@ -844,12 +844,6 @@ textarea {
 /* --------------------------------------------------------------------------
    10. Responsive
    -------------------------------------------------------------------------- */
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation: none !important;
-    transition: none !important;
-  }
-}
 /* ==========================================================================
    11. Shared additions
    ========================================================================== */
@@ -893,11 +887,10 @@ a {
 
 .product-card {
   gap: var(--space-6);
-  transition: border-color var(--duration-base), transform var(--duration-base);
+  transition: border-color var(--duration-base);
 }
 .product-card:hover {
   border-color: var(--color-blue);
-  transform: translateY(-2px);
 }
 .product-card__top {
   display: flex;
@@ -988,6 +981,7 @@ a {
   background: var(--color-surface);
   box-shadow: 0 14px 40px var(--color-shadow);
   font-weight: var(--font-weight-semibold);
+  animation: toast-out 0.3s ease 5s forwards;
 }
 .toast--success {
   border-left-color: var(--color-green);
@@ -996,6 +990,12 @@ a {
   border-left-color: var(--color-red);
 }
 
+@keyframes toast-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
 /* Forms. */
 .form-card {
   align-self: start;
@@ -1511,12 +1511,11 @@ button.text-link {
 
 .post-card {
   gap: var(--space-5);
-  transition: border-color var(--duration-base), transform var(--duration-base);
+  transition: border-color var(--duration-base);
 }
 
 .post-card:hover {
   border-color: var(--color-blue);
-  transform: translateY(-2px);
 }
 
 .post-card__top {
