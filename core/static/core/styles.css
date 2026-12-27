@@ -126,6 +126,12 @@ button {
   outline-offset: 2px;
 }
 
+/* Cards in scrolling lists keep the focus ring inside the scrollport. */
+.product-card:focus-visible,
+.post-card:focus-visible {
+  outline-offset: -2px;
+}
+
 svg {
   width: 18px;
   height: 18px;
