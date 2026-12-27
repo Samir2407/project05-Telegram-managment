@@ -38,7 +38,7 @@
 
     {% include "core/_language_switch.html" %}
 
-    <a class="nav-item{% if url_name == 'settings' %} is-active{% endif %}" data-section="settings" href="{% url 'settings' %}"><i data-icon="gear"></i>{% trans "Settings" %}</a>
+    <a class="nav-item{% if url_name == 'settings' or url_name == 'city_create' or url_name == 'category_create' or url_name == 'brand_create' or url_name == 'city_edit' or url_name == 'category_edit' or url_name == 'brand_edit' %} is-active{% endif %}" data-section="settings" href="{% url 'settings' %}"><i data-icon="gear"></i>{% trans "Settings" %}</a>
 
     <form class="sidebar__logout" method="post" action="{% url 'logout' %}">
       {% csrf_token %}

@@ -16,7 +16,7 @@
   </div>
 
   <form class="post-view__workspace" id="post-form" method="post" enctype="multipart/form-data"
-        data-autosave="{{ editable|yesno:'true,false' }}" data-tab="{{ active_tab }}"
+        autocomplete="off" data-autosave="{{ editable|yesno:'true,false' }}" data-tab="{{ active_tab }}"
         data-saving="{% trans "Saving…" %}" data-saved="{% trans "Saved" %}" data-not-saved="{% trans "Not saved" %}">
     {% csrf_token %}
 

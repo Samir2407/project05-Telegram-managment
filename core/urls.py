@@ -39,6 +39,9 @@ urlpatterns = [
     path("stores/<int:pk>/edit/", views.store_edit, name="store_edit"),
     path("settings/", views.settings, name="settings"),
     path("settings/cities/new/", views.city_create, name="city_create"),
+    path("settings/cities/<int:pk>/edit/", views.city_edit, name="city_edit"),
     path("settings/categories/new/", views.category_create, name="category_create"),
+    path("settings/categories/<int:pk>/edit/", views.category_edit, name="category_edit"),
     path("settings/brands/new/", views.brand_create, name="brand_create"),
+    path("settings/brands/<int:pk>/edit/", views.brand_edit, name="brand_edit"),
 ]

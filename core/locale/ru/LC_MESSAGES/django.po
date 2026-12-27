@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Valley Deals\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 13:57+0500\n"
+"POT-Creation-Date: 2026-12-27 22:18+0500\n"
 "PO-Revision-Date: 2026-12-26 23:20+0500\n"
 "Last-Translator: Valley Deals\n"
 "Language-Team: Russian\n"
@@ -518,7 +518,7 @@ msgid "Draft"
 msgstr "Черновик"
 
 #: core/models.py:300 core/templates/core/post_detail.html:150
-#: core/views.py:847
+#: core/views.py:949
 msgid "Scheduled"
 msgstr "Запланирован"
 
@@ -527,11 +527,11 @@ msgid "Publishing"
 msgstr "Публикуется"
 
 #: core/models.py:302 core/templates/core/post_detail.html:147
-#: core/views.py:849
+#: core/views.py:951
 msgid "Published"
 msgstr "Опубликован"
 
-#: core/models.py:303 core/views.py:848
+#: core/models.py:303 core/views.py:950
 msgid "Failed"
 msgstr "Ошибка"
 
@@ -623,6 +623,14 @@ msgstr "Воркер не видел этот пост в группе обсу�
 msgid "Cancel"
 msgstr "Отмена"
 
+#: core/templates/core/_form_card.html:9
+msgid "Delete this entry?"
+msgstr "Удалить эту запись?"
+
+#: core/templates/core/_form_card.html:9
+msgid "Delete"
+msgstr "Удалить"
+
 #: core/templates/core/_language_switch.html:6
 #: core/templates/core/post_detail.html:68
 #: core/templates/core/post_detail.html:134
@@ -649,15 +657,15 @@ msgstr "Пока нечего предпросмотреть"
 msgid "Choose a rubric and add text or a photo."
 msgstr "Выберите рубрику и добавьте текст или фото."
 
-#: core/templates/core/base.html:23
+#: core/templates/core/base.html:22
 msgid "Search products"
 msgstr "Поиск товаров"
 
-#: core/templates/core/base.html:27 core/templates/core/dashboard.html:4
+#: core/templates/core/base.html:26 core/templates/core/dashboard.html:4
 msgid "Dashboard"
 msgstr "Панель"
 
-#: core/templates/core/base.html:30 core/templates/core/dashboard.html:16
+#: core/templates/core/base.html:29 core/templates/core/dashboard.html:16
 #: core/templates/core/listing_form.html:11
 #: core/templates/core/post_detail.html:88
 #: core/templates/core/post_detail.html:142
@@ -669,12 +677,12 @@ msgstr "Панель"
 msgid "Products"
 msgstr "Товары"
 
-#: core/templates/core/base.html:32 core/templates/core/post_detail.html:11
+#: core/templates/core/base.html:31 core/templates/core/post_detail.html:11
 #: core/templates/core/post_list.html:4 core/templates/core/post_list.html:12
 msgid "Posts"
 msgstr "Посты"
 
-#: core/templates/core/base.html:33 core/templates/core/dashboard.html:22
+#: core/templates/core/base.html:32 core/templates/core/dashboard.html:22
 #: core/templates/core/post_detail.html:83
 #: core/templates/core/post_detail.html:140
 #: core/templates/core/store_form.html:11 core/templates/core/store_list.html:4
@@ -682,7 +690,7 @@ msgstr "Посты"
 msgid "Stores"
 msgstr "Магазины"
 
-#: core/templates/core/base.html:35 core/templates/core/basket_detail.html:11
+#: core/templates/core/base.html:34 core/templates/core/basket_detail.html:11
 #: core/templates/core/basket_form.html:11
 #: core/templates/core/basket_item_form.html:11
 #: core/templates/core/basket_list.html:4
@@ -690,31 +698,31 @@ msgstr "Магазины"
 msgid "Baskets"
 msgstr "Корзины"
 
-#: core/templates/core/base.html:42 core/templates/core/post_detail.html:52
+#: core/templates/core/base.html:41 core/templates/core/post_detail.html:52
 #: core/templates/core/settings.html:4 core/templates/core/settings.html:12
 msgid "Settings"
 msgstr "Настройки"
 
-#: core/templates/core/base.html:46
+#: core/templates/core/base.html:45
 msgid "Log out"
 msgstr "Выйти"
 
-#: core/templates/core/base.html:55
+#: core/templates/core/base.html:54
 msgid "Notifications"
 msgstr "Уведомления"
 
-#: core/templates/core/base.html:55
+#: core/templates/core/base.html:54
 msgid "Notifications are not built yet"
 msgstr "Уведомления пока не реализованы"
 
-#: core/templates/core/base.html:58 core/templates/core/dashboard.html:60
+#: core/templates/core/base.html:57 core/templates/core/dashboard.html:60
 #: core/templates/core/dashboard.html:72 core/templates/core/dashboard.html:76
 #: core/templates/core/dashboard.html:80 core/templates/core/dashboard.html:84
 #: core/templates/core/product_detail.html:16
 msgid "Posts are not built yet"
 msgstr "Посты пока не реализованы"
 
-#: core/templates/core/base.html:59 core/templates/core/post_list.html:18
+#: core/templates/core/base.html:58 core/templates/core/post_list.html:18
 msgid "New post"
 msgstr "Новый пост"
 
@@ -748,7 +756,7 @@ msgstr[3] "%(counter)s товаров"
 #: core/templates/core/basket_detail.html:27
 #: core/templates/core/basket_item_form.html:28
 #: core/templates/core/product_list.html:16
-#: core/templates/core/product_list.html:45 core/views.py:526 core/views.py:699
+#: core/templates/core/product_list.html:45 core/views.py:526 core/views.py:801
 msgid "Add product"
 msgstr "Добавить товар"
 
@@ -1070,8 +1078,8 @@ msgstr "Магазин"
 msgid "Save listing"
 msgstr "Сохранить листинг"
 
-#: core/templates/core/login.html:8 core/templates/core/login.html:21
-#: core/templates/core/login.html:26
+#: core/templates/core/login.html:8 core/templates/core/login.html:20
+#: core/templates/core/login.html:25
 msgid "Sign in"
 msgstr "Войти"
 
@@ -1096,7 +1104,8 @@ msgstr "Не сохранено"
 msgid "Edit or preview"
 msgstr "Редактирование или предпросмотр"
 
-#: core/templates/core/post_detail.html:27
+#: core/templates/core/post_detail.html:27 core/templates/core/settings.html:26
+#: core/templates/core/settings.html:49 core/templates/core/settings.html:71
 #: core/templates/core/store_list.html:29
 msgid "Edit"
 msgstr "Изменить"
@@ -1233,7 +1242,7 @@ msgid "Drafts, scheduled and published posts will appear here."
 msgstr "Здесь появятся черновики, запланированные и опубликованные посты."
 
 #: core/templates/core/price_form.html:23
-#: core/templates/core/product_detail.html:55 core/views.py:807
+#: core/templates/core/product_detail.html:55 core/views.py:909
 msgid "Record price"
 msgstr "Записать цену"
 
@@ -1246,7 +1255,7 @@ msgid "Create price post"
 msgstr "Создать пост о ценах"
 
 #: core/templates/core/product_detail.html:26
-#: core/templates/core/store_list.html:16 core/views.py:662 core/views.py:747
+#: core/templates/core/store_list.html:16 core/views.py:764 core/views.py:849
 msgid "Add store"
 msgstr "Добавить магазин"
 
@@ -1258,12 +1267,12 @@ msgstr "Акция"
 msgid "Regular price"
 msgstr "Обычная цена"
 
-#: core/templates/core/product_detail.html:53 core/views.py:777
+#: core/templates/core/product_detail.html:53 core/views.py:879
 msgid "Edit listing"
 msgstr "Изменить листинг"
 
 #: core/templates/core/product_detail.html:56
-#: core/templates/core/promo_form.html:23 core/views.py:839
+#: core/templates/core/promo_form.html:23 core/views.py:941
 msgid "Record promo"
 msgstr "Записать акцию"
 
@@ -1373,38 +1382,46 @@ msgid "Products will appear here once they are added."
 msgstr "Товары появятся здесь, как только их добавят."
 
 #: core/templates/core/settings.html:11
+#: core/templates/core/settings_form.html:11
 msgid "Reference data"
 msgstr "Справочные данные"
 
-#: core/templates/core/settings.html:26
+#: core/templates/core/settings.html:26 core/templates/core/settings.html:49
+#: core/templates/core/settings.html:71 core/views.py:389 core/views.py:664
+#: core/views.py:698 core/views.py:732 core/views.py:783 core/views.py:820
+#, python-format
+msgid "Edit %(name)s"
+msgstr "Изменить %(name)s"
+
+#: core/templates/core/settings.html:29
 msgid "No cities yet."
 msgstr "Городов пока нет."
 
-#: core/templates/core/settings.html:33
+#: core/templates/core/settings.html:36
 msgid "Add city"
 msgstr "Добавить город"
 
-#: core/templates/core/settings.html:39
+#: core/templates/core/settings.html:42
 msgid "Categories"
 msgstr "Категории"
 
-#: core/templates/core/settings.html:46
+#: core/templates/core/settings.html:52
 msgid "No categories yet."
 msgstr "Категорий пока нет."
 
-#: core/templates/core/settings.html:52
+#: core/templates/core/settings.html:58
 msgid "Add category"
 msgstr "Добавить категорию"
 
-#: core/templates/core/settings.html:58
+#: core/templates/core/settings.html:64
 msgid "Brands"
 msgstr "Бренды"
 
-#: core/templates/core/settings.html:65
+#: core/templates/core/settings.html:74
 msgid "No brands yet."
 msgstr "Брендов пока нет."
 
-#: core/templates/core/settings.html:71
+#: core/templates/core/settings.html:80
 msgid "Add brand"
 msgstr "Добавить бренд"
 
@@ -1450,11 +1467,6 @@ msgstr "Корзина «%(name)s» добавлена."
 msgid "Basket “%(name)s” updated."
 msgstr "Корзина «%(name)s» обновлена."
 
-#: core/views.py:389 core/views.py:681 core/views.py:718
-#, python-format
-msgid "Edit %(name)s"
-msgstr "Изменить %(name)s"
-
 #: core/views.py:515
 #, python-format
 msgid "%(product)s added to %(basket)s."
@@ -1496,126 +1508,183 @@ msgstr "Бренд добавлен."
 msgid "Brand was not added. A brand with that name may already exist."
 msgstr "Бренд не добавлен. Возможно, бренд с таким названием уже существует."
 
-#: core/views.py:654
+#: core/views.py:647
+#, python-format
+msgid "City “%(name)s” cannot be deleted while a store uses it."
+msgstr "Город «%(name)s» нельзя удалить, пока его использует магазин."
+
+#: core/views.py:651
+#, python-format
+msgid "City “%(name)s” deleted."
+msgstr "Город «%(name)s» удалён."
+
+#: core/views.py:656
+#, python-format
+msgid "City “%(name)s” updated."
+msgstr "Город «%(name)s» обновлён."
+
+#: core/views.py:667
+msgid "Save city"
+msgstr "Сохранить город"
+
+#: core/views.py:681
+#, python-format
+msgid "Category “%(name)s” cannot be deleted while a product uses it."
+msgstr "Категорию «%(name)s» нельзя удалить, пока её использует товар."
+
+#: core/views.py:685
+#, python-format
+msgid "Category “%(name)s” deleted."
+msgstr "Категория «%(name)s» удалена."
+
+#: core/views.py:690
+#, python-format
+msgid "Category “%(name)s” updated."
+msgstr "Категория «%(name)s» обновлена."
+
+#: core/views.py:701
+msgid "Save category"
+msgstr "Сохранить категорию"
+
+#: core/views.py:715
+#, python-format
+msgid "Brand “%(name)s” cannot be deleted while a product uses it."
+msgstr "Бренд «%(name)s» нельзя удалить, пока его использует товар."
+
+#: core/views.py:719
+#, python-format
+msgid "Brand “%(name)s” deleted."
+msgstr "Бренд «%(name)s» удалён."
+
+#: core/views.py:724
+#, python-format
+msgid "Brand “%(name)s” updated."
+msgstr "Бренд «%(name)s» обновлён."
+
+#: core/views.py:735
+msgid "Save brand"
+msgstr "Сохранить бренд"
+
+#: core/views.py:756
 #, python-format
 msgid "Store “%(name)s” added."
 msgstr "Магазин «%(name)s» добавлен."
 
-#: core/views.py:673
+#: core/views.py:775
 #, python-format
 msgid "Store “%(name)s” updated."
 msgstr "Магазин «%(name)s» обновлён."
 
-#: core/views.py:691
+#: core/views.py:793
 #, python-format
 msgid "Product “%(name)s” added."
 msgstr "Товар «%(name)s» добавлен."
 
-#: core/views.py:710
+#: core/views.py:812
 #, python-format
 msgid "Product “%(name)s” updated."
 msgstr "Товар «%(name)s» обновлён."
 
-#: core/views.py:736
+#: core/views.py:838
 #, python-format
 msgid "%(product)s is now listed at %(store)s."
 msgstr "%(product)s теперь представлен в магазине %(store)s."
 
-#: core/views.py:766
+#: core/views.py:868
 #, python-format
 msgid "Listing for %(store)s updated."
 msgstr "Листинг для магазина %(store)s обновлён."
 
-#: core/views.py:796
+#: core/views.py:898
 #, python-format
 msgid "New price recorded for %(store)s."
 msgstr "Новая цена записана для магазина %(store)s."
 
-#: core/views.py:828
+#: core/views.py:930
 #, python-format
 msgid "Promo recorded for %(store)s."
 msgstr "Акция записана для магазина %(store)s."
 
-#: core/views.py:846
+#: core/views.py:948
 msgid "Drafts"
 msgstr "Черновики"
 
-#: core/views.py:861
+#: core/views.py:963
 msgid "Choose a rubric."
 msgstr "Выберите рубрику."
 
-#: core/views.py:863
+#: core/views.py:965
 msgid "Add text or a photo."
 msgstr "Добавьте текст или фото."
 
-#: core/views.py:866
+#: core/views.py:968
 #, python-format
 msgid "The post is too long for Telegram: %(length)s."
 msgstr "Пост слишком длинный для Telegram: %(length)s."
 
-#: core/views.py:917
+#: core/views.py:1019
 msgid "No posts yet."
 msgstr "Постов пока нет."
 
-#: core/views.py:917
+#: core/views.py:1019
 msgid "No posts match this filter."
 msgstr "Нет постов, подходящих под этот фильтр."
 
-#: core/views.py:947
+#: core/views.py:1049
 msgid "Draft deleted."
 msgstr "Черновик удалён."
 
-#: core/views.py:949
+#: core/views.py:1051
 msgid "Only drafts can be deleted."
 msgstr "Удалять можно только черновики."
 
-#: core/views.py:954
+#: core/views.py:1056
 msgid "Comments cannot be changed for this post."
 msgstr "Комментарии к этому посту нельзя изменить."
 
-#: core/views.py:960
+#: core/views.py:1062
 #, python-format
 msgid "Comments were not turned off: %(error)s"
 msgstr "Не удалось отключить комментарии: %(error)s"
 
-#: core/views.py:963
+#: core/views.py:1065
 msgid "Comments turned off."
 msgstr "Комментарии отключены."
 
-#: core/views.py:969
+#: core/views.py:1071
 msgid "This post is read-only."
 msgstr "Этот пост только для чтения."
 
-#: core/views.py:1001
+#: core/views.py:1103
 #, python-format
 msgid "Could not send the test: %(error)s"
 msgstr "Не удалось отправить тестовый пост: %(error)s"
 
-#: core/views.py:1004
+#: core/views.py:1106
 msgid "Test post sent to your Telegram."
 msgstr "Тестовый пост отправлен вам в Telegram."
 
-#: core/views.py:1019 core/views.py:1024
+#: core/views.py:1121 core/views.py:1126
 msgid "Choose a date and time to schedule the post."
 msgstr "Выберите дату и время публикации поста."
 
-#: core/views.py:1032
+#: core/views.py:1134
 #, python-format
 msgid "Post scheduled for %(when)s."
 msgstr "Пост запланирован на %(when)s."
 
-#: core/views.py:1046
+#: core/views.py:1148
 msgid "Post queued for immediate sending."
 msgstr "Пост поставлен в очередь на немедленную отправку."
 
-#: core/views.py:1051
+#: core/views.py:1153
 msgid "Only scheduled posts can be moved to drafts."
 msgstr "В черновики можно вернуть только запланированные посты."
 
-#: core/views.py:1057
+#: core/views.py:1159
 msgid "Post moved to drafts."
 msgstr "Пост перемещён в черновики."
 
-#: core/views.py:1060
+#: core/views.py:1162
 msgid "Unknown action."
 msgstr "Неизвестное действие."

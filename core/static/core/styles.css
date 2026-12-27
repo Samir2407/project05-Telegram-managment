@@ -1953,10 +1953,9 @@ button.text-link {
 .settings-page__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
   gap: var(--space-7);
-  align-content: start;
   min-height: 0;
-  overflow: auto;
 }
 
 .settings-page__card {
@@ -1971,9 +1970,73 @@ button.text-link {
   font-size: 15px;
 }
 
+.settings-page__card .plain-list {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.settings-page__card .inline-form {
+  flex: none;
+}
+
+.settings-page__card .inline-form .button {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  flex: none;
+}
+
+.settings-page__card .settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+.settings-page__card .settings-row__edit {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  opacity: 0;
+  transition: opacity var(--duration-base), color var(--duration-base), background var(--duration-base);
+}
+
+.settings-page__card .settings-row:hover .settings-row__edit, .settings-page__card .settings-row:focus-within .settings-row__edit {
+  opacity: 1;
+}
+
+.settings-page__card .settings-row__edit:hover {
+  color: var(--color-text);
+  background: var(--color-surface-raised);
+}
+
+.settings-page__card .settings-row__edit [data-icon] {
+  width: 16px;
+  height: 16px;
+}
+
+.settings-form .form-actions .settings-form__delete {
+  order: -1;
+  margin-right: auto;
+}
+
+@media (hover: none) {
+  .settings-page__card .settings-row__edit {
+    opacity: 1;
+  }
+}
 @media (max-width: 900px) {
   .settings-page__grid {
     grid-template-columns: 1fr;
+    grid-template-rows: none;
+  }
+  .settings-page__card .plain-list {
+    max-height: 320px;
   }
 }
 /* ==========================================================================

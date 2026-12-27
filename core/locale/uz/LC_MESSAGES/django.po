@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Valley Deals\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 13:57+0500\n"
+"POT-Creation-Date: 2026-12-27 22:18+0500\n"
 "PO-Revision-Date: 2026-12-26 23:20+0500\n"
 "Last-Translator: Valley Deals\n"
 "Language-Team: Uzbek\n"
@@ -487,7 +487,7 @@ msgid "Draft"
 msgstr "Qoralama"
 
 #: core/models.py:300 core/templates/core/post_detail.html:150
-#: core/views.py:847
+#: core/views.py:949
 msgid "Scheduled"
 msgstr "Rejalaştirilgan"
 
@@ -496,11 +496,11 @@ msgid "Publishing"
 msgstr "E’lon qilinmoqda"
 
 #: core/models.py:302 core/templates/core/post_detail.html:147
-#: core/views.py:849
+#: core/views.py:951
 msgid "Published"
 msgstr "E’lon qilingan"
 
-#: core/models.py:303 core/views.py:848
+#: core/models.py:303 core/views.py:950
 msgid "Failed"
 msgstr "Xato"
 
@@ -592,6 +592,14 @@ msgstr "Worker bu postni muhokama guruhida körmagan."
 msgid "Cancel"
 msgstr "Bekor qiliş"
 
+#: core/templates/core/_form_card.html:9
+msgid "Delete this entry?"
+msgstr "Bu yozuv öçirilsinmi?"
+
+#: core/templates/core/_form_card.html:9
+msgid "Delete"
+msgstr "Öçiriş"
+
 #: core/templates/core/_language_switch.html:6
 #: core/templates/core/post_detail.html:68
 #: core/templates/core/post_detail.html:134
@@ -618,15 +626,15 @@ msgstr "Hozirça körib çiqiş uçun heç narsa yöq."
 msgid "Choose a rubric and add text or a photo."
 msgstr "Rubrika tanlab, matn yoki rasm qöşing."
 
-#: core/templates/core/base.html:23
+#: core/templates/core/base.html:22
 msgid "Search products"
 msgstr "Mahsulotlarni qidiriş"
 
-#: core/templates/core/base.html:27 core/templates/core/dashboard.html:4
+#: core/templates/core/base.html:26 core/templates/core/dashboard.html:4
 msgid "Dashboard"
 msgstr "Boşqaruv paneli"
 
-#: core/templates/core/base.html:30 core/templates/core/dashboard.html:16
+#: core/templates/core/base.html:29 core/templates/core/dashboard.html:16
 #: core/templates/core/listing_form.html:11
 #: core/templates/core/post_detail.html:88
 #: core/templates/core/post_detail.html:142
@@ -638,12 +646,12 @@ msgstr "Boşqaruv paneli"
 msgid "Products"
 msgstr "Mahsulotlar"
 
-#: core/templates/core/base.html:32 core/templates/core/post_detail.html:11
+#: core/templates/core/base.html:31 core/templates/core/post_detail.html:11
 #: core/templates/core/post_list.html:4 core/templates/core/post_list.html:12
 msgid "Posts"
 msgstr "Postlar"
 
-#: core/templates/core/base.html:33 core/templates/core/dashboard.html:22
+#: core/templates/core/base.html:32 core/templates/core/dashboard.html:22
 #: core/templates/core/post_detail.html:83
 #: core/templates/core/post_detail.html:140
 #: core/templates/core/store_form.html:11 core/templates/core/store_list.html:4
@@ -651,7 +659,7 @@ msgstr "Postlar"
 msgid "Stores"
 msgstr "Dökonlar"
 
-#: core/templates/core/base.html:35 core/templates/core/basket_detail.html:11
+#: core/templates/core/base.html:34 core/templates/core/basket_detail.html:11
 #: core/templates/core/basket_form.html:11
 #: core/templates/core/basket_item_form.html:11
 #: core/templates/core/basket_list.html:4
@@ -659,31 +667,31 @@ msgstr "Dökonlar"
 msgid "Baskets"
 msgstr "Savatlar"
 
-#: core/templates/core/base.html:42 core/templates/core/post_detail.html:52
+#: core/templates/core/base.html:41 core/templates/core/post_detail.html:52
 #: core/templates/core/settings.html:4 core/templates/core/settings.html:12
 msgid "Settings"
 msgstr "Sozlamalar"
 
-#: core/templates/core/base.html:46
+#: core/templates/core/base.html:45
 msgid "Log out"
 msgstr "Çiqiş"
 
-#: core/templates/core/base.html:55
+#: core/templates/core/base.html:54
 msgid "Notifications"
 msgstr "Bildirişnomalar"
 
-#: core/templates/core/base.html:55
+#: core/templates/core/base.html:54
 msgid "Notifications are not built yet"
 msgstr "Bildirişnomalar hali işlanmagan."
 
-#: core/templates/core/base.html:58 core/templates/core/dashboard.html:60
+#: core/templates/core/base.html:57 core/templates/core/dashboard.html:60
 #: core/templates/core/dashboard.html:72 core/templates/core/dashboard.html:76
 #: core/templates/core/dashboard.html:80 core/templates/core/dashboard.html:84
 #: core/templates/core/product_detail.html:16
 msgid "Posts are not built yet"
 msgstr "Postlar hali işlanmagan."
 
-#: core/templates/core/base.html:59 core/templates/core/post_list.html:18
+#: core/templates/core/base.html:58 core/templates/core/post_list.html:18
 msgid "New post"
 msgstr "Yangi post"
 
@@ -714,7 +722,7 @@ msgstr[0] "%(counter)s mahsulot"
 #: core/templates/core/basket_detail.html:27
 #: core/templates/core/basket_item_form.html:28
 #: core/templates/core/product_list.html:16
-#: core/templates/core/product_list.html:45 core/views.py:526 core/views.py:699
+#: core/templates/core/product_list.html:45 core/views.py:526 core/views.py:801
 msgid "Add product"
 msgstr "Mahsulot qöşiş"
 
@@ -1009,8 +1017,8 @@ msgstr "Dökon"
 msgid "Save listing"
 msgstr "Listingni saqlaş"
 
-#: core/templates/core/login.html:8 core/templates/core/login.html:21
-#: core/templates/core/login.html:26
+#: core/templates/core/login.html:8 core/templates/core/login.html:20
+#: core/templates/core/login.html:25
 msgid "Sign in"
 msgstr "Kiriş"
 
@@ -1035,7 +1043,8 @@ msgstr "Saqlanmadi"
 msgid "Edit or preview"
 msgstr "Tahrirlaş yoki körib çiqiş"
 
-#: core/templates/core/post_detail.html:27
+#: core/templates/core/post_detail.html:27 core/templates/core/settings.html:26
+#: core/templates/core/settings.html:49 core/templates/core/settings.html:71
 #: core/templates/core/store_list.html:29
 msgid "Edit"
 msgstr "Tahrirlaş"
@@ -1167,7 +1176,7 @@ msgstr ""
 "Qoralamalar, rejalaştirilgan va e’lon qilingan postlar şu yerda körinadi."
 
 #: core/templates/core/price_form.html:23
-#: core/templates/core/product_detail.html:55 core/views.py:807
+#: core/templates/core/product_detail.html:55 core/views.py:909
 msgid "Record price"
 msgstr "Narxni qayd etiş"
 
@@ -1180,7 +1189,7 @@ msgid "Create price post"
 msgstr "Narxlar haqida post yaratiş"
 
 #: core/templates/core/product_detail.html:26
-#: core/templates/core/store_list.html:16 core/views.py:662 core/views.py:747
+#: core/templates/core/store_list.html:16 core/views.py:764 core/views.py:849
 msgid "Add store"
 msgstr "Dökon qöşiş"
 
@@ -1192,12 +1201,12 @@ msgstr "Çegirma"
 msgid "Regular price"
 msgstr "Oddiy narx"
 
-#: core/templates/core/product_detail.html:53 core/views.py:777
+#: core/templates/core/product_detail.html:53 core/views.py:879
 msgid "Edit listing"
 msgstr "Listingni tahrirlaş"
 
 #: core/templates/core/product_detail.html:56
-#: core/templates/core/promo_form.html:23 core/views.py:839
+#: core/templates/core/promo_form.html:23 core/views.py:941
 msgid "Record promo"
 msgstr "Çegirmani qayd etiş"
 
@@ -1300,38 +1309,46 @@ msgid "Products will appear here once they are added."
 msgstr "Mahsulotlar qöşilgaç, şu yerda körinadi."
 
 #: core/templates/core/settings.html:11
+#: core/templates/core/settings_form.html:11
 msgid "Reference data"
 msgstr "Ma'lumotnoma"
 
-#: core/templates/core/settings.html:26
+#: core/templates/core/settings.html:26 core/templates/core/settings.html:49
+#: core/templates/core/settings.html:71 core/views.py:389 core/views.py:664
+#: core/views.py:698 core/views.py:732 core/views.py:783 core/views.py:820
+#, python-format
+msgid "Edit %(name)s"
+msgstr "Tahrirlaş: %(name)s"
+
+#: core/templates/core/settings.html:29
 msgid "No cities yet."
 msgstr "Hozirça şaharlar yöq."
 
-#: core/templates/core/settings.html:33
+#: core/templates/core/settings.html:36
 msgid "Add city"
 msgstr "Şahar qöşiş"
 
-#: core/templates/core/settings.html:39
+#: core/templates/core/settings.html:42
 msgid "Categories"
 msgstr "Kategoriyalar"
 
-#: core/templates/core/settings.html:46
+#: core/templates/core/settings.html:52
 msgid "No categories yet."
 msgstr "Hozirça kategoriyalar yöq."
 
-#: core/templates/core/settings.html:52
+#: core/templates/core/settings.html:58
 msgid "Add category"
 msgstr "Kategoriya qöşiş"
 
-#: core/templates/core/settings.html:58
+#: core/templates/core/settings.html:64
 msgid "Brands"
 msgstr "Brendlar"
 
-#: core/templates/core/settings.html:65
+#: core/templates/core/settings.html:74
 msgid "No brands yet."
 msgstr "Hozirça brendlar yöq."
 
-#: core/templates/core/settings.html:71
+#: core/templates/core/settings.html:80
 msgid "Add brand"
 msgstr "Brend qöşiş"
 
@@ -1377,11 +1394,6 @@ msgstr "«%(name)s» savati qöşildi."
 msgid "Basket “%(name)s” updated."
 msgstr "«%(name)s» savati yangilandi."
 
-#: core/views.py:389 core/views.py:681 core/views.py:718
-#, python-format
-msgid "Edit %(name)s"
-msgstr "Tahrirlaş: %(name)s"
-
 #: core/views.py:515
 #, python-format
 msgid "%(product)s added to %(basket)s."
@@ -1423,126 +1435,183 @@ msgstr "Brend qöşildi."
 msgid "Brand was not added. A brand with that name may already exist."
 msgstr "Brend qöşilmadi. Bunday nomli brend allaqaçon mavjud bölişi mumkin."
 
-#: core/views.py:654
+#: core/views.py:647
+#, python-format
+msgid "City “%(name)s” cannot be deleted while a store uses it."
+msgstr "«%(name)s» şaharini dökon ishlatayotgani uchun öçiriş mumkin emas."
+
+#: core/views.py:651
+#, python-format
+msgid "City “%(name)s” deleted."
+msgstr "«%(name)s» şahari öçirildi."
+
+#: core/views.py:656
+#, python-format
+msgid "City “%(name)s” updated."
+msgstr "«%(name)s» şahari yangilandi."
+
+#: core/views.py:667
+msgid "Save city"
+msgstr "Şaharni saqlaş"
+
+#: core/views.py:681
+#, python-format
+msgid "Category “%(name)s” cannot be deleted while a product uses it."
+msgstr "«%(name)s» kategoriyasini mahsulot ishlatayotgani uchun öçiriş mumkin emas."
+
+#: core/views.py:685
+#, python-format
+msgid "Category “%(name)s” deleted."
+msgstr "«%(name)s» kategoriyasi öçirildi."
+
+#: core/views.py:690
+#, python-format
+msgid "Category “%(name)s” updated."
+msgstr "«%(name)s» kategoriyasi yangilandi."
+
+#: core/views.py:701
+msgid "Save category"
+msgstr "Kategoriyani saqlaş"
+
+#: core/views.py:715
+#, python-format
+msgid "Brand “%(name)s” cannot be deleted while a product uses it."
+msgstr "«%(name)s» brendini mahsulot ishlatayotgani uchun öçiriş mumkin emas."
+
+#: core/views.py:719
+#, python-format
+msgid "Brand “%(name)s” deleted."
+msgstr "«%(name)s» brendi öçirildi."
+
+#: core/views.py:724
+#, python-format
+msgid "Brand “%(name)s” updated."
+msgstr "«%(name)s» brendi yangilandi."
+
+#: core/views.py:735
+msgid "Save brand"
+msgstr "Brendni saqlaş"
+
+#: core/views.py:756
 #, python-format
 msgid "Store “%(name)s” added."
 msgstr "«%(name)s» dökoni qöşildi."
 
-#: core/views.py:673
+#: core/views.py:775
 #, python-format
 msgid "Store “%(name)s” updated."
 msgstr "«%(name)s» dökoni yangilandi."
 
-#: core/views.py:691
+#: core/views.py:793
 #, python-format
 msgid "Product “%(name)s” added."
 msgstr "«%(name)s» mahsuloti qöşildi."
 
-#: core/views.py:710
+#: core/views.py:812
 #, python-format
 msgid "Product “%(name)s” updated."
 msgstr "«%(name)s» mahsuloti yangilandi."
 
-#: core/views.py:736
+#: core/views.py:838
 #, python-format
 msgid "%(product)s is now listed at %(store)s."
 msgstr "%(product)s endi %(store)s dökonida röyxatga olindi."
 
-#: core/views.py:766
+#: core/views.py:868
 #, python-format
 msgid "Listing for %(store)s updated."
 msgstr "%(store)s dökoni uçun listing yangilandi."
 
-#: core/views.py:796
+#: core/views.py:898
 #, python-format
 msgid "New price recorded for %(store)s."
 msgstr "%(store)s dökoni uçun yangi narx qayd etildi."
 
-#: core/views.py:828
+#: core/views.py:930
 #, python-format
 msgid "Promo recorded for %(store)s."
 msgstr "%(store)s dökoni uçun çegirma qayd etildi."
 
-#: core/views.py:846
+#: core/views.py:948
 msgid "Drafts"
 msgstr "Qoralamalar"
 
-#: core/views.py:861
+#: core/views.py:963
 msgid "Choose a rubric."
 msgstr "Rubrika tanlang."
 
-#: core/views.py:863
+#: core/views.py:965
 msgid "Add text or a photo."
 msgstr "Matn yoki rasm qöşing."
 
-#: core/views.py:866
+#: core/views.py:968
 #, python-format
 msgid "The post is too long for Telegram: %(length)s."
 msgstr "Post Telegram uçun juda uzun: %(length)s."
 
-#: core/views.py:917
+#: core/views.py:1019
 msgid "No posts yet."
 msgstr "Hozirça postlar yöq."
 
-#: core/views.py:917
+#: core/views.py:1019
 msgid "No posts match this filter."
 msgstr "Bu filtrga mos postlar yöq."
 
-#: core/views.py:947
+#: core/views.py:1049
 msgid "Draft deleted."
 msgstr "Qoralama öçirildi."
 
-#: core/views.py:949
+#: core/views.py:1051
 msgid "Only drafts can be deleted."
 msgstr "Faqat qoralamalarni öçiriş mumkin."
 
-#: core/views.py:954
+#: core/views.py:1056
 msgid "Comments cannot be changed for this post."
 msgstr "Bu postning izohlarini özgartiriş mumkin emas."
 
-#: core/views.py:960
+#: core/views.py:1062
 #, python-format
 msgid "Comments were not turned off: %(error)s"
 msgstr "Izohlar öçirilmadi: %(error)s"
 
-#: core/views.py:963
+#: core/views.py:1065
 msgid "Comments turned off."
 msgstr "Izohlar öçirildi."
 
-#: core/views.py:969
+#: core/views.py:1071
 msgid "This post is read-only."
 msgstr "Bu post faqat öqiş uçun."
 
-#: core/views.py:1001
+#: core/views.py:1103
 #, python-format
 msgid "Could not send the test: %(error)s"
 msgstr "Test yuborilmadi: %(error)s"
 
-#: core/views.py:1004
+#: core/views.py:1106
 msgid "Test post sent to your Telegram."
 msgstr "Test post Telegramingizga yuborildi."
 
-#: core/views.py:1019 core/views.py:1024
+#: core/views.py:1121 core/views.py:1126
 msgid "Choose a date and time to schedule the post."
 msgstr "Postni rejalaştiriş uçun sana va vaqtni tanlang."
 
-#: core/views.py:1032
+#: core/views.py:1134
 #, python-format
 msgid "Post scheduled for %(when)s."
 msgstr "Post %(when)s vaqtiga rejalaştirildi."
 
-#: core/views.py:1046
+#: core/views.py:1148
 msgid "Post queued for immediate sending."
 msgstr "Post darhol yuboriş navbatiga qöyildi."
 
-#: core/views.py:1051
+#: core/views.py:1153
 msgid "Only scheduled posts can be moved to drafts."
 msgstr "Faqat rejalaştirilgan postlarni qoralamalarga qaytariş mumkin."
 
-#: core/views.py:1057
+#: core/views.py:1159
 msgid "Post moved to drafts."
 msgstr "Post qoralamalarga köçirildi."
 
-#: core/views.py:1060
+#: core/views.py:1162
 msgid "Unknown action."
 msgstr "Noma'lum amal."

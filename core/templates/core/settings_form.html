@@ -1,0 +1,18 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+
+{% block title %}{{ page_title }} · Valley Deals{% endblock %}
+
+{% block content %}
+<section class="view is-active page-view settings-form" id="settings-form">
+  <div class="page-header">
+    <div class="product-icon"><i data-icon="gear"></i></div>
+    <div>
+      <p>{% trans "Reference data" %}</p>
+      <h1>{{ page_title }}</h1>
+    </div>
+  </div>
+
+  {% include "core/_form_card.html" with cancel_url=cancel_url submit_label=submit_label show_delete=True %}
+</section>
+{% endblock %}
