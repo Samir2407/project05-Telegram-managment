@@ -1,4 +1,4 @@
-{% extends "base.html" %}
+{% extends "core/base.html" %}
 {% load static i18n %}
 
 {% block title %}{% trans "Dashboard" %} · Valley Deals{% endblock %}
@@ -91,7 +91,7 @@
 
 {% block scripts %}
 {{ chart_data|json_script:"dashboard-data" }}
-<script src="{% static 'vendor/chart.umd.min.js' %}"></script>
-<script src="{% static 'js/charts.js' %}"></script>
-<script src="{% static 'js/dashboard.js' %}"></script>
+<script src="{% static 'core/vendor/chart.umd.min.js' %}"></script>
+<script src="{% static 'core/js/charts.js' %}"></script>
+<script src="{% static 'core/js/dashboard.js' %}"></script>
 {% endblock %}

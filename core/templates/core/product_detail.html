@@ -1,4 +1,4 @@
-{% extends "base.html" %}
+{% extends "core/base.html" %}
 {% load static i18n %}
 
 {% block title %}{{ product.name }} · Valley Deals{% endblock %}
@@ -113,7 +113,7 @@
 {% block scripts %}
 {% if chart_data.values %}
 {{ chart_data|json_script:"price-history-data" }}
-<script src="{% static 'vendor/chart.umd.min.js' %}"></script>
-<script src="{% static 'js/product.js' %}"></script>
+<script src="{% static 'core/vendor/chart.umd.min.js' %}"></script>
+<script src="{% static 'core/js/product.js' %}"></script>
 {% endif %}
 {% endblock %}

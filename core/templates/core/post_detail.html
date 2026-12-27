@@ -1,4 +1,4 @@
-{% extends "base.html" %}
+{% extends "core/base.html" %}
 {% load static i18n %}
 
 {% block title %}{% trans "Post" %} #{{ post.pk }} · Valley Deals{% endblock %}
@@ -43,7 +43,7 @@
       {% endif %}
 
       <div class="post-pane post-pane--preview{% if active_tab == 'preview' or not editable %} is-active{% endif %}">
-        {% include "_post_preview.html" %}
+        {% include "core/_post_preview.html" %}
       </div>
     </div>
 
@@ -168,5 +168,5 @@
 {% endblock %}
 
 {% block scripts %}
-<script src="{% static 'js/post.js' %}"></script>
+<script src="{% static 'core/js/post.js' %}"></script>
 {% endblock %}

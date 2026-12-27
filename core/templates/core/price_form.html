@@ -1,29 +1,27 @@
-{% extends "base.html" %}
+{% extends "core/base.html" %}
 {% load i18n %}
 
 {% block title %}{{ page_title }} · Valley Deals{% endblock %}
 
 {% block content %}
-<section class="view is-active page-view" id="listing-form">
+<section class="view is-active page-view" id="price-form">
   <div class="page-header">
-    <div class="product-icon"><i data-icon="store"></i></div>
+    <div class="product-icon"><i data-icon="trend"></i></div>
     <div>
-      <p>{% trans "Products" %} / {{ product.name }}</p>
+      <p>{% trans "Products" %} / {{ product.name }} / {{ listing.store.name }}</p>
       <h1>{{ page_title }}</h1>
     </div>
   </div>
 
   <div class="form-stack">
-    {% if listing %}
     <div class="card listing-target">
       <span class="metric-label">{% trans "Store" %}</span>
       <b>{{ listing.store.name }} · {{ listing.store.city.name }}</b>
     </div>
-    {% endif %}
 
     {% url 'product_detail' product.pk as cancel_url %}
-    {% trans "Save listing" as submit_label %}
-    {% include "_form_card.html" with cancel_url=cancel_url submit_label=submit_label %}
+    {% trans "Record price" as submit_label %}
+    {% include "core/_form_card.html" with cancel_url=cancel_url submit_label=submit_label %}
   </div>
 </section>
 {% endblock %}

@@ -1,5 +1,5 @@
 (() => {
-  const iconBase = '/static/icons/';
+  const iconBase = '/static/core/icons/';
 
   const hydrateIcons = (root = document) => {
     root.querySelectorAll('[data-icon]').forEach((icon) => {

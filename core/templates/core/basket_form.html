@@ -1,4 +1,4 @@
-{% extends "base.html" %}
+{% extends "core/base.html" %}
 {% load i18n %}
 
 {% block title %}{{ page_title }} · Valley Deals{% endblock %}
@@ -14,6 +14,6 @@
   </div>
 
   {% trans "Save basket" as submit_label %}
-  {% include "_form_card.html" with cancel_url=cancel_url submit_label=submit_label %}
+  {% include "core/_form_card.html" with cancel_url=cancel_url submit_label=submit_label %}
 </section>
 {% endblock %}

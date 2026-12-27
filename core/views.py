@@ -107,7 +107,7 @@ def dashboard(request):
     product_count = Product.objects.count()
     return render(
         request,
-        "dashboard.html",
+        "core/dashboard.html",
         {
             "today": today,
             "today_label": date_format(today, "l, j M Y"),
@@ -150,7 +150,7 @@ def product_list(request):
 
     return render(
         request,
-        "product_list.html",
+        "core/product_list.html",
         {
             "today": timezone.localdate(),
             "product_count": Product.objects.count(),
@@ -308,7 +308,7 @@ def product_detail(request, pk):
 
     return render(
         request,
-        "product_detail.html",
+        "core/product_detail.html",
         {
             "today": today,
             "product_count": Product.objects.count(),
@@ -341,7 +341,7 @@ def basket_list(request):
     baskets = Basket.objects.annotate(item_count=Count("items")).order_by("name")
     return render(
         request,
-        "basket_list.html",
+        "core/basket_list.html",
         {
             "today": timezone.localdate(),
             "product_count": Product.objects.count(),
@@ -358,7 +358,7 @@ def basket_create(request):
         return redirect(reverse("basket_detail", args=[basket.pk]) + "?tab=items")
     return render(
         request,
-        "basket_form.html",
+        "core/basket_form.html",
         {
             "today": timezone.localdate(),
             "product_count": Product.objects.count(),
@@ -383,7 +383,7 @@ def basket_edit(request, pk):
         return redirect(basket_url)
     return render(
         request,
-        "basket_form.html",
+        "core/basket_form.html",
         {
             "today": timezone.localdate(),
             "product_count": Product.objects.count(),
@@ -479,7 +479,7 @@ def basket_detail(request, pk):
 
     return render(
         request,
-        "basket_detail.html",
+        "core/basket_detail.html",
         {
             "today": timezone.localdate(),
             "product_count": Product.objects.count(),
@@ -519,7 +519,7 @@ def basket_item_create(request, basket_id):
         return redirect(basket_url)
     return render(
         request,
-        "basket_item_form.html",
+        "core/basket_item_form.html",
         {
             "today": timezone.localdate(),
             "product_count": Product.objects.count(),
@@ -554,7 +554,7 @@ def basket_item_edit(request, pk):
         return redirect(basket_url)
     return render(
         request,
-        "basket_item_form.html",
+        "core/basket_item_form.html",
         {
             "today": timezone.localdate(),
             "product_count": Product.objects.count(),
@@ -582,7 +582,7 @@ def basket_item_delete(request, pk):
 def settings(request):
     return render(
         request,
-        "settings.html",
+        "core/settings.html",
         {
             "today": timezone.localdate(),
             "product_count": Product.objects.count(),
@@ -639,7 +639,7 @@ def brand_create(request):
 def store_list(request):
     return render(
         request,
-        "store_list.html",
+        "core/store_list.html",
         {
             "today": timezone.localdate(),
             "product_count": Product.objects.count(),
@@ -656,7 +656,7 @@ def store_create(request):
         return redirect("store_list")
     return render(
         request,
-        "store_form.html",
+        "core/store_form.html",
         {
             "today": timezone.localdate(),
             "product_count": Product.objects.count(),
@@ -675,7 +675,7 @@ def store_edit(request, pk):
         return redirect("store_list")
     return render(
         request,
-        "store_form.html",
+        "core/store_form.html",
         {
             "today": timezone.localdate(),
             "product_count": Product.objects.count(),
@@ -693,7 +693,7 @@ def product_create(request):
         return redirect("product_detail", pk=product.pk)
     return render(
         request,
-        "product_form.html",
+        "core/product_form.html",
         {
             "today": timezone.localdate(),
             "product_count": Product.objects.count(),
@@ -712,7 +712,7 @@ def product_edit(request, pk):
         return redirect("product_detail", pk=product.pk)
     return render(
         request,
-        "product_form.html",
+        "core/product_form.html",
         {
             "today": timezone.localdate(),
             "product_count": Product.objects.count(),
@@ -740,7 +740,7 @@ def listing_create(request, product_id):
         return redirect("product_detail", pk=product.pk)
     return render(
         request,
-        "listing_form.html",
+        "core/listing_form.html",
         {
             "today": timezone.localdate(),
             "product_count": Product.objects.count(),
@@ -769,7 +769,7 @@ def listing_edit(request, pk):
         return redirect("product_detail", pk=listing.product_id)
     return render(
         request,
-        "listing_form.html",
+        "core/listing_form.html",
         {
             "today": timezone.localdate(),
             "product_count": Product.objects.count(),
@@ -799,7 +799,7 @@ def price_create(request, listing_id):
         return redirect("product_detail", pk=listing.product_id)
     return render(
         request,
-        "price_form.html",
+        "core/price_form.html",
         {
             "today": timezone.localdate(),
             "product_count": Product.objects.count(),
@@ -831,7 +831,7 @@ def promo_create(request, listing_id):
         return redirect("product_detail", pk=listing.product_id)
     return render(
         request,
-        "promo_form.html",
+        "core/promo_form.html",
         {
             "today": timezone.localdate(),
             "product_count": Product.objects.count(),
@@ -894,7 +894,7 @@ def render_post_page(request, post, form, schedule_form, tab):
         "editable": editable,
     }
     context.update(preview_context(post))
-    return render(request, "post_detail.html", context)
+    return render(request, "core/post_detail.html", context)
 
 
 def post_list(request):
@@ -908,7 +908,7 @@ def post_list(request):
 
     return render(
         request,
-        "post_list.html",
+        "core/post_list.html",
         {
             "today": timezone.localdate(),
             "product_count": Product.objects.count(),
@@ -981,7 +981,7 @@ def post_detail(request, pk):
 
         if action == "":
             if is_fetch:
-                return render(request, "_post_preview.html", preview_context(post))
+                return render(request, "core/_post_preview.html", preview_context(post))
             return redirect(build_post_detail_url(post, tab))
 
         if action == "edit":
