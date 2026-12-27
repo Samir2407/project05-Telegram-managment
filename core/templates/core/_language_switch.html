@@ -3,10 +3,13 @@
 <form class="language-switch" method="post" action="{% url 'set_language' %}">
   {% csrf_token %}
   <input type="hidden" name="next" value="{{ request.get_full_path }}">
-  <select class="language-switch__select" id="language-switch" name="language" aria-label="{% trans "Language" %}" onchange="this.form.submit()">
-    <option value="en"{% if LANGUAGE_CODE == "en" %} selected{% endif %}>English</option>
-    <option value="ru"{% if LANGUAGE_CODE == "ru" %} selected{% endif %}>Русский</option>
-    <option value="uz"{% if LANGUAGE_CODE == "uz" %} selected{% endif %}>Özbekça</option>
-  </select>
+  <span class="language-switch__control">
+    <select class="language-switch__select" id="language-switch" name="language" aria-label="{% trans "Language" %}" onchange="this.form.submit()">
+      <option value="en"{% if LANGUAGE_CODE == "en" %} selected{% endif %}>English</option>
+      <option value="ru"{% if LANGUAGE_CODE == "ru" %} selected{% endif %}>Русский</option>
+      <option value="uz"{% if LANGUAGE_CODE == "uz" %} selected{% endif %}>Özbekça</option>
+    </select>
+    <svg class="language-switch__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </span>
   <noscript><button class="button button--secondary" type="submit">{% trans "Change" %}</button></noscript>
 </form>
