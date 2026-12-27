@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Valley Deals\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 22:18+0500\n"
+"POT-Creation-Date: 2026-12-27 23:28+0500\n"
 "PO-Revision-Date: 2026-12-26 23:20+0500\n"
 "Last-Translator: Valley Deals\n"
 "Language-Team: Russian\n"
@@ -656,6 +656,12 @@ msgstr "Пока нечего предпросмотреть"
 #: core/templates/core/_post_preview.html:20
 msgid "Choose a rubric and add text or a photo."
 msgstr "Выберите рубрику и добавьте текст или фото."
+
+#: core/templates/core/_viewport_warning.html:4
+msgid ""
+"This app is designed for a desktop screen. Open it in a window at least 700 "
+"px wide."
+msgstr "Это приложение рассчитано на настольный экран. Откройте его в окне шириной не менее 700 px."
 
 #: core/templates/core/base.html:22
 msgid "Search products"

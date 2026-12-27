@@ -19,14 +19,14 @@
   {% if baskets %}
   <div class="card-grid">
     {% for basket in baskets %}
-    <a class="card product-card" href="{% url 'basket_detail' basket.pk %}">
-      <div class="product-card__top">
+    <a class="card entity-card" href="{% url 'basket_detail' basket.pk %}">
+      <div class="entity-card__top">
         <div class="product-icon product-icon--small"><i data-icon="cart"></i></div>
-        <span class="product-card__category">{% trans "Price comparison" %}</span>
+        <span class="entity-card__category">{% trans "Price comparison" %}</span>
       </div>
       <h2>{{ basket.name }}</h2>
-      <p class="product-card__meta">{% blocktrans count counter=basket.item_count trimmed %}{{ counter }} product{% plural %}{{ counter }} products{% endblocktrans %}</p>
-      <div class="product-card__footer">
+      <p class="entity-card__meta">{% blocktrans count counter=basket.item_count trimmed %}{{ counter }} product{% plural %}{{ counter }} products{% endblocktrans %}</p>
+      <div class="entity-card__footer">
         <span>{% trans "Compare across stores" %}</span>
         <span class="card-link">{% trans "View basket" %} <i data-icon="arrow"></i></span>
       </div>

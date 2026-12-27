@@ -19,14 +19,14 @@
   {% if products %}
   <div class="card-grid">
     {% for product in products %}
-    <a class="card product-card" href="{% url 'product_detail' product.pk %}">
-      <div class="product-card__top">
+    <a class="card entity-card" href="{% url 'product_detail' product.pk %}">
+      <div class="entity-card__top">
         <div class="product-icon product-icon--small"><i data-icon="box"></i></div>
-        <span class="product-card__category">{{ product.category.name }}</span>
+        <span class="entity-card__category">{{ product.category.name }}</span>
       </div>
       <h2>{{ product.name }}</h2>
-      <p class="product-card__meta">{{ product.size|floatformat:"-3" }} {{ product.get_unit_display }}{% if product.brand %} · {{ product.brand.name }}{% endif %}</p>
-      <div class="product-card__footer">
+      <p class="entity-card__meta">{{ product.size|floatformat:"-3" }} {{ product.get_unit_display }}{% if product.brand %} · {{ product.brand.name }}{% endif %}</p>
+      <div class="entity-card__footer">
         <span>{% blocktrans count counter=product.active_listings trimmed %}{{ counter }} store{% plural %}{{ counter }} stores{% endblocktrans %}</span>
         <span class="card-link">{% trans "Price history" %} <i data-icon="arrow"></i></span>
       </div>

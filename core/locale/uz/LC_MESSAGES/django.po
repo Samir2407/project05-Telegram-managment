@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Valley Deals\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 22:18+0500\n"
+"POT-Creation-Date: 2026-12-27 23:28+0500\n"
 "PO-Revision-Date: 2026-12-26 23:20+0500\n"
 "Last-Translator: Valley Deals\n"
 "Language-Team: Uzbek\n"
@@ -625,6 +625,12 @@ msgstr "Hozirça körib çiqiş uçun heç narsa yöq."
 #: core/templates/core/_post_preview.html:20
 msgid "Choose a rubric and add text or a photo."
 msgstr "Rubrika tanlab, matn yoki rasm qöşing."
+
+#: core/templates/core/_viewport_warning.html:4
+msgid ""
+"This app is designed for a desktop screen. Open it in a window at least 700 "
+"px wide."
+msgstr "Bu ilova kompyuter ekranlari uchun yaratilgan. Uni kamida 700 px kenglikdagi oynada oçiş kerak."
 
 #: core/templates/core/base.html:22
 msgid "Search products"
@@ -1457,7 +1463,8 @@ msgstr "Şaharni saqlaş"
 #: core/views.py:681
 #, python-format
 msgid "Category “%(name)s” cannot be deleted while a product uses it."
-msgstr "«%(name)s» kategoriyasini mahsulot ishlatayotgani uchun öçiriş mumkin emas."
+msgstr ""
+"«%(name)s» kategoriyasini mahsulot ishlatayotgani uchun öçiriş mumkin emas."
 
 #: core/views.py:685
 #, python-format

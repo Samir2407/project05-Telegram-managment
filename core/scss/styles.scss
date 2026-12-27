@@ -158,7 +158,7 @@ button {
 }
 
 /* Cards in scrolling lists keep the focus ring inside the scrollport. */
-.product-card:focus-visible,
+.entity-card:focus-visible,
 .post-card:focus-visible {
   outline-offset: -2px;
 }
@@ -193,7 +193,7 @@ svg {
   display: grid;
   grid-template-columns: 224px minmax(0, 1fr);
   gap: var(--space-7);
-  padding: calc(var(--space-7) + env(safe-area-inset-top, 0px)) var(--space-7) calc(var(--space-7) + env(safe-area-inset-bottom, 0px));
+  padding: var(--space-7);
 }
 
 .sidebar {
@@ -260,20 +260,6 @@ svg {
 
   &.is-active {
     background: var(--color-text);
-    color: var(--color-ink);
-  }
-
-  &__badge {
-    margin-left: auto;
-    font-size: 11.5px;
-    background: var(--color-surface-raised);
-    color: var(--color-text-muted);
-    padding: var(--space-1) var(--space-4);
-    border-radius: var(--radius-pill);
-  }
-
-  &.is-active .nav-item__badge {
-    background: var(--color-tint);
     color: var(--color-ink);
   }
 
@@ -954,7 +940,7 @@ a {
   overflow: auto;
 }
 
-.product-card {
+.entity-card {
   gap: var(--space-6);
   transition: border-color var(--duration-base);
 
@@ -1150,12 +1136,6 @@ a {
   gap: var(--space-3);
   padding: var(--space-4) var(--space-7) var(--space-6);
 
-  &__label {
-    color: var(--color-text-muted);
-    font-size: 11.5px;
-    font-weight: var(--font-weight-semibold);
-  }
-
   &__select {
     width: 100%;
     padding: var(--space-4) var(--space-5);
@@ -1207,42 +1187,6 @@ a {
   }
 }
 
-/* Simple record lists (stores, etc.). */
-.list-stack {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
-  min-height: 0;
-  overflow: auto;
-}
-
-.list-row {
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-8);
-  padding: var(--space-8) var(--space-9);
-
-  & h3 {
-    font-size: 16px;
-    font-weight: var(--font-weight-bold);
-    letter-spacing: -.01em;
-  }
-
-  &__meta {
-    color: var(--color-text-muted);
-    font-size: 12.5px;
-  }
-
-  &__actions {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: var(--space-5);
-    flex-wrap: wrap;
-  }
-}
-
 .form-stack {
   display: flex;
   flex-direction: column;
@@ -1278,7 +1222,7 @@ button.text-link {
   gap: var(--space-2);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
   html,
   body {
     overflow: auto;
@@ -1287,53 +1231,65 @@ button.text-link {
   .app-shell {
     display: block;
     height: auto;
+    padding: var(--space-5);
   }
 
   .sidebar {
     flex-direction: row;
+    align-items: center;
+    padding: var(--space-4);
     overflow-x: auto;
     margin-bottom: var(--space-7);
   }
 
-  .brand,
-  .spacer {
+  .brand {
     display: none;
   }
 
   .sidebar .search-field {
-    width: 180px;
-    flex: 0 0 180px;
-    margin-bottom: 0;
+    display: none;
+  }
+
+  .sidebar .nav-item {
+    flex: none;
+    width: auto;
+    padding: var(--space-5) var(--space-6);
+    white-space: nowrap;
+  }
+
+  .sidebar .nav-item__label {
+    display: none;
+  }
+
+  .sidebar .language-switch {
+    flex: none;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-4);
+    padding: 0 var(--space-5);
+    white-space: nowrap;
+  }
+
+  .sidebar .language-switch__select {
+    width: auto;
   }
 
   .main-content {
     display: block;
   }
 
-  .view.is-active {
+  .view.is-active:not(.dashboard) {
     display: block;
   }
 
-  .view > * {
+  .view:not(.dashboard) > * {
     margin-bottom: var(--space-7);
-  }
-
-  .view.page-view {
-    display: block;
   }
 
   .card-grid {
     overflow: visible;
   }
 
-  .list-row {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .list-row__actions {
-    justify-content: flex-start;
-  }
 }
 
 /* --------------------------------------------------------------------------
@@ -1347,3 +1303,43 @@ button.text-link {
 @include meta.load-css("screens/login");
 @include meta.load-css("screens/settings");
 @include meta.load-css("screens/baskets");
+
+/* Desktop-only guard. */
+.viewport-warning {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .app-shell,
+  .login-page,
+  .toast-stack {
+    display: none;
+  }
+
+  .viewport-warning {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: var(--space-5);
+    padding: var(--space-10);
+    text-align: center;
+
+    &__brand {
+      color: var(--color-text-muted);
+      font-size: 12.5px;
+      font-weight: var(--font-weight-semibold);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    & p {
+      max-width: 340px;
+      color: var(--color-text);
+      font-size: 15px;
+      font-weight: var(--font-weight-semibold);
+      line-height: 1.5;
+    }
+  }
+}

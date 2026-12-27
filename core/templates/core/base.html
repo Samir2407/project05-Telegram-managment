@@ -4,7 +4,7 @@
 <html lang="{{ LANGUAGE_CODE }}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}Valley Deals{% endblock %}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,27 +22,27 @@
       <input type="search" name="search" value="{{ request.GET.search }}" placeholder="{% trans "Search products" %}" aria-label="{% trans "Search products" %}" autocomplete="off">
     </form>
 
-    <a class="nav-item{% if url_name == 'dashboard' %} is-active{% endif %}" data-section="dashboard" href="{% url 'dashboard' %}">
-      <i data-icon="grid"></i>{% trans "Dashboard" %}
+    <a class="nav-item{% if url_name == 'dashboard' %} is-active{% endif %}" data-section="dashboard" href="{% url 'dashboard' %}" aria-label="{% trans "Dashboard" %}" title="{% trans "Dashboard" %}">
+      <i data-icon="grid"></i><span class="nav-item__label">{% trans "Dashboard" %}</span>
     </a>
-    <a class="nav-item{% if url_name == 'product_list' or url_name == 'product_detail' or url_name == 'product_create' or url_name == 'product_edit' or url_name == 'listing_create' or url_name == 'listing_edit' or url_name == 'price_create' or url_name == 'promo_create' %} is-active{% endif %}" data-section="products" href="{% url 'product_list' %}">
-      <i data-icon="box"></i>{% trans "Products" %}{% if product_count %}<b class="nav-item__badge">{{ product_count }}</b>{% endif %}
+    <a class="nav-item{% if url_name == 'product_list' or url_name == 'product_detail' or url_name == 'product_create' or url_name == 'product_edit' or url_name == 'listing_create' or url_name == 'listing_edit' or url_name == 'price_create' or url_name == 'promo_create' %} is-active{% endif %}" data-section="products" href="{% url 'product_list' %}" aria-label="{% trans "Products" %}" title="{% trans "Products" %}">
+      <i data-icon="box"></i><span class="nav-item__label">{% trans "Products" %}</span>
     </a>
-    <a class="nav-item{% if url_name == 'post_list' or url_name == 'post_detail' or url_name == 'post_create' %} is-active{% endif %}" data-section="posts" href="{% url 'post_list' %}"><i data-icon="send"></i>{% trans "Posts" %}</a>
-    <a class="nav-item{% if url_name == 'store_list' or url_name == 'store_create' or url_name == 'store_edit' %} is-active{% endif %}" data-section="stores" href="{% url 'store_list' %}"><i data-icon="store"></i>{% trans "Stores" %}</a>
-    <a class="nav-item{% if url_name == 'basket_list' or url_name == 'basket_detail' or url_name == 'basket_create' or url_name == 'basket_edit' or url_name == 'basket_item_create' or url_name == 'basket_item_edit' %} is-active{% endif %}" data-section="baskets" href="{% url 'basket_list' %}">
-      <i data-icon="cart"></i>{% trans "Baskets" %}
+    <a class="nav-item{% if url_name == 'post_list' or url_name == 'post_detail' or url_name == 'post_create' %} is-active{% endif %}" data-section="posts" href="{% url 'post_list' %}" aria-label="{% trans "Posts" %}" title="{% trans "Posts" %}"><i data-icon="send"></i><span class="nav-item__label">{% trans "Posts" %}</span></a>
+    <a class="nav-item{% if url_name == 'store_list' or url_name == 'store_create' or url_name == 'store_edit' %} is-active{% endif %}" data-section="stores" href="{% url 'store_list' %}" aria-label="{% trans "Stores" %}" title="{% trans "Stores" %}"><i data-icon="store"></i><span class="nav-item__label">{% trans "Stores" %}</span></a>
+    <a class="nav-item{% if url_name == 'basket_list' or url_name == 'basket_detail' or url_name == 'basket_create' or url_name == 'basket_edit' or url_name == 'basket_item_create' or url_name == 'basket_item_edit' %} is-active{% endif %}" data-section="baskets" href="{% url 'basket_list' %}" aria-label="{% trans "Baskets" %}" title="{% trans "Baskets" %}">
+      <i data-icon="cart"></i><span class="nav-item__label">{% trans "Baskets" %}</span>
     </a>
 
     <div class="spacer"></div>
 
     {% include "core/_language_switch.html" %}
 
-    <a class="nav-item{% if url_name == 'settings' or url_name == 'city_create' or url_name == 'category_create' or url_name == 'brand_create' or url_name == 'city_edit' or url_name == 'category_edit' or url_name == 'brand_edit' %} is-active{% endif %}" data-section="settings" href="{% url 'settings' %}"><i data-icon="gear"></i>{% trans "Settings" %}</a>
+    <a class="nav-item{% if url_name == 'settings' or url_name == 'city_create' or url_name == 'category_create' or url_name == 'brand_create' or url_name == 'city_edit' or url_name == 'category_edit' or url_name == 'brand_edit' %} is-active{% endif %}" data-section="settings" href="{% url 'settings' %}" aria-label="{% trans "Settings" %}" title="{% trans "Settings" %}"><i data-icon="gear"></i><span class="nav-item__label">{% trans "Settings" %}</span></a>
 
     <form class="sidebar__logout" method="post" action="{% url 'logout' %}">
       {% csrf_token %}
-      <button class="nav-item" type="submit">{% trans "Log out" %}</button>
+      <button class="nav-item" type="submit" aria-label="{% trans "Log out" %}" title="{% trans "Log out" %}"><i data-icon="logout"></i><span class="nav-item__label">{% trans "Log out" %}</span></button>
     </form>
   </aside>
 
@@ -73,6 +73,8 @@
   {% endfor %}
 </div>
 {% endif %}
+
+{% include "core/_viewport_warning.html" %}
 
 <script src="{% static 'core/js/icons.js' %}"></script>
 <script src="{% static 'core/js/nav.js' %}"></script>

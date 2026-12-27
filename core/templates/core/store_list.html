@@ -17,18 +17,20 @@
   </div>
 
   {% if stores %}
-  <div class="list-stack">
+  <div class="card-grid">
     {% for store in stores %}
-    <div class="card list-row">
-      <div>
-        <h3>{{ store.name }}</h3>
-        <span class="list-row__meta">{{ store.city.name }}{% if store.address %} · {{ store.address }}{% endif %}</span>
+    <a class="card entity-card" href="{% url 'store_edit' store.pk %}">
+      <div class="entity-card__top">
+        <div class="product-icon product-icon--small"><i data-icon="store"></i></div>
+        <span class="entity-card__category">{{ store.city.name }}</span>
       </div>
-      <div class="list-row__actions">
-        <span class="list-row__meta">{% if store.is_active %}{% trans "Active" %}{% else %}{% trans "Inactive" %}{% endif %}{% if store.is_new %} · {% trans "New" %}{% endif %}</span>
-        <a class="button button--secondary" href="{% url 'store_edit' store.pk %}">{% trans "Edit" %}</a>
+      <h2>{{ store.name }}</h2>
+      {% if store.address %}<p class="entity-card__meta">{{ store.address }}</p>{% endif %}
+      <div class="entity-card__footer">
+        <span>{% if store.is_active %}{% trans "Active" %}{% else %}{% trans "Inactive" %}{% endif %}{% if store.is_new %} · {% trans "New" %}{% endif %}</span>
+        <span class="card-link">{% trans "Edit" %} <i data-icon="arrow"></i></span>
       </div>
-    </div>
+    </a>
     {% endfor %}
   </div>
   {% else %}
