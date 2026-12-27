@@ -16,8 +16,7 @@ from django.utils.translation import gettext_lazy
 from django.views.decorators.http import require_POST
 from django.views.i18n import set_language as set_language_view
 
-from bot import tg
-
+from . import telegram
 from .forms import (
     BasketForm,
     BasketItemForm,
@@ -862,7 +861,7 @@ def post_problem(post):
         return _("Choose a rubric.")
     if not post.text.strip() and not post.photo:
         return _("Add text or a photo.")
-    length = tg.check_length(post.text, tg.hashtags(post), bool(post.photo))
+    length = telegram.check_length(post.text, telegram.hashtags(post), bool(post.photo))
     if length:
         return _("The post is too long for Telegram: %(length)s.") % {"length": length}
     return None
@@ -877,7 +876,7 @@ def preview_context(post):
     return {
         "post": post,
         "preview_ready": preview_ready,
-        "preview_html": tg.render(post) if preview_ready else "",
+        "preview_html": telegram.render(post) if preview_ready else "",
     }
 
 
@@ -955,7 +954,7 @@ def post_detail(request, pk):
                 messages.error(request, _("Comments cannot be changed for this post."))
                 return redirect(build_post_detail_url(post, tab))
             try:
-                tg.remove_comments(post)
+                telegram.remove_comments(post)
             except Exception as error:
                 messages.error(
                     request, _("Comments were not turned off: %(error)s") % {"error": error}
@@ -996,7 +995,7 @@ def post_detail(request, pk):
                 messages.error(request, problem)
                 return redirect(build_post_detail_url(post, tab))
             try:
-                tg.send_preview_to_operator(post)
+                telegram.send_preview_to_operator(post)
             except Exception as error:
                 messages.error(
                     request, _("Could not send the test: %(error)s") % {"error": error}

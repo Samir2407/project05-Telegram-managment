@@ -1,20 +1,15 @@
-"""Publishes due posts and manages comments: python -m bot.worker"""
+"""Publishes due posts and manages comments: python manage.py runworker"""
 import asyncio
 import logging
-import os
-
-import django
-
-os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
-django.setup()  # must run before anything that imports models
 
 from aiogram import Dispatcher, F
 from aiogram.types import Message
 from django.conf import settings
 from django.utils import timezone
 
-from bot import tg
 from core.models import Post
+
+from . import telegram
 
 log = logging.getLogger(__name__)
 
@@ -40,7 +35,9 @@ async def publish_due(bot, lock):
         # the listener waits for this lock, so it always finds the saved message id
         async with lock:
             try:
-                post.telegram_message_id = await tg.send(bot, settings.TELEGRAM_CHANNEL_ID, post)
+                post.telegram_message_id = await telegram.send(
+                    bot, settings.TELEGRAM_CHANNEL_ID, post
+                )
             except Exception as e:
                 log.exception("Post %s failed", pk)
                 post.status, post.error = Post.Status.FAILED, str(e)
@@ -66,7 +63,7 @@ async def on_channel_copy(message: Message, bot, lock):
     if post.comments_enabled:
         return
     try:
-        await tg.delete_discussion_copy(bot, message.message_id)
+        await telegram.delete_discussion_copy(bot, message.message_id)
     except Exception as e:
         log.exception("Comments of post %s were not removed", post.pk)
         post.error = f"Comments were not removed: {e}"
@@ -87,14 +84,10 @@ async def main():
     lock = asyncio.Lock()
     dispatcher = Dispatcher(lock=lock)
     dispatcher.message.register(on_channel_copy, F.is_automatic_forward)
-    async with tg.make_bot() as bot:
+    async with telegram.make_bot() as bot:
         scheduler = asyncio.create_task(run_scheduler(bot, lock))
         try:
             await dispatcher.start_polling(bot)
         finally:
             scheduler.cancel()
 
-
-if __name__ == "__main__":
-    logging.basicConfig(level=logging.INFO)
-    asyncio.run(main())

@@ -3,8 +3,6 @@ from django.contrib.auth.forms import AuthenticationForm
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
-from bot.tg import check_hashtag
-
 from .models import (
     Basket,
     BasketItem,
@@ -17,6 +15,7 @@ from .models import (
     Rubric,
     Store,
 )
+from .telegram import check_hashtag
 
 
 class BasketForm(forms.ModelForm):
