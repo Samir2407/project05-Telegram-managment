@@ -12,7 +12,7 @@
       <h1>{% trans "Stores" %}</h1>
     </div>
     <span class="spacer"></span>
-    <span class="header-meta">{% blocktrans count counter=stores|length trimmed %}{{ counter }} store{% plural %}{{ counter }} stores{% endblocktrans %}</span>
+    <span class="page-header__meta">{% blocktrans count counter=stores|length trimmed %}{{ counter }} store{% plural %}{{ counter }} stores{% endblocktrans %}</span>
     <a class="button" href="{% url 'store_create' %}"><i data-icon="plus"></i>{% trans "Add store" %}</a>
   </div>
 

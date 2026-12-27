@@ -15,12 +15,12 @@
     <span class="badge badge--{{ post.status }}">{{ post.get_status_display }}</span>
   </div>
 
-  <form class="post-workspace" id="post-form" method="post" enctype="multipart/form-data"
+  <form class="post-view__workspace" id="post-form" method="post" enctype="multipart/form-data"
         data-autosave="{{ editable|yesno:'true,false' }}" data-tab="{{ active_tab }}"
         data-saving="{% trans "Saving…" %}" data-saved="{% trans "Saved" %}" data-not-saved="{% trans "Not saved" %}">
     {% csrf_token %}
 
-    <div class="card post-editor">
+    <div class="card post-view__editor">
       <div class="card-header">
         {% if editable %}
         <div class="segmented-control" aria-label="{% trans "Edit or preview" %}">
@@ -35,29 +35,29 @@
       </div>
 
       {% if editable %}
-      <div class="post-pane post-pane--compose{% if active_tab == 'text' %} is-active{% endif %}">
-        <label class="post-text-label" for="{{ form.text.id_for_label }}">{% trans "Text" %}</label>
+      <div class="post-view__pane post-view__pane--compose{% if active_tab == 'text' %} is-active{% endif %}">
+        <label class="post-view__text-label" for="{{ form.text.id_for_label }}">{% trans "Text" %}</label>
         {{ form.text }}
         {{ form.text.errors }}
       </div>
       {% endif %}
 
-      <div class="post-pane post-pane--preview{% if active_tab == 'preview' or not editable %} is-active{% endif %}">
+      <div class="post-view__pane post-view__pane--preview{% if active_tab == 'preview' or not editable %} is-active{% endif %}">
         {% include "core/_post_preview.html" %}
       </div>
     </div>
 
-    <div class="card post-settings">
+    <div class="card post-view__settings">
       <div class="card-header">
         <h3>{% trans "Settings" %}</h3>
       </div>
 
       {% if editable %}
-      <div class="post-settings__body">
+      <div class="post-view__settings-body">
         {% if post.status == 'failed' and post.error %}
-        <div class="post-error">{{ post.error }}</div>
+        <div class="post-view__error">{{ post.error }}</div>
         {% endif %}
-        <div class="post-fields form-card">
+        <div class="post-view__fields form-card">
           {{ form.non_field_errors }}
           <div>
             <label for="{{ form.rubric.id_for_label }}">{% trans "Rubric" %}</label>
@@ -70,7 +70,7 @@
             {{ form.language.errors }}
           </div>
           <div>
-            <span class="post-label">{% trans "Cities" %} <small>{% trans "hashtags are added automatically" %}</small></span>
+            <span class="post-view__label">{% trans "Cities" %} <small>{% trans "hashtags are added automatically" %}</small></span>
             {{ form.cities }}
             {{ form.cities.errors }}
           </div>
@@ -80,12 +80,12 @@
             {{ form.extra_hashtags.errors }}
           </div>
           <div>
-            <span class="post-label">{% trans "Stores" %}</span>
+            <span class="post-view__label">{% trans "Stores" %}</span>
             {{ form.stores }}
             {{ form.stores.errors }}
           </div>
           <div>
-            <span class="post-label">{% trans "Products" %}</span>
+            <span class="post-view__label">{% trans "Products" %}</span>
             {{ form.products }}
             {{ form.products.errors }}
           </div>
@@ -98,7 +98,7 @@
             <label>{{ form.comments_enabled }} {{ form.comments_enabled.label }}</label>
             {{ form.comments_enabled.errors }}
           </div>
-          <div class="post-schedule">
+          <div class="post-view__schedule">
             <label for="{{ schedule_form.scheduled_at.id_for_label }}">{{ schedule_form.scheduled_at.label }}</label>
             {{ schedule_form.scheduled_at }}
             {{ schedule_form.scheduled_at.errors }}
@@ -106,15 +106,15 @@
           </div>
         </div>
       </div>
-      <div class="post-actions">
-        <div class="post-actions__row">
+      <div class="post-view__actions">
+        <div class="post-view__actions-row">
           <button class="button button--secondary" type="submit" name="action" value="send_test">{% trans "Send test to me" %}</button>
           <span class="spacer"></span>
           <button class="button button--secondary" type="submit" name="action" value="send_now">{% trans "Send now" %}</button>
           <button class="button" type="submit" name="action" value="schedule">{% trans "Schedule" %}</button>
         </div>
         {% if post.status == 'draft' or post.status == 'scheduled' %}
-        <div class="post-actions__row">
+        <div class="post-view__actions-row">
           {% if post.status == 'draft' %}
           <button class="text-link" type="submit" name="action" value="delete_draft">{% trans "Delete draft" %}</button>
           {% elif post.status == 'scheduled' %}
@@ -124,11 +124,11 @@
         {% endif %}
       </div>
       {% else %}
-      <div class="post-settings__body">
+      <div class="post-view__settings-body">
         {% if post.status == 'publishing' %}
-        <div class="post-note">{% trans "Publishing to Telegram…" %}</div>
+        <div class="post-view__note">{% trans "Publishing to Telegram…" %}</div>
         {% endif %}
-        <dl class="post-summary">
+        <dl class="post-view__summary">
           <dt>{% trans "Rubric" %}</dt>
           <dd>{% if post.rubric %}{{ post.get_rubric_display }}{% else %}—{% endif %}</dd>
           <dt>{% trans "Language" %}</dt>
@@ -153,7 +153,7 @@
         </dl>
       </div>
       {% if post.status == 'published' %}
-      <div class="post-actions">
+      <div class="post-view__actions">
         {% if post.comments_enabled %}
         <button class="button button--secondary" type="submit" name="action" value="comments_off">{% trans "Turn off comments" %}</button>
         {% else %}

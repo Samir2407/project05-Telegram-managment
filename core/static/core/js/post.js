@@ -6,7 +6,7 @@
   const savingText = form.dataset.saving;
   const savedText = form.dataset.saved;
   const notSavedText = form.dataset.notSaved;
-  const previewPane = form.querySelector('.post-pane--preview');
+  const previewPane = form.querySelector('.post-view__pane--preview');
   const previewTab = form.dataset.tab === 'preview';
   // The submit buttons are named "action", so form.action is not a URL.
   const saveUrl = form.getAttribute('action') || location.href;

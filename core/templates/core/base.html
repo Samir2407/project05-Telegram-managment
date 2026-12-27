@@ -26,7 +26,7 @@
       <i data-icon="grid"></i>{% trans "Dashboard" %}
     </a>
     <a class="nav-item{% if url_name == 'product_list' or url_name == 'product_detail' or url_name == 'product_create' or url_name == 'product_edit' or url_name == 'listing_create' or url_name == 'listing_edit' or url_name == 'price_create' or url_name == 'promo_create' %} is-active{% endif %}" data-section="products" href="{% url 'product_list' %}">
-      <i data-icon="box"></i>{% trans "Products" %}{% if product_count %}<b class="nav-badge">{{ product_count }}</b>{% endif %}
+      <i data-icon="box"></i>{% trans "Products" %}{% if product_count %}<b class="nav-item__badge">{{ product_count }}</b>{% endif %}
     </a>
     <a class="nav-item{% if url_name == 'post_list' or url_name == 'post_detail' or url_name == 'post_create' %} is-active{% endif %}" data-section="posts" href="{% url 'post_list' %}"><i data-icon="send"></i>{% trans "Posts" %}</a>
     <a class="nav-item{% if url_name == 'store_list' or url_name == 'store_create' or url_name == 'store_edit' %} is-active{% endif %}" data-section="stores" href="{% url 'store_list' %}"><i data-icon="store"></i>{% trans "Stores" %}</a>
@@ -40,7 +40,7 @@
 
     <a class="nav-item{% if url_name == 'settings' %} is-active{% endif %}" data-section="settings" href="{% url 'settings' %}"><i data-icon="gear"></i>{% trans "Settings" %}</a>
 
-    <form class="sidebar-logout" method="post" action="{% url 'logout' %}">
+    <form class="sidebar__logout" method="post" action="{% url 'logout' %}">
       {% csrf_token %}
       <button class="nav-item" type="submit">{% trans "Log out" %}</button>
     </form>

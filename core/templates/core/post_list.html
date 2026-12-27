@@ -4,7 +4,7 @@
 {% block title %}{% trans "Posts" %} · Valley Deals{% endblock %}
 
 {% block content %}
-<section class="view is-active post-list-view" id="post-list">
+<section class="view is-active post-list-view" id="post-list-view__list">
   <div class="page-header">
     <div class="product-icon product-icon--post"><i data-icon="send"></i></div>
     <div>
@@ -12,7 +12,7 @@
       <h1>{% trans "Posts" %}</h1>
     </div>
     <span class="spacer"></span>
-    <span class="header-meta">{% blocktrans count counter=posts|length trimmed %}{{ counter }} post{% plural %}{{ counter }} posts{% endblocktrans %}</span>
+    <span class="page-header__meta">{% blocktrans count counter=posts|length trimmed %}{{ counter }} post{% plural %}{{ counter }} posts{% endblocktrans %}</span>
     <form method="post" action="{% url 'post_create' %}">
       {% csrf_token %}
       <button class="button" type="submit"><i data-icon="plus"></i>{% trans "New post" %}</button>
@@ -27,7 +27,7 @@
   </div>
 
   {% if posts %}
-  <div class="post-list">
+  <div class="post-list-view__list">
     {% for post in posts %}
     <a class="card post-card" href="{% url 'post_detail' post.pk %}">
       <div class="post-card__top">
@@ -49,7 +49,7 @@
       {% endif %}
       <div class="post-card__footer">
         <span>{% blocktrans count counter=post.city_count trimmed %}{{ counter }} city{% plural %}{{ counter }} cities{% endblocktrans %}</span>
-        <span class="product-card__link">{% trans "Open" %} <i data-icon="arrow"></i></span>
+        <span class="card-link">{% trans "Open" %} <i data-icon="arrow"></i></span>
       </div>
     </a>
     {% endfor %}

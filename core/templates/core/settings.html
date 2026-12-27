@@ -4,7 +4,7 @@
 {% block title %}{% trans "Settings" %} · Valley Deals{% endblock %}
 
 {% block content %}
-<section class="view is-active page-view" id="settings">
+<section class="view is-active page-view settings-page" id="settings">
   <div class="page-header">
     <div class="product-icon"><i data-icon="gear"></i></div>
     <div>
@@ -13,8 +13,8 @@
     </div>
   </div>
 
-  <div class="settings-grid">
-    <div class="card settings-card">
+  <div class="settings-page__grid">
+    <div class="card settings-page__card">
       <div class="card-header">
         <h3>{% trans "Cities" %}</h3>
         <small class="card-meta">{{ cities|length }}</small>
@@ -34,7 +34,7 @@
       </form>
     </div>
 
-    <div class="card settings-card">
+    <div class="card settings-page__card">
       <div class="card-header">
         <h3>{% trans "Categories" %}</h3>
         <small class="card-meta">{{ categories|length }}</small>
@@ -53,7 +53,7 @@
       </form>
     </div>
 
-    <div class="card settings-card">
+    <div class="card settings-page__card">
       <div class="card-header">
         <h3>{% trans "Brands" %}</h3>
         <small class="card-meta">{{ brands|length }}</small>

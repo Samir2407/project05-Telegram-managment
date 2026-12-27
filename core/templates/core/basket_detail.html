@@ -15,7 +15,7 @@
     <a class="button button--secondary" href="{% url 'basket_edit' basket.pk %}{% querystring %}">{% trans "Edit basket" %}</a>
   </div>
 
-  <div class="card product-prices">
+  <div class="card product-view__prices">
     <div class="card-header">
       <div class="segmented-control" aria-label="{% trans "Basket view" %}">
         <a class="{% if not editing_items %}is-active{% endif %}" href="{% url 'basket_detail' basket.pk %}{% querystring tab=None %}">{% trans "Current totals" %}</a>
@@ -82,18 +82,18 @@
     {% endif %}
   </div>
 
-  <div class="card metric-card product-metric product-metric--average">
+  <div class="card metric-card product-view__metric product-view__metric--average">
     <span class="metric-label">{% trans "Average" %}</span>
     <div class="metric-value">{% if average_display %}{{ average_display }}{% else %}—{% endif %}</div>
     <span class="metric-label">{% blocktrans count counter=available_count trimmed %}UZS across {{ counter }} store{% plural %}UZS across {{ counter }} stores{% endblocktrans %}</span>
   </div>
-  <div class="card metric-card product-metric product-metric--availability">
+  <div class="card metric-card product-view__metric product-view__metric--availability">
     <span class="metric-label">{% trans "Availability" %}</span>
     <div class="metric-value">{{ available_count }} / {{ total_count }}</div>
     <span class="metric-label">{% blocktrans count counter=available_count %}store stocks the full basket{% plural %}stores stock the full basket{% endblocktrans %}</span>
   </div>
 
-  <div class="card product-history">
+  <div class="card product-view__history">
     <div class="card-header">
       <h3>{% trans "Current prices" %}<small>{% if selected_store_name %}{{ selected_store_name }} · {% endif %}{% trans "UZS per item" %}</small></h3>
     </div>

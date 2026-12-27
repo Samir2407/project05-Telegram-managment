@@ -18,7 +18,7 @@
     </button>
   </div>
 
-  <div class="card product-prices">
+  <div class="card product-view__prices">
     <div class="card-header">
       <h3>{% trans "Current prices" %}</h3>
       <div class="card-header__aside">
@@ -66,18 +66,18 @@
     </div>
   </div>
 
-  <div class="card metric-card product-metric product-metric--average">
+  <div class="card metric-card product-view__metric product-view__metric--average">
     <span class="metric-label">{% trans "Average" %}</span>
     <div class="metric-value">{% if average_display %}{{ average_display }}{% else %}—{% endif %}</div>
     <span class="metric-label">{% blocktrans count counter=available_count trimmed %}UZS across {{ counter }} store{% plural %}UZS across {{ counter }} stores{% endblocktrans %}</span>
   </div>
-  <div class="card metric-card product-metric product-metric--availability">
+  <div class="card metric-card product-view__metric product-view__metric--availability">
     <span class="metric-label">{% trans "Availability" %}</span>
     <div class="metric-value">{{ available_count }} / {{ total_count }}</div>
     <span class="metric-label">{% blocktrans count counter=available_count %}store stocks it{% plural %}stores stock it{% endblocktrans %}</span>
   </div>
 
-  <div class="card product-history">
+  <div class="card product-view__history">
     <div class="card-header">
       <h3>{% trans "Price history" %}<small>{% if selected_store_name %}{{ selected_store_name }} · {% endif %}{% blocktrans with size=product.size|floatformat:"-3" unit=product.get_unit_display %}UZS per {{ size }} {{ unit }}{% endblocktrans %}</small></h3>
       <div class="segmented-control" aria-label="{% trans "Price history range" %}">

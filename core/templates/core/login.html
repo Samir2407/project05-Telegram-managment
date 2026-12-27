@@ -13,10 +13,10 @@
 </head>
 <body>
 <main class="login-page">
-  <form class="card form-card login-card" method="post">
+  <form class="card form-card login-page__card" method="post">
     {% csrf_token %}
     <div>
-      <p class="login-brand">Valley Deals</p>
+      <p class="login-page__brand">Valley Deals</p>
       <h1>{% trans "Sign in" %}</h1>
     </div>
     {{ form.as_div }}
@@ -25,7 +25,7 @@
       <button class="button" type="submit">{% trans "Sign in" %}</button>
     </div>
   </form>
-  <div class="login-language">
+  <div class="login-page__language">
     {% include "core/_language_switch.html" %}
   </div>
 </main>
