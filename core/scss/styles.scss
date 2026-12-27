@@ -12,15 +12,6 @@
 
 $rubric-names: promotions, prices, basket, review, life-hack, news;
 
-$chart-legend-colors: (
-  1: green,
-  2: blue,
-  3: yellow,
-  4: orange,
-  5: violet,
-  6: pink,
-);
-
 $badge-colors: (
   promotion: yellow,
   scheduled: orange,
@@ -83,7 +74,7 @@ $status-colors: (
   --color-telegram-muted: #6d8499;
   --color-telegram-glow: #1c3a5a55;
 
-  /* Rubric identity: the single hue map shared by the classes and the donut. */
+  /* Rubric identity: each rubric class binds its hue to --entity-color. */
   --color-rubric-promotions: var(--color-yellow);
   --color-rubric-prices: var(--color-blue);
   --color-rubric-basket: var(--color-green);
@@ -553,8 +544,7 @@ svg {
   position: relative;
 }
 
-.bar-chart canvas,
-.donut-chart canvas {
+.bar-chart canvas {
   display: block;
 }
 
@@ -700,134 +690,8 @@ svg {
   min-height: 0;
   position: relative;
 
-  & svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    stroke-width: 3;
-  }
-
-  & text {
-    fill: var(--color-text-muted);
-    font: var(--font-weight-medium) 11.5px Manrope;
-    stroke: none;
-  }
-
-  &__grid {
-    stroke: var(--color-border);
-    stroke-dasharray: 2 6;
-    stroke-width: 1;
-  }
-
-  &__area-top {
-    stop-color: var(--color-green);
-    stop-opacity: .28;
-  }
-
-  &__area-bottom {
-    stop-color: var(--color-green);
-    stop-opacity: 0;
-  }
-
-  &__series {
-    fill: none;
-    stroke-linecap: round;
-  }
-
-  &__series.is-drawing {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    animation: draw-line 1.1s ease forwards;
-  }
-
-  &__guide {
-    stroke: var(--color-text-muted);
-    stroke-dasharray: 3 4;
-  }
-
-  &__point {
-    stroke: var(--color-surface);
-    stroke-width: 3;
-  }
-
-  &__tooltip {
-    position: absolute;
-    pointer-events: none;
-    background: var(--color-white);
-    color: var(--color-ink);
-    border-radius: var(--radius-md);
-    padding: var(--space-5) var(--space-6);
-    font-weight: var(--font-weight-bold);
-    font-size: 12.5px;
-    opacity: 0;
-    transition: opacity var(--duration-fast);
-    min-width: 140px;
-    box-shadow: 0 10px 30px var(--color-shadow);
-  }
-
-  &__tooltip div {
-    display: flex;
-    justify-content: space-between;
-    gap: var(--space-7);
-    font-weight: var(--font-weight-semibold);
-  }
-
-  &__tooltip i {
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    border-radius: var(--radius-circle);
-    margin-right: var(--space-3);
-    background: var(--entity-color);
-  }
-
   & canvas {
     display: block;
-  }
-}
-
-@keyframes draw-line {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-.chart-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-4);
-
-  & button {
-    display: flex;
-    align-items: center;
-    gap: var(--space-4);
-    padding: var(--space-3) var(--space-6);
-    border-radius: var(--radius-pill);
-    border: 1px solid var(--color-border);
-    color: var(--color-text-muted);
-    font-weight: var(--font-weight-semibold);
-    font-size: 12.5px;
-    white-space: nowrap;
-    transition: var(--duration-base);
-  }
-
-  & i {
-    width: 9px;
-    height: 9px;
-    border-radius: var(--radius-circle);
-    background: var(--entity-color);
-  }
-
-  & .is-active {
-    color: var(--color-text);
-    border-color: var(--entity-color);
-  }
-
-  @each $index, $color in $chart-legend-colors {
-    & button:nth-child(#{$index}) {
-      --entity-color: var(--color-#{$color});
-    }
   }
 }
 
@@ -1042,12 +906,6 @@ textarea {
   * {
     animation: none !important;
     transition: none !important;
-  }
-
-  /* The draw-in animation is what reveals the lines; show them outright. */
-  .line-chart__series.is-drawing {
-    stroke-dasharray: none;
-    stroke-dashoffset: 0;
   }
 }
 

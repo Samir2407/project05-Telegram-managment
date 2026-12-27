@@ -99,59 +99,6 @@
   }
 }
 
-.donut-layout {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  align-items: center;
-  gap: var(--space-10);
-}
-
-.donut-chart {
-  width: clamp(150px, 46%, 200px);
-  aspect-ratio: 1;
-  flex: none;
-  position: relative;
-}
-
-.donut-legend {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-
-  &__item {
-    display: flex;
-    align-items: center;
-    gap: var(--space-5);
-    min-width: 0;
-    color: var(--color-text-muted);
-  }
-
-  &__dot {
-    width: 10px;
-    height: 10px;
-    border-radius: var(--radius-circle);
-    flex: none;
-    background: var(--entity-color);
-  }
-
-  &__label {
-    flex: 1;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  &__value {
-    flex: none;
-    margin-left: auto;
-    color: var(--color-text);
-  }
-}
-
 .post-row {
   display: grid;
   grid-template-columns: 96px minmax(0, 1fr) auto;

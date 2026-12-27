@@ -1,8 +1,8 @@
 /*
  * Thin Chart.js wrappers.
  *
- * Every factory takes plain labels/values and owns only presentation. The
- * Dashboard screens decide which data to feed in.
+ * Factories take plain labels/values and own only presentation. The
+ * screens decide which data to feed in.
  */
 (() => {
 const Chart = window.Chart;
@@ -13,16 +13,6 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matc
 const animation = reducedMotion ? false : { duration: 600, easing: 'easeOutQuart' };
 
 const token = (name) => rootStyle.getPropertyValue(name).trim();
-
-function resolveColor(value) {
-  let resolved = String(value).trim();
-  for (let depth = 0; depth < 4; depth += 1) {
-    const match = /^var\(\s*(--[\w-]+)\s*\)$/.exec(resolved);
-    if (!match) break;
-    resolved = rootStyle.getPropertyValue(match[1]).trim();
-  }
-  return resolved;
-}
 
 function withOpacity(hex, alpha) {
   const raw = hex.replace('#', '');
@@ -119,44 +109,5 @@ function createBarChart(canvas, { labels, values, unit = 'entries', highlightLas
   };
 }
 
-function createDoughnutChart(canvas, { labels, values, colors, unit = 'posts' }) {
-  if (!Chart) throw new Error('Chart.js is not loaded');
-
-  return new Chart(canvas, {
-    type: 'doughnut',
-    data: {
-      labels,
-      datasets: [
-        {
-          data: values,
-          backgroundColor: colors.map(resolveColor),
-          borderWidth: 0,
-          hoverOffset: 4,
-        },
-      ],
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      cutout: '58%',
-      animation,
-      plugins: {
-        legend: { display: false },
-        tooltip: {
-          ...tooltipStyles,
-          callbacks: {
-            label: (context) => {
-              const total = context.dataset.data.reduce((sum, value) => sum + value, 0);
-              const value = context.parsed;
-              const percent = total ? Math.round((value / total) * 100) : 0;
-              return `${context.label}: ${value.toLocaleString(locale)} ${unit} (${percent}%)`;
-            },
-          },
-        },
-      },
-    },
-  });
-}
-
-window.ValleyCharts = { createBarChart, createDoughnutChart, resolveColor };
+window.ValleyCharts = { createBarChart };
 })();
