@@ -49,13 +49,6 @@
   --color-telegram-link: #6ab3f3;
   --color-telegram-muted: #6d8499;
   --color-telegram-glow: #1c3a5a55;
-  /* Rubric identity: each rubric class binds its hue to --entity-color. */
-  --color-rubric-promotions: var(--color-yellow);
-  --color-rubric-prices: var(--color-blue);
-  --color-rubric-basket: var(--color-green);
-  --color-rubric-review: var(--color-orange);
-  --color-rubric-life-hack: var(--color-violet);
-  --color-rubric-news: var(--color-pink);
   --chart-area-fill: rgba(126, 230, 166, 0.13);
   /* Radii */
   --radius-xs: 6px;
@@ -279,42 +272,6 @@ svg {
   color: var(--color-text);
 }
 
-.icon-button {
-  width: 42px;
-  height: 42px;
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  display: grid;
-  place-items: center;
-  position: relative;
-  color: var(--color-text-muted);
-}
-.icon-button--small {
-  width: 34px;
-  height: 34px;
-  border-radius: var(--radius-md);
-}
-.icon-button--notification::after {
-  content: "";
-  position: absolute;
-  top: 10px;
-  right: 11px;
-  width: 8px;
-  height: 8px;
-  border-radius: var(--radius-circle);
-  background: var(--color-red);
-  border: 2px solid var(--color-surface);
-}
-.icon-button:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-.icon-button:disabled:hover {
-  transform: none;
-  filter: none;
-}
-
 .date-chip {
   padding: var(--space-6) var(--space-8);
   border-radius: var(--radius-lg);
@@ -486,32 +443,8 @@ svg {
   grid-column: span 8;
 }
 
-/* Entity identity: each rubric/status binds its hue to --entity-color once.
+/* Entity identity: each status binds its hue to --entity-color once.
    Components consume --entity-color and never name a color themselves. */
-.rubric-promotions {
-  --entity-color: var(--color-rubric-promotions);
-}
-
-.rubric-prices {
-  --entity-color: var(--color-rubric-prices);
-}
-
-.rubric-basket {
-  --entity-color: var(--color-rubric-basket);
-}
-
-.rubric-review {
-  --entity-color: var(--color-rubric-review);
-}
-
-.rubric-life-hack {
-  --entity-color: var(--color-rubric-life-hack);
-}
-
-.rubric-news {
-  --entity-color: var(--color-rubric-news);
-}
-
 /* --------------------------------------------------------------------------
    6. Shared charts & lists
    -------------------------------------------------------------------------- */
@@ -1278,11 +1211,6 @@ button.text-link {
 
 .stat-card--highlight .metric-label {
   color: var(--color-text-on-light-muted);
-}
-
-.stat-card--highlight .stat-card__link {
-  background: var(--color-blue);
-  color: var(--color-white);
 }
 
 .stat-card--highlight .metric-delta.is-positive {

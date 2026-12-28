@@ -51,12 +51,10 @@
     <header class="topbar">
       <span class="date-chip">{{ today_label }}</span>
       <span class="spacer"></span>
-      <button class="icon-button icon-button--notification" type="button" aria-label="{% trans "Notifications" %}" title="{% trans "Notifications are not built yet" %}" disabled>
-        <i data-icon="bell"></i>
-      </button>
-      <button class="button" type="button" disabled title="{% trans "Posts are not built yet" %}">
-        <i data-icon="plus"></i>{% trans "New post" %}
-      </button>
+      <form method="post" action="{% url 'post_create' %}">
+        {% csrf_token %}
+        <button class="button" type="submit"><i data-icon="plus"></i>{% trans "New post" %}</button>
+      </form>
       <div class="avatar">V</div>
     </header>
     {% endif %}

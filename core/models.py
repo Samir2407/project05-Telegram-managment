@@ -287,6 +287,18 @@ class Rubric(models.TextChoices):
     TIP = "maslahat", _("Life hacks")
     NEWS = "yangilik", _("News")
 
+    @property
+    def color_token(self):
+        """The palette token that identifies this rubric in charts and buttons."""
+        return {
+            self.PROMO: "--color-yellow",
+            self.PRICE: "--color-blue",
+            self.COMPARE: "--color-green",
+            self.REVIEW: "--color-orange",
+            self.TIP: "--color-violet",
+            self.NEWS: "--color-pink",
+        }[self]
+
 
 class Language(models.TextChoices):
     UZ = "uz", _("Uzbek")

@@ -10,8 +10,6 @@
 @use "sass:map";
 @use "sass:meta";
 
-$rubric-names: promotions, prices, basket, review, life-hack, news;
-
 $badge-colors: (
   promotion: yellow,
   scheduled: orange,
@@ -73,14 +71,6 @@ $status-colors: (
   --color-telegram-link: #6ab3f3;
   --color-telegram-muted: #6d8499;
   --color-telegram-glow: #1c3a5a55;
-
-  /* Rubric identity: each rubric class binds its hue to --entity-color. */
-  --color-rubric-promotions: var(--color-yellow);
-  --color-rubric-prices: var(--color-blue);
-  --color-rubric-basket: var(--color-green);
-  --color-rubric-review: var(--color-orange);
-  --color-rubric-life-hack: var(--color-violet);
-  --color-rubric-news: var(--color-pink);
 
   --chart-area-fill: rgba(126, 230, 166, 0.13);
 
@@ -319,46 +309,6 @@ svg {
   }
 }
 
-.icon-button {
-  width: 42px;
-  height: 42px;
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  display: grid;
-  place-items: center;
-  position: relative;
-  color: var(--color-text-muted);
-
-  &--small {
-    width: 34px;
-    height: 34px;
-    border-radius: var(--radius-md);
-  }
-
-  &--notification::after {
-    content: "";
-    position: absolute;
-    top: 10px;
-    right: 11px;
-    width: 8px;
-    height: 8px;
-    border-radius: var(--radius-circle);
-    background: var(--color-red);
-    border: 2px solid var(--color-surface);
-  }
-
-  &:disabled {
-    opacity: .4;
-    cursor: not-allowed;
-  }
-
-  &:disabled:hover {
-    transform: none;
-    filter: none;
-  }
-}
-
 .date-chip {
   padding: var(--space-6) var(--space-8);
   border-radius: var(--radius-lg);
@@ -518,13 +468,8 @@ svg {
   grid-column: span 8;
 }
 
-/* Entity identity: each rubric/status binds its hue to --entity-color once.
+/* Entity identity: each status binds its hue to --entity-color once.
    Components consume --entity-color and never name a color themselves. */
-@each $name in $rubric-names {
-  .rubric-#{$name} {
-    --entity-color: var(--color-rubric-#{$name});
-  }
-}
 
 /* --------------------------------------------------------------------------
    6. Shared charts & lists

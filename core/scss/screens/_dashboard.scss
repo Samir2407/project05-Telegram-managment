@@ -60,11 +60,6 @@
     color: var(--color-text-on-light-muted);
   }
 
-  &--highlight .stat-card__link {
-    background: var(--color-blue);
-    color: var(--color-white);
-  }
-
   &--highlight .metric-delta.is-positive {
     background: var(--color-green-soft-strong);
     color: var(--color-green-dark);

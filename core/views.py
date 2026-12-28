@@ -6,14 +6,14 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_not_required
 from django.db.models import Count, F, ProtectedError, Q
 from django.db.models.functions import TruncDate
-from django.http import HttpResponse
+from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.formats import date_format
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
-from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_GET, require_POST
 from django.views.i18n import set_language as set_language_view
 
 from . import telegram
@@ -44,6 +44,7 @@ from .models import (
     Price,
     Product,
     Promo,
+    Rubric,
     Store,
 )
 from .services import get_active_promos, get_latest_prices, resolve_current_price
@@ -104,6 +105,32 @@ def dashboard(request):
         )
 
     product_count = Product.objects.count()
+
+    rubric_counts = {
+        row["rubric"]: row["total"]
+        for row in Post.objects.filter(
+            status=Post.Status.PUBLISHED,
+            published_at__gte=now - timedelta(days=30),
+        )
+        .exclude(rubric="")
+        .values("rubric")
+        .annotate(total=Count("id"))
+    }
+    rubric_chart = {"labels": [], "values": [], "colors": [], "unit": _("posts")}
+    for rubric in Rubric:
+        total = rubric_counts.get(rubric.value, 0)
+        if total:
+            rubric_chart["labels"].append(str(rubric.label))
+            rubric_chart["values"].append(total)
+            rubric_chart["colors"].append(rubric.color_token)
+
+    up_next = [
+        *Post.objects.filter(status=Post.Status.FAILED).order_by("-scheduled_at", "-pk"),
+        *Post.objects.filter(
+            status=Post.Status.SCHEDULED, scheduled_at__gt=now
+        ).order_by("scheduled_at", "pk"),
+    ]
+
     return render(
         request,
         "core/dashboard.html",
@@ -116,6 +143,8 @@ def dashboard(request):
             "category_count": Product.objects.values("category_id").distinct().count(),
             "promo_count": promo_stats["total"],
             "ending_soon": promo_stats["ending_soon"],
+            "rubric_colors": {rubric.value: rubric.color_token for rubric in Rubric},
+            "up_next": up_next,
             "chart_data": {
                 "initialPeriod": "week",
                 "unit": _("entries"),
@@ -123,9 +152,15 @@ def dashboard(request):
                     "week": week,
                     "month": {"labels": month_labels, "values": month_values},
                 },
+                "rubrics": rubric_chart,
             },
         },
     )
+
+
+@require_GET
+def channel_audience(request):
+    return JsonResponse({"count": telegram.get_subscriber_count()})
 
 
 def product_list(request):

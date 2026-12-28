@@ -109,5 +109,68 @@ function createBarChart(canvas, { labels, values, unit = 'entries', highlightLas
   };
 }
 
-window.ValleyCharts = { createBarChart };
+function createPieChart(canvas, { labels, values, colors, unit = 'entries' }) {
+  if (!Chart) throw new Error('Chart.js is not loaded');
+
+  const text = token('--color-text');
+  const surface = token('--color-surface');
+  const palette = colors.map((color) => (color.startsWith('--') ? token(color) : color));
+
+  const chart = new Chart(canvas, {
+    type: 'pie',
+    data: {
+      labels,
+      datasets: [
+        {
+          data: values,
+          backgroundColor: palette,
+          borderColor: surface,
+          borderWidth: 2,
+          hoverOffset: 6,
+        },
+      ],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation,
+      plugins: {
+        legend: {
+          position: 'right',
+          labels: {
+            color: text,
+            usePointStyle: true,
+            pointStyle: 'circle',
+            boxWidth: 8,
+            boxHeight: 8,
+            padding: 14,
+            font: { weight: '600' },
+            generateLabels(chart) {
+              const dataset = chart.data.datasets[0];
+              return chart.data.labels.map((label, index) => ({
+                text: `${label}  ${dataset.data[index].toLocaleString(locale)}`,
+                fillStyle: dataset.backgroundColor[index],
+                strokeStyle: dataset.backgroundColor[index],
+                pointStyle: 'circle',
+                hidden: !chart.getDataVisibility(index),
+                fontColor: text,
+                index,
+              }));
+            },
+          },
+        },
+        tooltip: {
+          ...tooltipStyles,
+          callbacks: {
+            label: (context) => `${context.parsed.toLocaleString(locale)} ${unit}`,
+          },
+        },
+      },
+    },
+  });
+
+  return { chart };
+}
+
+window.ValleyCharts = { createBarChart, createPieChart };
 })();

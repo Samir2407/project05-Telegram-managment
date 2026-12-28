@@ -4,12 +4,14 @@ import logging
 
 from aiogram import Dispatcher, F
 from aiogram.types import Message
+from asgiref.sync import sync_to_async
 from django.conf import settings
 from django.utils import timezone
 
 from core.models import Post
 
 from . import telegram
+from .services import fail_missed_scheduled
 
 log = logging.getLogger(__name__)
 
@@ -81,6 +83,7 @@ async def run_scheduler(bot, lock):
 
 async def main():
     await fail_interrupted()
+    await sync_to_async(fail_missed_scheduled)()
     lock = asyncio.Lock()
     dispatcher = Dispatcher(lock=lock)
     dispatcher.message.register(on_channel_copy, F.is_automatic_forward)

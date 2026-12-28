@@ -1,7 +1,18 @@
 from django.db.models import F, Q
 from django.utils import timezone
 
-from .models import Price, Promo
+from .models import Post, Price, Promo
+
+
+def fail_missed_scheduled():
+    """Fail scheduled posts whose time passed before the worker published them."""
+    return Post.objects.filter(
+        status=Post.Status.SCHEDULED,
+        scheduled_at__lte=timezone.now(),
+    ).update(
+        status=Post.Status.FAILED,
+        error="Missed the scheduled time.",
+    )
 
 
 def get_latest_prices(product_ids):

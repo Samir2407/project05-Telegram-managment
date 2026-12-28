@@ -8,9 +8,8 @@
   <div class="dashboard__stat-cards">
     <div class="card stat-card stat-card--highlight">
       <span class="metric-label">{% trans "Channel audience" %}</span>
-      <div class="metric-value">—</div>
-      <span class="metric-label">{% trans "Telegram audience not connected yet" %}</span>
-      <span class="stat-card__link"><i data-icon="arrow"></i></span>
+      <div class="metric-value" data-channel-audience data-url="{% url 'channel_audience' %}">—</div>
+      <span class="metric-label" data-channel-audience-label data-success-label="{% trans "subscribers" %}">{% trans "Telegram audience not connected yet" %}</span>
     </div>
     <a class="card stat-card stat-card--link" href="{% url 'product_list' %}">
       <span class="metric-label">{% trans "Products" %}</span>
@@ -48,40 +47,60 @@
     <div class="card-header">
       <h3>{% trans "Posts by rubric" %}<small>{% trans "last 30 days" %}</small></h3>
     </div>
-    <div class="empty-note">
-      <b>{% trans "No posts yet" %}</b>
-      <span>{% trans "Rubric breakdown will appear here when the Posts module exists." %}</span>
+    {% if chart_data.rubrics.values %}
+    <div class="bar-chart">
+      <canvas id="rubric-chart" role="img" aria-label="{% trans "Posts by rubric" %}"></canvas>
     </div>
+    {% else %}
+    <div class="empty-note">
+      <b>{% trans "No published posts" %}</b>
+      <span>{% trans "Published posts from the last 30 days will appear here." %}</span>
+    </div>
+    {% endif %}
   </div>
 
   <div class="card span-7">
     <div class="card-header">
       <h3>{% trans "Up next" %}<small>{% trans "needs attention first" %}</small></h3>
-      <button class="button button--secondary" type="button" disabled title="{% trans "Posts are not built yet" %}">{% trans "Open posts" %}</button>
+      <a class="button button--secondary" href="{% url 'post_list' %}">{% trans "Open posts" %}</a>
     </div>
     <div class="card-list">
+      {% for post in up_next %}
+      <a class="post-row status-{{ post.status }}" href="{% url 'post_detail' post.pk %}">
+        <span class="post-row__date">
+          {% if post.scheduled_at %}
+          <b>{{ post.scheduled_at|date:"j M" }}</b><small>{{ post.scheduled_at|date:"H:i" }}</small>
+          {% else %}
+          <b>—</b>
+          {% endif %}
+        </span>
+        <span class="post-row__title">{% if post.text %}{{ post.text|striptags|truncatechars:90 }}{% else %}{% trans "No text yet" %}{% endif %}</span>
+        <span class="post-row__status-label"><span class="post-row__status-dot"></span>{{ post.get_status_display }}</span>
+      </a>
+      {% empty %}
       <div class="empty-note">
         <i data-icon="send"></i>
         <b>{% trans "No upcoming posts" %}</b>
-        <span>{% trans "Scheduled posts will appear here when the Posts module exists." %}</span>
+        <span>{% trans "Failed and scheduled posts will appear here." %}</span>
       </div>
+      {% endfor %}
     </div>
   </div>
 
   <div class="dashboard__quick-actions">
-    <button class="quick-action rubric-promotions" type="button" disabled title="{% trans "Posts are not built yet" %}">
+    <button class="quick-action" type="button" disabled title="{% trans "Posts are not built yet" %}" style="--entity-color: var({{ rubric_colors.chegirma }})">
       <div class="quick-action__icon"><i data-icon="percent"></i></div>
       <div><b class="quick-action__title">{% trans "Promotions post" %}</b><span class="quick-action__subtitle">{% trans "From active deals" %}</span></div>
     </button>
-    <button class="quick-action rubric-prices" type="button" disabled title="{% trans "Posts are not built yet" %}">
+    <button class="quick-action" type="button" disabled title="{% trans "Posts are not built yet" %}" style="--entity-color: var({{ rubric_colors.narxlar }})">
       <div class="quick-action__icon"><i data-icon="trend"></i></div>
       <div><b class="quick-action__title">{% trans "Price post" %}</b><span class="quick-action__subtitle">{% trans "One product, all stores" %}</span></div>
     </button>
-    <button class="quick-action rubric-basket" type="button" disabled title="{% trans "Posts are not built yet" %}">
+    <button class="quick-action" type="button" disabled title="{% trans "Posts are not built yet" %}" style="--entity-color: var({{ rubric_colors.arzon_savat }})">
       <div class="quick-action__icon"><i data-icon="basket"></i></div>
       <div><b class="quick-action__title">{% trans "Basket ranking" %}</b><span class="quick-action__subtitle">{% trans "Cheapest store" %}</span></div>
     </button>
-    <button class="quick-action rubric-news" type="button" disabled title="{% trans "Posts are not built yet" %}">
+    <button class="quick-action" type="button" disabled title="{% trans "Posts are not built yet" %}" style="--entity-color: var({{ rubric_colors.yangilik }})">
       <div class="quick-action__icon"><i data-icon="sparkle"></i></div>
       <div><b class="quick-action__title">{% trans "New store" %}</b><span class="quick-action__subtitle">{% trans "Opening announcement" %}</span></div>
     </button>
