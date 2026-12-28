@@ -1714,3 +1714,11 @@ msgstr "Ничего не найдено"
 #: core/templates/core/_search_select.html:4
 msgid "Search…"
 msgstr "Поиск…"
+
+#: core/templates/core/base.html:80
+msgid "Close"
+msgstr "Закрыть"
+
+#: core/templates/core/base.html:77
+msgid "Could not save. Please try again."
+msgstr "Не удалось сохранить. Попробуйте ещё раз."

@@ -13,7 +13,7 @@
     </div>
     <span class="spacer"></span>
     <span class="page-header__meta">{% blocktrans count counter=products|length trimmed %}{{ counter }} product{% plural %}{{ counter }} products{% endblocktrans %}</span>
-    <a class="button" href="{% url 'product_create' %}"><i data-icon="plus"></i>{% trans "Add product" %}</a>
+    <a class="button" href="{% url 'product_create' %}" data-modal><i data-icon="plus"></i>{% trans "Add product" %}</a>
   </div>
 
   {% if products %}
@@ -42,7 +42,7 @@
     {% else %}
     <h2>{% trans "No products yet" %}</h2>
     <p>{% trans "Products will appear here once they are added." %}</p>
-    <a class="button button--secondary" href="{% url 'product_create' %}">{% trans "Add product" %}</a>
+    <a class="button button--secondary" href="{% url 'product_create' %}" data-modal>{% trans "Add product" %}</a>
     {% endif %}
   </div>
   {% endif %}

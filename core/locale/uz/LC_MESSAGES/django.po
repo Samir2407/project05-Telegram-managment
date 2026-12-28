@@ -1642,3 +1642,11 @@ msgstr "Heç narsa topilmadi"
 #: core/templates/core/_search_select.html:4
 msgid "Search…"
 msgstr "Qidiriş…"
+
+#: core/templates/core/base.html:80
+msgid "Close"
+msgstr "Yopiş"
+
+#: core/templates/core/base.html:77
+msgid "Could not save. Please try again."
+msgstr "Saqlab bölmadi. Qayta urinib köring."

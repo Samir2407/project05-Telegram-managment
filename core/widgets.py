@@ -114,3 +114,16 @@ class SearchSelect(SearchSelectMixin, forms.Select):
 
 class SearchSelectMultiple(SearchSelectMixin, forms.SelectMultiple):
     pass
+
+
+class SelectWithChevron(forms.Select):
+    def render(self, name, value, attrs=None, renderer=None):
+        select = super().render(name, value, attrs, renderer)
+        html = (
+            '<span class="select-control">'
+            f"{select}"
+            '<svg class="select-control__chevron" viewBox="0 0 24 24" aria-hidden="true">'
+            '<path d="M6 9l6 6 6-6"/></svg>'
+            "</span>"
+        )
+        return mark_safe(html)

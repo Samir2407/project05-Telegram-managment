@@ -13,7 +13,7 @@
     </div>
     <span class="spacer"></span>
     <span class="page-header__meta">{% blocktrans count counter=baskets|length trimmed %}{{ counter }} basket{% plural %}{{ counter }} baskets{% endblocktrans %}</span>
-    <a class="button" href="{% url 'basket_create' %}"><i data-icon="plus"></i>{% trans "Add basket" %}</a>
+    <a class="button" href="{% url 'basket_create' %}" data-modal><i data-icon="plus"></i>{% trans "Add basket" %}</a>
   </div>
 
   {% if baskets %}
@@ -38,7 +38,7 @@
     <i data-icon="cart"></i>
     <h2>{% trans "No baskets yet" %}</h2>
     <p>{% trans "Baskets are groups of products whose total price you compare across stores." %}</p>
-    <a class="button button--secondary" href="{% url 'basket_create' %}">{% trans "Add basket" %}</a>
+    <a class="button button--secondary" href="{% url 'basket_create' %}" data-modal>{% trans "Add basket" %}</a>
   </div>
   {% endif %}
 </section>

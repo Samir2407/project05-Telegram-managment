@@ -23,7 +23,7 @@
         {% for city in cities %}
         <li class="settings-row">
           <span>{{ city.name }} <small class="card-meta">{{ city.hashtag }}</small></span>
-          <a class="settings-row__edit" href="{% url 'city_edit' city.pk %}" aria-label="{% blocktrans with name=city.name %}Edit {{ name }}{% endblocktrans %}" title="{% trans "Edit" %}"><i data-icon="edit"></i></a>
+          <a class="settings-row__edit" href="{% url 'city_edit' city.pk %}" data-modal aria-label="{% blocktrans with name=city.name %}Edit {{ name }}{% endblocktrans %}" title="{% trans "Edit" %}"><i data-icon="edit"></i></a>
         </li>
         {% empty %}
         <li>{% trans "No cities yet." %}</li>
@@ -46,7 +46,7 @@
         {% for category in categories %}
         <li class="settings-row">
           <span>{{ category.name }}</span>
-          <a class="settings-row__edit" href="{% url 'category_edit' category.pk %}" aria-label="{% blocktrans with name=category.name %}Edit {{ name }}{% endblocktrans %}" title="{% trans "Edit" %}"><i data-icon="edit"></i></a>
+          <a class="settings-row__edit" href="{% url 'category_edit' category.pk %}" data-modal aria-label="{% blocktrans with name=category.name %}Edit {{ name }}{% endblocktrans %}" title="{% trans "Edit" %}"><i data-icon="edit"></i></a>
         </li>
         {% empty %}
         <li>{% trans "No categories yet." %}</li>
@@ -68,7 +68,7 @@
         {% for brand in brands %}
         <li class="settings-row">
           <span>{{ brand.name }}</span>
-          <a class="settings-row__edit" href="{% url 'brand_edit' brand.pk %}" aria-label="{% blocktrans with name=brand.name %}Edit {{ name }}{% endblocktrans %}" title="{% trans "Edit" %}"><i data-icon="edit"></i></a>
+          <a class="settings-row__edit" href="{% url 'brand_edit' brand.pk %}" data-modal aria-label="{% blocktrans with name=brand.name %}Edit {{ name }}{% endblocktrans %}" title="{% trans "Edit" %}"><i data-icon="edit"></i></a>
         </li>
         {% empty %}
         <li>{% trans "No brands yet." %}</li>

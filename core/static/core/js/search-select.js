@@ -184,7 +184,9 @@
           return;
         }
         if (results.length) select(results[active >= 0 ? active : 0]);
-      } else if (event.key === 'Escape') {
+      } else if (event.key === 'Escape' && !suggestions.hidden) {
+        event.preventDefault();
+        event.stopPropagation();
         close();
       }
     });
@@ -195,12 +197,16 @@
       }, 0);
     });
 
-    document.addEventListener('click', (event) => {
-      if (!root.contains(event.target)) close();
-    });
+    root.addEventListener('search-select-close', close);
   };
 
   const initAll = () => document.querySelectorAll('[data-search-select]').forEach(init);
   initAll();
   window.initSearchSelects = initAll;
+
+  document.addEventListener('click', (event) => {
+    document.querySelectorAll('[data-search-select]').forEach((root) => {
+      if (!root.contains(event.target)) root.dispatchEvent(new Event('search-select-close'));
+    });
+  });
 })();

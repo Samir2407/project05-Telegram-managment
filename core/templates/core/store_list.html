@@ -13,13 +13,13 @@
     </div>
     <span class="spacer"></span>
     <span class="page-header__meta">{% blocktrans count counter=stores|length trimmed %}{{ counter }} store{% plural %}{{ counter }} stores{% endblocktrans %}</span>
-    <a class="button" href="{% url 'store_create' %}"><i data-icon="plus"></i>{% trans "Add store" %}</a>
+    <a class="button" href="{% url 'store_create' %}" data-modal><i data-icon="plus"></i>{% trans "Add store" %}</a>
   </div>
 
   {% if stores %}
   <div class="card-grid">
     {% for store in stores %}
-    <a class="card entity-card" href="{% url 'store_edit' store.pk %}">
+    <a class="card entity-card" href="{% url 'store_edit' store.pk %}" data-modal>
       <div class="entity-card__top">
         <div class="product-icon product-icon--small"><i data-icon="store"></i></div>
         <span class="entity-card__category">{{ store.city.name }}</span>

@@ -16,7 +16,7 @@ from .models import (
     Store,
 )
 from .telegram import check_hashtag
-from .widgets import SearchSelect, SearchSelectMultiple
+from .widgets import SearchSelect, SearchSelectMultiple, SelectWithChevron
 
 
 class BasketForm(forms.ModelForm):
@@ -98,6 +98,7 @@ class StoreForm(forms.ModelForm):
         model = Store
         fields = ["name", "city", "address", "map_url", "opening_date", "is_active", "is_new"]
         widgets = {
+            "city": SelectWithChevron(),
             "opening_date": forms.DateInput(attrs={"type": "date"}),
         }
 
@@ -107,6 +108,9 @@ class ProductForm(forms.ModelForm):
         model = Product
         fields = ["name", "category", "brand", "size", "unit", "description"]
         widgets = {
+            "category": SelectWithChevron(),
+            "brand": SelectWithChevron(),
+            "unit": SelectWithChevron(),
             "description": forms.Textarea(attrs={"rows": 3}),
         }
 
@@ -202,6 +206,8 @@ class PostForm(forms.ModelForm):
             "comments_enabled",
         ]
         widgets = {
+            "rubric": SelectWithChevron(),
+            "language": SelectWithChevron(),
             "text": forms.Textarea(
                 attrs={"rows": 12, "placeholder": _("Write the post...")}
             ),

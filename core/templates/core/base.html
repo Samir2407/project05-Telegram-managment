@@ -74,9 +74,20 @@
 
 {% include "core/_warning.html" with kind="viewport" %}
 
+<dialog class="edit-modal" id="edit-modal" aria-labelledby="edit-modal-title" data-submit-error="{% trans "Could not save. Please try again." %}">
+  <div class="edit-modal__header">
+    <h2 class="edit-modal__title" id="edit-modal-title"></h2>
+    <button class="edit-modal__close" type="button" data-modal-close aria-label="{% trans "Close" %}">×</button>
+  </div>
+  <p class="edit-modal__error" role="alert" hidden></p>
+  <div class="edit-modal__body"></div>
+  <div class="edit-modal__footer" hidden></div>
+</dialog>
+
 <script src="{% static 'core/js/icons.js' %}"></script>
 <script src="{% static 'core/js/nav.js' %}"></script>
 <script src="{% static 'core/js/search-select.js' %}"></script>
+<script src="{% static 'core/js/edit-modal.js' %}"></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>

@@ -12,7 +12,7 @@
       <h1>{{ product.name }}, {{ product.size|floatformat:"-3" }} {{ product.get_unit_display }}</h1>
     </div>
     <span class="spacer"></span>
-    <a class="button button--secondary" href="{% url 'product_edit' product.pk %}">{% trans "Edit product" %}</a>
+    <a class="button button--secondary" href="{% url 'product_edit' product.pk %}" data-modal>{% trans "Edit product" %}</a>
   </div>
 
   <div class="card product-view__prices">
@@ -20,7 +20,7 @@
       <h3>{% trans "Current prices" %}</h3>
       <div class="card-header__aside">
         <small class="card-meta">{% blocktrans count counter=total_count with available=available_count trimmed %}{{ available }} of {{ counter }} store{% plural %}{{ available }} of {{ counter }} stores{% endblocktrans %}</small>
-        <a class="text-link" href="{% url 'listing_create' product.pk %}">{% trans "Add store" %}</a>
+        <a class="text-link" href="{% url 'listing_create' product.pk %}" data-modal>{% trans "Add store" %}</a>
       </div>
     </div>
     <div class="card-list">
@@ -47,10 +47,10 @@
         </small>
         <small class="store-price__note">{% if row.available %}{{ row.date_display }}{% else %}{% trans "Excluded from averages" %}{% endif %}</small>
         <div class="store-price__actions">
-          <a href="{% url 'listing_edit' row.listing.pk %}">{% trans "Edit listing" %}</a>
+          <a href="{% url 'listing_edit' row.listing.pk %}" data-modal>{% trans "Edit listing" %}</a>
           {% if row.listing.is_active and row.listing.store.is_active %}
-          <a href="{% url 'price_create' row.listing.pk %}">{% trans "Record price" %}</a>
-          <a href="{% url 'promo_create' row.listing.pk %}">{% trans "Record promo" %}</a>
+          <a href="{% url 'price_create' row.listing.pk %}" data-modal>{% trans "Record price" %}</a>
+          <a href="{% url 'promo_create' row.listing.pk %}" data-modal>{% trans "Record promo" %}</a>
           {% endif %}
         </div>
       </div>

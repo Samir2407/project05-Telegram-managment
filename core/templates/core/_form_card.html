@@ -3,7 +3,7 @@
   {% csrf_token %}
   {{ form.as_div }}
   <div class="form-actions">
-    <a class="button button--secondary" href="{{ cancel_url }}">{% trans "Cancel" %}</a>
+    <a class="button button--secondary" href="{{ cancel_url }}" data-modal-close>{% trans "Cancel" %}</a>
     <button class="button" type="submit">{{ submit_label }}</button>
     {% if show_delete %}
     <button class="button button--secondary settings-form__delete" type="submit" name="delete" value="1" formnovalidate onclick="return confirm('{% trans "Delete this entry?" %}')">{% trans "Delete" %}</button>
