@@ -1075,6 +1075,105 @@ a {
   gap: var(--space-5);
 }
 
+.search-select {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+
+  &__control {
+    position: relative;
+  }
+
+  &__input {
+    width: 100%;
+    padding: var(--space-5) var(--space-6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-raised);
+    color: var(--color-text);
+    font: inherit;
+  }
+
+  &__suggestions {
+    position: absolute;
+    top: calc(100% + var(--space-2));
+    right: 0;
+    left: 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    max-height: 240px;
+    padding: var(--space-3);
+    overflow-y: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    box-shadow: 0 14px 40px var(--color-shadow);
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  &__option {
+    padding: var(--space-4) var(--space-5);
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+    font-size: 13px;
+    font-weight: var(--font-weight-semibold);
+    text-align: left;
+
+    &:hover,
+    &.is-active {
+      background: var(--color-surface-raised);
+    }
+  }
+
+  &__empty {
+    padding: var(--space-4) var(--space-5);
+    color: var(--color-text-muted);
+    font-size: 12.5px;
+  }
+
+  &__selected {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4) var(--space-3) var(--space-5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-raised);
+    color: var(--color-text);
+    font-size: 12px;
+    font-weight: var(--font-weight-semibold);
+  }
+
+  &__remove {
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    border-radius: var(--radius-circle);
+    color: var(--color-text-muted);
+    font-size: 15px;
+    line-height: 1;
+
+    &:hover {
+      color: var(--color-text);
+    }
+  }
+}
+
 .language-switch {
   display: flex;
   flex-direction: column;

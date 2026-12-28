@@ -16,6 +16,7 @@ from .models import (
     Store,
 )
 from .telegram import check_hashtag
+from .widgets import SearchSelect, SearchSelectMultiple
 
 
 class BasketForm(forms.ModelForm):
@@ -29,6 +30,7 @@ class BasketItemForm(forms.ModelForm):
         model = BasketItem
         fields = ["product", "quantity"]
         widgets = {
+            "product": SearchSelect(),
             "quantity": forms.NumberInput(attrs={"min": 1}),
         }
 
@@ -37,6 +39,7 @@ class BasketItemForm(forms.ModelForm):
         if basket is not None:
             added = BasketItem.objects.filter(basket=basket).values_list("product_id", flat=True)
             self.fields["product"].queryset = Product.objects.exclude(pk__in=added).order_by("name")
+            self.fields["product"].widget.params = {"basket": basket.pk}
 
 
 class BasketItemQuantityForm(forms.ModelForm):
@@ -112,12 +115,14 @@ class ListingForm(forms.ModelForm):
     class Meta:
         model = Listing
         fields = ["store", "is_active"]
+        widgets = {"store": SearchSelect()}
 
     def __init__(self, *args, product=None, **kwargs):
         super().__init__(*args, **kwargs)
         if product is not None:
             listed = Listing.objects.filter(product=product).values_list("store_id", flat=True)
             self.fields["store"].queryset = Store.objects.exclude(pk__in=listed).order_by("name")
+            self.fields["store"].widget.params = {"product": product.pk}
 
 
 class ListingActiveForm(forms.ModelForm):
@@ -201,9 +206,9 @@ class PostForm(forms.ModelForm):
                 attrs={"rows": 12, "placeholder": _("Write the post...")}
             ),
             "photo": forms.ClearableFileInput(attrs={"accept": "image/*"}),
-            "cities": forms.CheckboxSelectMultiple(attrs={"class": "check-list"}),
-            "stores": forms.CheckboxSelectMultiple(attrs={"class": "check-list"}),
-            "products": forms.CheckboxSelectMultiple(attrs={"class": "check-list"}),
+            "cities": SearchSelectMultiple(),
+            "stores": SearchSelectMultiple(),
+            "products": SearchSelectMultiple(),
             "extra_hashtags": forms.TextInput(attrs={"placeholder": "#qoqon #deals"}),
         }
 

@@ -1,0 +1,16 @@
+{% load i18n %}
+<div class="search-select" data-search-select data-name="{{ name }}" data-url="{{ url }}" data-multiple="{{ multiple|yesno:'true,false' }}" data-no-results="{% trans "No matches" %}" data-remove-label="{% trans "Remove" %}">
+  <div class="search-select__control">
+    <input class="search-select__input" id="{{ input_id }}" type="search" placeholder="{% trans "Search…" %}" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="{{ list_id }}">
+    <div class="search-select__suggestions" id="{{ list_id }}" role="listbox" hidden></div>
+  </div>
+  <ul class="search-select__selected">
+    {% for option in selected %}
+    <li class="search-select__chip">
+      <span>{{ option.label }}</span>
+      <input type="hidden" name="{{ name }}" value="{{ option.value }}">
+      <button type="button" class="search-select__remove" aria-label="{% trans "Remove" %}">×</button>
+    </li>
+    {% endfor %}
+  </ul>
+</div>

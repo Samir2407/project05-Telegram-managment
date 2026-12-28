@@ -48,6 +48,7 @@ from .models import (
     Store,
 )
 from .services import get_active_promos, get_latest_prices, resolve_current_price
+from .widgets import SEARCH_LOOKUPS
 
 
 @login_not_required
@@ -178,6 +179,39 @@ def dashboard(request):
 @require_GET
 def channel_audience(request):
     return JsonResponse({"count": telegram.get_subscriber_count()})
+
+
+@require_GET
+def lookup(request, kind):
+    config = SEARCH_LOOKUPS.get(kind)
+    if config is None:
+        return JsonResponse({"results": []}, status=404)
+
+    queryset = config["model"].objects.all()
+    related = config.get("select_related")
+    if related:
+        queryset = queryset.select_related(*related)
+
+    product_id = request.GET.get("product") or ""
+    if kind == "store" and product_id.isdigit():
+        queryset = queryset.exclude(listings__product_id=product_id)
+
+    basket_id = request.GET.get("basket") or ""
+    if kind == "product" and basket_id.isdigit():
+        queryset = queryset.exclude(basket_items__basket_id=basket_id)
+
+    query = request.GET.get("q", "").strip()
+    if query:
+        condition = Q()
+        for field in config["search"]:
+            condition |= Q(**{f"{field}__icontains": query})
+        queryset = queryset.filter(condition)
+
+    results = [
+        {"id": str(obj.pk), "label": config["label"](obj)}
+        for obj in queryset[:20]
+    ]
+    return JsonResponse({"results": results})
 
 
 def product_list(request):

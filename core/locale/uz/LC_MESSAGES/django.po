@@ -1634,3 +1634,11 @@ msgstr "Bu muhit o'zgaruvchilarini .env faylida belgilang va ilovani qayta işga
 #: core/templates/core/_warning.html:15
 msgid "Desktop screen required"
 msgstr "Kompyuter ekrani kerak"
+
+#: core/templates/core/_search_select.html:2
+msgid "No matches"
+msgstr "Heç narsa topilmadi"
+
+#: core/templates/core/_search_select.html:4
+msgid "Search…"
+msgstr "Qidiriş…"

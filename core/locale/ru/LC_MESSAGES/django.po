@@ -1706,3 +1706,11 @@ msgstr "Укажите эти переменные окружения в фай�
 #: core/templates/core/_warning.html:15
 msgid "Desktop screen required"
 msgstr "Требуется экран компьютера"
+
+#: core/templates/core/_search_select.html:2
+msgid "No matches"
+msgstr "Ничего не найдено"
+
+#: core/templates/core/_search_select.html:4
+msgid "Search…"
+msgstr "Поиск…"
