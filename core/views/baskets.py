@@ -5,12 +5,11 @@ from django.contrib import messages
 from django.db.models import Count
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
-from django.utils import timezone
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from ..forms import BasketForm, BasketItemForm, BasketItemQuantityForm
-from ..models import Basket, BasketItem, Listing, Product
+from ..models import Basket, BasketItem, Listing
 from ..services import get_active_promos, get_latest_prices, resolve_current_price
 
 
@@ -31,8 +30,6 @@ def basket_list(request):
         request,
         "core/basket_list.html",
         {
-            "today": timezone.localdate(),
-            "product_count": Product.objects.count(),
             "baskets": baskets,
         },
     )
@@ -48,8 +45,6 @@ def basket_create(request):
         request,
         "core/basket_form.html",
         {
-            "today": timezone.localdate(),
-            "product_count": Product.objects.count(),
             "page_title": _("Add basket"),
             "form": form,
             "cancel_url": reverse("basket_list"),
@@ -73,8 +68,6 @@ def basket_edit(request, pk):
         request,
         "core/basket_form.html",
         {
-            "today": timezone.localdate(),
-            "product_count": Product.objects.count(),
             "page_title": _("Edit %(name)s") % {"name": basket.name},
             "basket": basket,
             "form": form,
@@ -169,15 +162,12 @@ def basket_detail(request, pk):
         request,
         "core/basket_detail.html",
         {
-            "today": timezone.localdate(),
-            "product_count": Product.objects.count(),
             "basket": basket,
             "items": items,
             "rows": rows,
             "average_display": average_display,
             "available_count": len(available_rows),
             "total_count": len(rows),
-            "selected_store_id": selected_row["store"].pk if selected_row else None,
             "selected_store_name": selected_store_name,
             "chart_data": chart_data,
             "editing_items": editing_items,
@@ -209,8 +199,6 @@ def basket_item_create(request, basket_id):
         request,
         "core/basket_item_form.html",
         {
-            "today": timezone.localdate(),
-            "product_count": Product.objects.count(),
             "basket": basket,
             "page_title": _("Add product"),
             "form": form,
@@ -244,8 +232,6 @@ def basket_item_edit(request, pk):
         request,
         "core/basket_item_form.html",
         {
-            "today": timezone.localdate(),
-            "product_count": Product.objects.count(),
             "basket": item.basket,
             "item": item,
             "page_title": _("Edit quantity"),

@@ -11,7 +11,7 @@ from django.views.decorators.http import require_POST
 
 from .. import telegram
 from ..forms import PostForm, ScheduleForm
-from ..models import Post, Product, Rubric
+from ..models import Post, Rubric
 
 POST_STATUS_FILTERS = [
     (Post.Status.DRAFT, gettext_lazy("Drafts")),
@@ -56,8 +56,6 @@ def render_post_page(request, post, form, schedule_form, tab):
     if not editable:
         tab = "preview"
     context = {
-        "today": timezone.localdate(),
-        "product_count": Product.objects.count(),
         "form": form,
         "schedule_form": schedule_form,
         "active_tab": tab,
@@ -80,8 +78,6 @@ def post_list(request):
         request,
         "core/post_list.html",
         {
-            "today": timezone.localdate(),
-            "product_count": Product.objects.count(),
             "posts": posts,
             "status": status,
             "status_filters": POST_STATUS_FILTERS,

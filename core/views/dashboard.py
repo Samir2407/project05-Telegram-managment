@@ -89,7 +89,6 @@ def dashboard(request):
         request,
         "core/dashboard.html",
         {
-            "today": today,
             "today_label": date_format(today, "l, j M Y"),
             "product_count": product_count,
             "store_count": active_stores.count(),

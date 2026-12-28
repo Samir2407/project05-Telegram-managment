@@ -36,8 +36,6 @@ def product_list(request):
         request,
         "core/product_list.html",
         {
-            "today": timezone.localdate(),
-            "product_count": Product.objects.count(),
             "products": products,
             "search": search,
         },
@@ -194,8 +192,6 @@ def product_detail(request, pk):
         request,
         "core/product_detail.html",
         {
-            "today": today,
-            "product_count": Product.objects.count(),
             "product": product,
             "rows": rows,
             "average_display": average_display,
@@ -220,8 +216,6 @@ def product_create(request):
         request,
         "core/product_form.html",
         {
-            "today": timezone.localdate(),
-            "product_count": Product.objects.count(),
             "page_title": _("Add product"),
             "form": form,
         },
@@ -239,8 +233,6 @@ def product_edit(request, pk):
         request,
         "core/product_form.html",
         {
-            "today": timezone.localdate(),
-            "product_count": Product.objects.count(),
             "page_title": _("Edit %(name)s") % {"name": product.name},
             "product": product,
             "form": form,

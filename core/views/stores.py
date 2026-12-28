@@ -1,10 +1,9 @@
 from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect, render
-from django.utils import timezone
 from django.utils.translation import gettext as _
 
 from ..forms import StoreForm
-from ..models import Product, Store
+from ..models import Store
 
 
 def store_list(request):
@@ -12,8 +11,6 @@ def store_list(request):
         request,
         "core/store_list.html",
         {
-            "today": timezone.localdate(),
-            "product_count": Product.objects.count(),
             "stores": Store.objects.select_related("city").order_by("name"),
         },
     )
@@ -29,8 +26,6 @@ def store_create(request):
         request,
         "core/store_form.html",
         {
-            "today": timezone.localdate(),
-            "product_count": Product.objects.count(),
             "page_title": _("Add store"),
             "form": form,
         },
@@ -48,8 +43,6 @@ def store_edit(request, pk):
         request,
         "core/store_form.html",
         {
-            "today": timezone.localdate(),
-            "product_count": Product.objects.count(),
             "page_title": _("Edit %(name)s") % {"name": store.name},
             "form": form,
         },

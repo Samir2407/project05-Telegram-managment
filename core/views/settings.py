@@ -2,18 +2,15 @@ from django.contrib import messages
 from django.db.models import ProtectedError
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
-from django.utils import timezone
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from ..forms import BrandForm, CategoryForm, CityForm
-from ..models import Brand, Category, City, Product
+from ..models import Brand, Category, City
 
 
 def _settings_context(**bound_forms):
     return {
-        "today": timezone.localdate(),
-        "product_count": Product.objects.count(),
         "cities": City.objects.all(),
         "categories": Category.objects.all(),
         "brands": Brand.objects.all(),
@@ -91,8 +88,6 @@ def city_edit(request, pk):
         request,
         "core/settings_form.html",
         {
-            "today": timezone.localdate(),
-            "product_count": Product.objects.count(),
             "page_title": _("Edit %(name)s") % {"name": city.name},
             "form": form,
             "cancel_url": reverse("settings"),
@@ -125,8 +120,6 @@ def category_edit(request, pk):
         request,
         "core/settings_form.html",
         {
-            "today": timezone.localdate(),
-            "product_count": Product.objects.count(),
             "page_title": _("Edit %(name)s") % {"name": category.name},
             "form": form,
             "cancel_url": reverse("settings"),
@@ -159,8 +152,6 @@ def brand_edit(request, pk):
         request,
         "core/settings_form.html",
         {
-            "today": timezone.localdate(),
-            "product_count": Product.objects.count(),
             "page_title": _("Edit %(name)s") % {"name": brand.name},
             "form": form,
             "cancel_url": reverse("settings"),

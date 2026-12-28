@@ -1,6 +1,5 @@
 from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect, render
-from django.utils import timezone
 from django.utils.translation import gettext as _
 
 from ..forms import ListingActiveForm, ListingForm, PriceForm, PromoForm
@@ -26,8 +25,6 @@ def listing_create(request, product_id):
         request,
         "core/listing_form.html",
         {
-            "today": timezone.localdate(),
-            "product_count": Product.objects.count(),
             "product": product,
             "page_title": _("Add store"),
             "form": form,
@@ -55,8 +52,6 @@ def listing_edit(request, pk):
         request,
         "core/listing_form.html",
         {
-            "today": timezone.localdate(),
-            "product_count": Product.objects.count(),
             "product": listing.product,
             "listing": listing,
             "page_title": _("Edit listing"),
@@ -85,8 +80,6 @@ def price_create(request, listing_id):
         request,
         "core/price_form.html",
         {
-            "today": timezone.localdate(),
-            "product_count": Product.objects.count(),
             "product": listing.product,
             "listing": listing,
             "page_title": _("Record price"),
@@ -117,8 +110,6 @@ def promo_create(request, listing_id):
         request,
         "core/promo_form.html",
         {
-            "today": timezone.localdate(),
-            "product_count": Product.objects.count(),
             "product": listing.product,
             "listing": listing,
             "page_title": _("Record promo"),
