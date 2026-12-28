@@ -135,6 +135,15 @@
   }
 }
 
+.quick-action-form {
+  display: flex;
+  min-height: 0;
+
+  & .quick-action {
+    flex: 1;
+  }
+}
+
 .quick-action {
   border-radius: var(--radius-card);
   padding: var(--space-8);
@@ -143,7 +152,7 @@
   flex-direction: column;
   justify-content: space-between;
   text-align: left;
-  background: var(--entity-color);
+  background: color-mix(in srgb, var(--entity-color) 70%, var(--color-surface));
   position: relative;
   overflow: hidden;
   transition: transform var(--duration-base);
@@ -183,15 +192,6 @@
     opacity: .7;
     font-weight: var(--font-weight-semibold);
     font-size: 12.5px;
-  }
-
-  &:disabled {
-    opacity: .5;
-    cursor: not-allowed;
-  }
-
-  &:disabled:hover {
-    transform: none;
   }
 }
 

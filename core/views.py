@@ -143,7 +143,24 @@ def dashboard(request):
             "category_count": Product.objects.values("category_id").distinct().count(),
             "promo_count": promo_stats["total"],
             "ending_soon": promo_stats["ending_soon"],
-            "rubric_colors": {rubric.value: rubric.color_token for rubric in Rubric},
+            "quick_actions": {
+                "promotions": {
+                    "rubric": Rubric.PROMO.value,
+                    "color": Rubric.PROMO.color_token,
+                },
+                "prices": {
+                    "rubric": Rubric.PRICE.value,
+                    "color": Rubric.PRICE.color_token,
+                },
+                "basket": {
+                    "rubric": Rubric.COMPARE.value,
+                    "color": Rubric.COMPARE.color_token,
+                },
+                "news": {
+                    "rubric": Rubric.NEWS.value,
+                    "color": Rubric.NEWS.color_token,
+                },
+            },
             "up_next": up_next,
             "chart_data": {
                 "initialPeriod": "week",
@@ -1058,7 +1075,10 @@ def post_list(request):
 
 @require_POST
 def post_create(request):
-    post = Post.objects.create(rubric="", text="")
+    rubric = request.POST.get("rubric", "")
+    if rubric not in Rubric.values:
+        rubric = ""
+    post = Post.objects.create(rubric=rubric, text="")
     return redirect("post_detail", pk=post.pk)
 
 
