@@ -1180,7 +1180,7 @@ body.is-modal-open {
 }
 .edit-modal__footer {
   flex: none;
-  padding: 0 var(--space-9) var(--space-9);
+  padding: var(--space-7) var(--space-9) var(--space-9);
 }
 .edit-modal__footer .settings-form__delete {
   order: -1;

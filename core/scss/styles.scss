@@ -1301,7 +1301,7 @@ body.is-modal-open {
 
   &__footer {
     flex: none;
-    padding: 0 var(--space-9) var(--space-9);
+    padding: var(--space-7) var(--space-9) var(--space-9);
 
     .settings-form__delete {
       order: -1;
