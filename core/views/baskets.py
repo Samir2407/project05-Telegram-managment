@@ -1,4 +1,3 @@
-from decimal import ROUND_HALF_UP, Decimal
 from urllib.parse import urlencode
 
 from django.contrib import messages
@@ -9,8 +8,8 @@ from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from ..forms import BasketForm, BasketItemForm, BasketItemQuantityForm
-from ..models import Basket, BasketItem, Listing
-from ..services import get_active_promos, get_latest_prices, resolve_current_price
+from ..models import Basket, BasketItem
+from ..services import get_basket_comparison
 
 
 def build_basket_detail_url(basket_id, tab=None, store=None):
@@ -78,68 +77,7 @@ def basket_edit(request, pk):
 
 def basket_detail(request, pk):
     basket = get_object_or_404(Basket, pk=pk)
-    items = list(basket.items.select_related("product").order_by("product__name"))
-    product_ids = [item.product_id for item in items]
-
-    # Every store that sells at least one product of the basket is a candidate.
-    listings = {
-        (listing.store_id, listing.product_id): listing
-        for listing in Listing.objects.filter(product_id__in=product_ids).select_related(
-            "store__city"
-        )
-    }
-    stores = {listing.store_id: listing.store for listing in listings.values()}
-
-    latest_prices = get_latest_prices(product_ids)
-    active_promos = get_active_promos(product_ids)
-
-    rows = []
-    for store in stores.values():
-        total = Decimal(0)
-        prices = {}
-        missing_count = 0
-        for item in items:
-            listing = listings.get((store.pk, item.product_id))
-            current_price = None
-            if listing is not None and listing.is_active and listing.store.is_active:
-                current_price = resolve_current_price(
-                    latest_prices.get(listing.pk),
-                    active_promos.get(listing.pk),
-                )
-            if current_price is None:
-                missing_count += 1
-            else:
-                prices[item.pk] = current_price
-                total += current_price * item.quantity
-
-        available = missing_count == 0
-        rows.append(
-            {
-                "store": store,
-                "store_name": f"{store.name} · {store.city.name}",
-                "available": available,
-                "total": total if available else None,
-                "total_display": f"{total:,.0f}" if available else None,
-                "prices": prices,
-                "missing_count": missing_count,
-                "is_best": False,
-                "is_selected": False,
-            }
-        )
-
-    available_rows = [row for row in rows if row["available"]]
-    cheapest = min(available_rows, key=lambda row: row["total"]) if available_rows else None
-
-    if cheapest is not None:
-        for row in available_rows:
-            row["is_best"] = row["total"] == cheapest["total"]
-    rows.sort(key=lambda row: (not row["available"], row["total"] or 0, row["store_name"]))
-
-    average_display = None
-    if available_rows:
-        average = sum((row["total"] for row in available_rows), Decimal(0)) / len(available_rows)
-        average = average.quantize(Decimal("1"), rounding=ROUND_HALF_UP)
-        average_display = f"{average:,.0f}"
+    items, rows, available_rows, cheapest, average_display = get_basket_comparison(basket)
 
     editing_items = request.GET.get("tab") == "items"
     requested_store = request.GET.get("store", "")
