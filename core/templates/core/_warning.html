@@ -1,0 +1,19 @@
+{% load i18n %}
+<div class="warning-scene warning-scene--{{ kind }}" role="alert">
+  <div class="warning-scene__content">
+    <span class="warning-scene__brand">Valley Deals</span>
+
+    <span class="warning-scene__loader" aria-hidden="true"></span>
+
+    {% if kind == "config" %}
+    <h1 class="warning-scene__title">{% trans "Setup required" %}</h1>
+    <p class="warning-scene__text">{% trans "Set these environment variables in your .env file, then restart the app:" %}</p>
+    <ul class="warning-scene__list">
+      {% for name in missing %}<li>{{ name }}</li>{% endfor %}
+    </ul>
+    {% else %}
+    <h1 class="warning-scene__title">{% trans "Desktop screen required" %}</h1>
+    <p class="warning-scene__text">{% trans "This app is designed for a desktop screen. Open it in a window at least 700 px wide." %}</p>
+    {% endif %}
+  </div>
+</div>

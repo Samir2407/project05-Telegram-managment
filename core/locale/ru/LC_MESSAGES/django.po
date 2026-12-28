@@ -657,7 +657,7 @@ msgstr "Пока нечего предпросмотреть"
 msgid "Choose a rubric and add text or a photo."
 msgstr "Выберите рубрику и добавьте текст или фото."
 
-#: core/templates/core/_viewport_warning.html:4
+#: core/templates/core/_warning.html:16
 msgid ""
 "This app is designed for a desktop screen. Open it in a window at least 700 "
 "px wide."
@@ -1694,3 +1694,15 @@ msgstr "Пост перемещён в черновики."
 #: core/views.py:1162
 msgid "Unknown action."
 msgstr "Неизвестное действие."
+
+#: core/templates/core/_warning.html:9 core/templates/core/config_warning.html:8
+msgid "Setup required"
+msgstr "Требуется настройка"
+
+#: core/templates/core/_warning.html:10
+msgid "Set these environment variables in your .env file, then restart the app:"
+msgstr "Укажите эти переменные окружения в файле .env и перезапустите приложение:"
+
+#: core/templates/core/_warning.html:15
+msgid "Desktop screen required"
+msgstr "Требуется экран компьютера"

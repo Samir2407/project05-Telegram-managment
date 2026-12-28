@@ -626,7 +626,7 @@ msgstr "Hozirça körib çiqiş uçun heç narsa yöq."
 msgid "Choose a rubric and add text or a photo."
 msgstr "Rubrika tanlab, matn yoki rasm qöşing."
 
-#: core/templates/core/_viewport_warning.html:4
+#: core/templates/core/_warning.html:16
 msgid ""
 "This app is designed for a desktop screen. Open it in a window at least 700 "
 "px wide."
@@ -1622,3 +1622,15 @@ msgstr "Post qoralamalarga köçirildi."
 #: core/views.py:1162
 msgid "Unknown action."
 msgstr "Noma'lum amal."
+
+#: core/templates/core/_warning.html:9 core/templates/core/config_warning.html:8
+msgid "Setup required"
+msgstr "Sozlash kerak"
+
+#: core/templates/core/_warning.html:10
+msgid "Set these environment variables in your .env file, then restart the app:"
+msgstr "Bu muhit o'zgaruvchilarini .env faylida belgilang va ilovani qayta işga tushiring:"
+
+#: core/templates/core/_warning.html:15
+msgid "Desktop screen required"
+msgstr "Kompyuter ekrani kerak"
