@@ -72,7 +72,7 @@ WSGI_APPLICATION = 'config.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'NAME': Path(os.environ.get("SQLITE_PATH", BASE_DIR / 'db.sqlite3')),
     }
 }
 
@@ -126,7 +126,7 @@ STATIC_URL = 'static/'
 # Media files (user-uploaded content)
 
 MEDIA_URL = "/media/"
-MEDIA_ROOT = BASE_DIR / "media"
+MEDIA_ROOT = Path(os.environ.get("MEDIA_ROOT", BASE_DIR / "media"))
 
 
 # Telegram
