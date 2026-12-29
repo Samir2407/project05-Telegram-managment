@@ -8,7 +8,6 @@
   margin-bottom: var(--space-6);
   flex-wrap: wrap;
 
-  & button,
   & a {
     padding: var(--space-3) var(--space-6);
     border-radius: var(--radius-pill);
@@ -19,7 +18,6 @@
     transition: background var(--duration-base), color var(--duration-base);
   }
 
-  & button:hover,
   & a:hover {
     color: var(--color-text);
   }
@@ -27,37 +25,6 @@
   & .is-active {
     background: var(--color-text);
     color: var(--color-ink);
-  }
-}
-
-.post-item {
-  display: block;
-  width: 100%;
-  text-align: left;
-  padding: var(--space-6);
-  border-radius: var(--radius-lg);
-  border: 1px solid transparent;
-  margin-bottom: var(--space-3);
-  transition: var(--duration-base);
-
-  &:hover {
-    background: var(--color-surface-raised);
-  }
-
-  &.is-active {
-    background: var(--color-surface-raised);
-    border-color: var(--color-blue);
-  }
-
-  & b {
-    display: block;
-    font-weight: var(--font-weight-bold);
-    line-height: 1.3;
-    margin-bottom: var(--space-3);
-  }
-
-  & small {
-    color: var(--color-text-muted);
   }
 }
 

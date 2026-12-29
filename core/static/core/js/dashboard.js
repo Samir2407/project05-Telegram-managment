@@ -32,7 +32,6 @@
 
   const audience = document.querySelector('[data-channel-audience]');
   if (audience) {
-    const audienceLabel = document.querySelector('[data-channel-audience-label]');
     fetch(audience.dataset.url)
       .then((response) => {
         if (!response.ok) throw new Error('Audience request failed');
@@ -41,7 +40,6 @@
       .then(({ count }) => {
         if (count === null || count === undefined) return;
         audience.textContent = count.toLocaleString(locale);
-        if (audienceLabel) audienceLabel.textContent = audienceLabel.dataset.successLabel;
       })
       .catch(() => {});
   }

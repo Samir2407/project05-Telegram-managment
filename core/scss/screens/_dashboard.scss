@@ -60,11 +60,6 @@
     color: var(--color-text-on-light-muted);
   }
 
-  &--highlight .metric-delta.is-positive {
-    background: var(--color-green-soft-strong);
-    color: var(--color-green-dark);
-  }
-
   &--link {
     transition: border-color var(--duration-base), transform var(--duration-base);
   }
@@ -82,11 +77,6 @@
   border-radius: var(--radius-pill);
   margin-left: var(--space-4);
   vertical-align: middle;
-
-  &.is-positive {
-    background: var(--color-green-soft);
-    color: var(--color-green);
-  }
 
   &.is-negative {
     background: var(--color-red-soft);
@@ -152,7 +142,7 @@
   flex-direction: column;
   justify-content: space-between;
   text-align: left;
-  background: color-mix(in srgb, var(--entity-color) 70%, var(--color-surface));
+  background: var(--entity-color);
   position: relative;
   overflow: hidden;
   transition: transform var(--duration-base);

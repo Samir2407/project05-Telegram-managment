@@ -291,12 +291,12 @@ class Rubric(models.TextChoices):
     def color_token(self):
         """The palette token that identifies this rubric in charts and buttons."""
         return {
-            self.PROMO: "--color-yellow",
-            self.PRICE: "--color-blue",
-            self.COMPARE: "--color-green",
-            self.REVIEW: "--color-orange",
-            self.TIP: "--color-violet",
-            self.NEWS: "--color-pink",
+            self.PROMO: "--color-rubric-yellow",
+            self.PRICE: "--color-rubric-blue",
+            self.COMPARE: "--color-rubric-green",
+            self.REVIEW: "--color-rubric-orange",
+            self.TIP: "--color-rubric-violet",
+            self.NEWS: "--color-rubric-pink",
         }[self]
 
 

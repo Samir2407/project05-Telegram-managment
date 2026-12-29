@@ -2,17 +2,6 @@
    Post detail screen
    ========================================================================== */
 
-.editor-actions {
-  display: flex;
-  gap: var(--space-5);
-  padding-top: var(--space-7);
-  border-top: 1px solid var(--color-border);
-
-  & .spacer {
-    flex: 1;
-  }
-}
-
 .telegram-screen {
   flex: 1;
   min-height: 0;
@@ -48,14 +37,6 @@
   & a {
     color: var(--color-telegram-link);
   }
-
-  &__meta {
-    display: flex;
-    justify-content: space-between;
-    padding: 0 var(--space-7) var(--space-4);
-    color: var(--color-telegram-muted);
-    font-size: 12px;
-  }
 }
 
 .telegram-comments {
@@ -69,73 +50,6 @@
   transition: var(--duration-slow);
   overflow: hidden;
   max-height: 40px;
-
-  &.is-hidden {
-    opacity: 0;
-    max-height: 0;
-    padding: 0 var(--space-7);
-    margin: 0;
-  }
-}
-
-.caption-meter {
-  height: 6px;
-  border-radius: var(--radius-sm);
-  background: var(--color-surface-raised);
-  overflow: hidden;
-  margin-top: var(--space-6);
-
-  & i {
-    display: block;
-    height: 100%;
-    background: var(--color-green);
-    transition: var(--duration-base);
-  }
-
-  & i.is-warn {
-    background: var(--color-yellow);
-  }
-
-  & i.is-over {
-    background: var(--color-red);
-  }
-}
-
-.caption-hint {
-  color: var(--color-text-muted);
-  margin-top: var(--space-4);
-  font-size: 12.5px;
-}
-
-.editor-split {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-
-  &[data-pane=text] .editor-pane--compose,
-  &[data-pane=preview] .editor-pane--preview {
-    display: flex;
-  }
-}
-
-.editor-pane {
-  display: none;
-  flex: 1;
-  min-width: 0;
-  min-height: 0;
-  flex-direction: column;
-
-  &--compose {
-    overflow: auto;
-  }
-
-  &--preview .telegram-screen {
-    flex: 1;
-  }
-
-  &--compose textarea {
-    flex: 1 0 110px;
-  }
 }
 
 .post-view {
@@ -298,25 +212,6 @@
 
   &__fields .check-row input[type="checkbox"] {
     align-self: center;
-  }
-}
-
-@media (min-width: 1500px) {
-  .editor-split {
-    gap: var(--space-10);
-  }
-
-  .editor-pane {
-    display: flex !important;
-  }
-
-  .editor-pane--preview {
-    flex: none;
-    width: 340px;
-  }
-
-  #preview-tabs {
-    display: none;
   }
 }
 
