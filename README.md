@@ -62,6 +62,8 @@ The project runs as two services built from one image and sharing one SQLite dat
 
 The core is the listing: one product in one store, carrying an append-only price and promotion history. A post pairs text and an optional photo with cities, stores and products; a basket groups products for store-by-store comparison.
 
+## FAQ
+
 ### How does scheduled publishing work?
 
 A post moves `draft → scheduled → publishing → published`, or ends `failed`. One worker checks for due posts every 20 seconds, claims each with a conditional update, publishes it and records the result. Nothing is retried: a post caught in `publishing` at startup, or due while the worker was down, is marked `failed` rather than risk a duplicate or a late send.
@@ -71,6 +73,10 @@ A post moves `draft → scheduled → publishing → published`, or ends `failed
 ### How does comment management work?
 
 Comments are enabled per post by default and live on the post's copy in the channel's linked discussion group; the worker deletes that copy when comments are off, removing the thread. Before publication (draft, scheduled or failed), the comments toggle can be changed. After publication only "Turn off comments" remains — irreversible, and possible only if the worker saw the copy and the bot administers the group.
+
+### Why aiogram and not python-telegram-bot?
+
+Both are async and capable; aiogram was chosen because its dispatcher and filters (e.g. `F.is_automatic_forward`) express the worker's discussion-group listener with less glue code.
 
 ## Known limitations
 
@@ -84,6 +90,4 @@ Comments are enabled per post by default and live on the post's copy in the chan
 - One channel, flat permissions: every logged-in user has the same access, with no roles.
 - SCSS must be compiled manually with `npm run build:css`; the generated CSS is committed.
 
-### Why aiogram and not python-telegram-bot?
 
-Both are async and capable; aiogram was chosen because its dispatcher and filters (e.g. `F.is_automatic_forward`) express the worker's discussion-group listener with less glue code.
