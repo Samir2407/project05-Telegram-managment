@@ -15,5 +15,7 @@ media/
 .pytest_cache/
 .ruff_cache/
 *.md
+!README.md
+!docs/DEVELOPMENT.md
 # Frontend tooling
 node_modules/
