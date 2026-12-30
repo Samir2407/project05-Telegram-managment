@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data model</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#181411;--panel:#251f19;--line:#4a3e32;--text:#f6efe4;--muted:#c3b5a2;
+--core:#f2b33d;--product:#e8765a;--store:#b7c46b;--basket:#d8c29d;--history:#d99a5b;--post:#df8f8f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-width:1180px;color:var(--text);font:16px/1.5 Manrope,system-ui,sans-serif;background:
+radial-gradient(ellipse 460px 300px at 50% 37%,rgba(242,179,61,.09),transparent 70%),
+radial-gradient(ellipse 560px 460px at 0 0,rgba(232,118,90,.08),transparent 70%),
+radial-gradient(ellipse 560px 460px at 100% 100%,rgba(183,196,107,.07),transparent 70%),
+radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.5px) 0 0/24px 24px,var(--bg)}
+main{position:relative;width:1180px;height:670px;margin:0 auto}
+h1{text-align:center;padding-top:30px;font-size:38px;font-weight:800}
+svg{position:absolute;inset:0;fill:none;stroke:#8a7660;stroke-width:2}
+.c{position:absolute;padding:16px 22px;border-radius:18px;border:1px solid color-mix(in srgb,var(--c) 38%,var(--line));
+background:linear-gradient(160deg,color-mix(in srgb,var(--c) 12%,var(--panel)),var(--panel) 60%)}
+h2{font-size:23px;font-weight:800;color:var(--c);line-height:1.3}
+ul{list-style:none;margin-top:8px;color:var(--muted)}
+p{color:var(--muted)}
+h2{display:flex;align-items:center;gap:9px}
+.pill h2{justify-content:center}
+svg.i{position:static;width:1.1em;height:1.1em;flex:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.pill{padding:11px;text-align:center;border-radius:99px}
+.pill h2{font-size:18px}
+.core{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;border:2px solid var(--core);box-shadow:0 0 48px -14px rgba(242,179,61,.5)}
+.core h2{font-size:34px}
+.stack{padding:16px;box-shadow:6px 6px 0 -1px var(--panel),6px 6px 0 0 var(--line),12px 12px 0 -1px var(--panel),12px 12px 0 0 var(--line)}
+.l{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips i{font-style:normal;font-size:12.5px;padding:2px 10px;border-radius:99px;border:1px solid var(--line)}
+.note{position:absolute;left:420px;top:618px;width:352px;text-align:center;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>Data model</h1>
+<svg width="1180" height="670"><path d="M111 152V188"/><path d="M289 152V188"/><path d="M980 152V188"/><path d="M370 263H420"/><path d="M760 263H810"/><path d="M200 338V418"/><path d="M590 338C590 380 499 376 499 418"/><path d="M590 338C590 380 676 376 676 418"/></svg>
+<section class="c pill" style="left:30px;top:100px;width:162px;height:52px;--c:var(--product)"><h2><svg class="i" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Category</h2></section>
+<section class="c pill" style="left:208px;top:100px;width:162px;height:52px;--c:var(--product)"><h2><svg class="i" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.400 9.3l6-.7z"/></svg>Brand</h2></section>
+<section class="c pill" style="left:890px;top:100px;width:180px;height:52px;--c:var(--store)"><h2><svg class="i" viewBox="0 0 24 24"><path d="M3 21h18M5 21V9h6v12M11 21V4h8v17M14 8h2M14 12h2M14 16h2"/></svg>City</h2></section>
+<section class="c " style="left:30px;top:188px;width:340px;height:150px;--c:var(--product)"><h2><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>Product</h2><ul><li>name</li><li>size, unit</li><li>photo</li></ul></section>
+<section class="c core" style="left:420px;top:188px;width:340px;height:150px;--c:var(--core)"><h2><svg class="i" viewBox="0 0 24 24"><path d="M3 3h8l10 10-8 8L3 11zM7.5 7.5h.01"/></svg>Listing</h2><p>one product in one store</p></section>
+<section class="c " style="left:810px;top:188px;width:340px;height:150px;--c:var(--store)"><h2><svg class="i" viewBox="0 0 24 24"><path d="M4 10v11h16V10M3 10l2-6h14l2 6zM10 21v-6h4v6"/></svg>Store</h2><ul><li>name</li><li>address, map_url</li><li>is_active, is_new</li></ul></section>
+<section class="c " style="left:55px;top:418px;width:290px;height:180px;--c:var(--basket)"><h2><svg class="i" viewBox="0 0 24 24"><path d="M3 9h18l-2 11H5zM8 9l3-6M16 9l-3-6M9 13v3M15 13v3"/></svg>Basket</h2><ul><li>name</li></ul><p class="l">items: a product and its quantity</p></section>
+<section class="c stack" style="left:420px;top:418px;width:158px;height:180px;--c:var(--history)"><h2><svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7v10M15 9h-4.5a1.5 1.5 0 0 0 0 3h3a1.5 1.5 0 0 1 0 3H9"/></svg>Price</h2><ul><li>value_uzs</li><li>starts_at</li></ul></section>
+<section class="c stack" style="left:592px;top:418px;width:168px;height:180px;--c:var(--history)"><h2><svg class="i" viewBox="0 0 24 24"><path d="M5 19L19 5M7 5a2 2 0 1 0 0 4a2 2 0 1 0 0-4M17 15a2 2 0 1 0 0 4a2 2 0 1 0 0-4"/></svg>Promo</h2><ul><li>value_uzs</li><li>old_value_uzs</li><li>starts_at</li><li>ends_at</li></ul></section>
+<section class="c " style="left:810px;top:418px;width:340px;height:180px;--c:var(--post)"><h2><svg class="i" viewBox="0 0 24 24"><path d="M4 10v4h3l9 5V5l-9 5zM7 14l2 6h3l-2-5M19 9v6"/></svg>Post</h2><ul><li>status, scheduled_at</li></ul><p>links to cities, stores, products</p><div class="chips"><i>Promotions</i><i>Prices</i><i>Price comparison</i><i>Product review</i><i>Life hacks</i><i>News</i></div></section>
+<p class="note">each new price or promo adds a row</p>
+</main>
+</body>
+</html>
