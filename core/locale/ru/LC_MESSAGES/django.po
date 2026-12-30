@@ -688,6 +688,10 @@ msgstr "Товары"
 msgid "Posts"
 msgstr "Посты"
 
+#: core/views/dashboard.py:73
+msgid "posts"
+msgstr "посты"
+
 #: core/templates/core/base.html:32 core/templates/core/dashboard.html:22
 #: core/templates/core/post_detail.html:83
 #: core/templates/core/post_detail.html:140
@@ -948,6 +952,10 @@ msgid "Channel audience"
 msgstr "Аудитория канала"
 
 #: core/templates/core/dashboard.html:12
+msgid "subscribers"
+msgstr "Подписчики"
+
+#: core/templates/core/dashboard.html:12
 msgid "Telegram audience not connected yet"
 msgstr "Telegram-аудитория ещё не подключена"
 
@@ -1018,6 +1026,14 @@ msgstr "за 30 дней"
 msgid "No posts yet"
 msgstr "Постов пока нет"
 
+#: core/templates/core/dashboard.html:56
+msgid "No published posts"
+msgstr "Опубликованных постов нет"
+
+#: core/templates/core/dashboard.html:57
+msgid "Published posts from the last 30 days will appear here."
+msgstr "Здесь появятся опубликованные посты за последние 30 дней."
+
 #: core/templates/core/dashboard.html:53
 msgid "Rubric breakdown will appear here when the Posts module exists."
 msgstr "Разбивка по рубрикам появится здесь, когда модуль постов будет готов."
@@ -1041,6 +1057,10 @@ msgstr "Запланированных постов нет"
 #: core/templates/core/dashboard.html:66
 msgid "Scheduled posts will appear here when the Posts module exists."
 msgstr "Запланированные посты появятся здесь, когда модуль постов будет готов."
+
+#: core/templates/core/dashboard.html:84
+msgid "Failed and scheduled posts will appear here."
+msgstr "Здесь появятся посты с ошибкой и запланированные посты."
 
 #: core/templates/core/dashboard.html:74
 msgid "Promotions post"

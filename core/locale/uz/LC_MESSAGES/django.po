@@ -657,6 +657,10 @@ msgstr "Mahsulotlar"
 msgid "Posts"
 msgstr "Postlar"
 
+#: core/views/dashboard.py:73
+msgid "posts"
+msgstr "postlar"
+
 #: core/templates/core/base.html:32 core/templates/core/dashboard.html:22
 #: core/templates/core/post_detail.html:83
 #: core/templates/core/post_detail.html:140
@@ -896,6 +900,10 @@ msgid "Channel audience"
 msgstr "Kanal auditoriyasi"
 
 #: core/templates/core/dashboard.html:12
+msgid "subscribers"
+msgstr "obunaçilar"
+
+#: core/templates/core/dashboard.html:12
 msgid "Telegram audience not connected yet"
 msgstr "Telegram auditoriyasi hali ulanmagan"
 
@@ -957,6 +965,14 @@ msgstr "sönggi 30 kun"
 msgid "No posts yet"
 msgstr "Hozirça postlar yöq"
 
+#: core/templates/core/dashboard.html:56
+msgid "No published posts"
+msgstr "E’lon qilingan postlar yöq"
+
+#: core/templates/core/dashboard.html:57
+msgid "Published posts from the last 30 days will appear here."
+msgstr "Sönggi 30 kunda e’lon qilingan postlar şu yerda körinadi."
+
 #: core/templates/core/dashboard.html:53
 msgid "Rubric breakdown will appear here when the Posts module exists."
 msgstr "Postlar moduli işlagaç, rubrikalar böyiça taqsimot şu yerda körinadi."
@@ -980,6 +996,10 @@ msgstr "Rejalaştirilgan postlar yöq"
 #: core/templates/core/dashboard.html:66
 msgid "Scheduled posts will appear here when the Posts module exists."
 msgstr "Postlar moduli işlagaç, rejalaştirilgan postlar şu yerda körinadi."
+
+#: core/templates/core/dashboard.html:84
+msgid "Failed and scheduled posts will appear here."
+msgstr "Xato va rejalaştirilgan postlar şu yerda körinadi."
 
 #: core/templates/core/dashboard.html:74
 msgid "Promotions post"

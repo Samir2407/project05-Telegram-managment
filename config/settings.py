@@ -111,6 +111,8 @@ LANGUAGES = [
     ('uz', 'Uzbek'),
 ]
 
+LOCALE_PATHS = [BASE_DIR / 'core' / 'locale']
+
 TIME_ZONE = 'Asia/Tashkent'
 
 USE_I18N = True
