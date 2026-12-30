@@ -3,6 +3,7 @@ from decimal import Decimal
 
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
+from django.db.utils import OperationalError, ProgrammingError
 from django.utils import timezone
 
 from core.models import (
@@ -236,11 +237,16 @@ class Command(BaseCommand):
     help = "Create a self-contained demo dataset in an empty database."
 
     def handle(self, *args, **options):
-        existing = [
-            str(model._meta.verbose_name_plural)
-            for model in SEEDED_MODELS
-            if model.objects.exists()
-        ]
+        try:
+            existing = [
+                str(model._meta.verbose_name_plural)
+                for model in SEEDED_MODELS
+                if model.objects.exists()
+            ]
+        except (OperationalError, ProgrammingError) as error:
+            raise CommandError(
+                "Database is not migrated. Run `python manage.py migrate` first."
+            ) from error
         if existing:
             raise CommandError(
                 "seed_demo only runs on an empty database; found existing data in: "
