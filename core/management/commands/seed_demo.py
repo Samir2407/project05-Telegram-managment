@@ -22,8 +22,8 @@ from core.models import (
 )
 
 CITIES = (
-    ("Fergana", "fergana"),
-    ("Kokand", "qoqon"),
+    ("Fergana", "#fergana"),
+    ("Kokand", "#qoqon"),
 )
 
 # name, city, address, is_active, is_new

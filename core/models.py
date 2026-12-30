@@ -12,6 +12,12 @@ class City(models.Model):
     class Meta:
         verbose_name_plural = "cities"
         ordering = ["name"]
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(hashtag__startswith="#"),
+                name="city_hashtag_starts_with_hash",
+            ),
+        ]
 
     def __str__(self):
         return self.name
