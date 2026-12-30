@@ -27,6 +27,8 @@ npm run dev:css
 uv run ruff check
 # Run Django system checks
 uv run python manage.py check
+# Fill an empty database with demo data
+uv run python manage.py seed_demo
 ```
 
 No automated tests yet.

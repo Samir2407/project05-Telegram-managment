@@ -45,7 +45,13 @@ Learn more in the [technical documentation](docs/DEVELOPMENT.md). Assignment bri
    docker compose exec web python manage.py createsuperuser
    ```
 
-4. The app is served at <http://localhost:8000>.
+4. Optional: to explore the app with demo data, load it into an empty database (the command refuses if catalog or post data already exists):
+
+   ```bash
+   docker compose exec web python manage.py seed_demo
+   ```
+
+5. The app is served at <http://localhost:8000>.
 
 ## Architecture
 
