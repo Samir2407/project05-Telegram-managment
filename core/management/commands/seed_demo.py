@@ -26,6 +26,7 @@ from core.models import (
 CITIES = (
     ("Farğona", "#farğona"),
     ("Qöqon", "#qöqon"),
+    ("Rışton", "#rışton"),
 )
 
 # name, city, address, is_active, is_new
@@ -35,6 +36,9 @@ STORES = (
     ("Qöqon Bozori", "Qöqon", "Turkiston 5", True, False),
     ("Qöqon Supermarketi", "Qöqon", "Istiqlol 77", True, True),
     ("Çorsu Mini Bozori", "Farğona", "Navoiy 31", False, False),
+    ("Rışton Dehqon Bozori", "Rışton", "Navoiy 9", True, False),
+    ("Rışton Markazi", "Rışton", "Mustaqillik 45", True, True),
+    ("Qöqon Markazi", "Qöqon", "Istiqlol 12", True, False),
 )
 
 # name, size, unit, category, brand, base price in UZS, Russian name
@@ -44,13 +48,13 @@ PRODUCTS = (
     ("Smetana", "0.4", Unit.KG, "Sut mahsulotlari", "Farğona Dehqon", 18000, "Сметана"),
     ("Non", "1", Unit.PCS, "Oziq-ovqat", None, 4000, "Хлеб"),
     ("Buğdoy uni", "1", Unit.KG, "Oziq-ovqat", "Qöqon Oziq", 8000, "Пшеничная мука"),
-    ("Oq guruch", "1", Unit.KG, "Oziq-ovqat", "Qöqon Oziq", 15000, "Белый рис"),
+    ("Oq guruç", "1", Unit.KG, "Oziq-ovqat", "Qöqon Oziq", 15000, "Белый рис"),
     ("Kungaboqar yoği", "1", Unit.L, "Oziq-ovqat", "Qöqon Oziq", 20000, "Подсолнечное масло"),
     ("Quritilgan örik", "0.5", Unit.KG, "Oziq-ovqat", None, 40000, "Курага"),
-    ("Kök çoy", "0.1", Unit.KG, "Ichimliklar", "Vodiy", 25000, "Зелёный чай"),
-    ("Qora çoy", "0.1", Unit.KG, "Ichimliklar", "Vodiy", 28000, "Чёрный чай"),
-    ("Ichimlik suvi", "1.5", Unit.L, "Ichimliklar", "Vodiy", 3000, "Питьевая вода"),
-    ("Olma şarbati", "1", Unit.L, "Ichimliklar", "Farğona Dehqon", 15000, "Яблочный сок"),
+    ("Kök çoy", "0.1", Unit.KG, "Içimliklar", "Vodiy", 25000, "Зелёный чай"),
+    ("Qora çoy", "0.1", Unit.KG, "Içimliklar", "Vodiy", 28000, "Чёрный чай"),
+    ("Içimlik suvi", "1.5", Unit.L, "Içimliklar", "Vodiy", 3000, "Питьевая вода"),
+    ("Olma şarbati", "1", Unit.L, "Içimliklar", "Farğona Dehqon", 15000, "Яблочный сок"),
     ("Kir yuviş kukuni", "1", Unit.KG, "Uy kimyosi", "Vodiy", 18000, "Стиральный порошок"),
     (
         "Idiş yuviş vositasi",
@@ -62,13 +66,29 @@ PRODUCTS = (
         "Средство для мытья посуды",
     ),
     ("Qöl sovuni", "0.3", Unit.L, "Uy kimyosi", "Farğona Dehqon", 8000, "Жидкое мыло"),
+    ("Tvorog", "0.2", Unit.KG, "Sut mahsulotlari", "Farğona Dehqon", 16000, "Творог"),
+    ("Qaymoq", "0.2", Unit.L, "Sut mahsulotlari", "Farğona Dehqon", 14000, "Сливки"),
+    ("Pişloq", "0.3", Unit.KG, "Sut mahsulotlari", "Farğona Dehqon", 42000, "Сыр"),
+    ("Tuxum", "10", Unit.PCS, "Oziq-ovqat", None, 18000, "Яйца"),
+    ("Makaron", "0.5", Unit.KG, "Oziq-ovqat", "Qöqon Oziq", 9000, "Макароны"),
+    ("Moş", "1", Unit.KG, "Oziq-ovqat", "Qöqon Oziq", 14000, "Маш"),
+    ("Loviya", "1", Unit.KG, "Oziq-ovqat", "Qöqon Oziq", 18000, "Фасоль"),
+    ("Şakar", "1", Unit.KG, "Oziq-ovqat", "Qöqon Oziq", 13000, "Сахар"),
+    ("Limonad", "1", Unit.L, "Içimliklar", "Vodiy", 12000, "Лимонад"),
+    ("Qaraqat şarbati", "1", Unit.L, "Içimliklar", "Farğona Dehqon", 17000, "Смородиновый сок"),
+    ("Şampun", "0.4", Unit.L, "Uy kimyosi", "Vodiy", 22000, "Шампунь"),
+    ("Şokolad", "0.1", Unit.KG, "Şirinliklar", "Qöqon Oziq", 25000, "Шоколад"),
+    ("Peçenye", "0.3", Unit.KG, "Şirinliklar", "Qöqon Oziq", 16000, "Печенье"),
+    ("Murabbo", "0.5", Unit.KG, "Şirinliklar", None, 22000, "Варенье"),
+    ("Halva", "0.3", Unit.KG, "Şirinliklar", "Vodiy", 28000, "Халва"),
 )
 
 DESCRIPTIONS = {
-    "Sut mahsulotlari": "Mahalliy ishlab çiqarilgan, har kuni ertalab yangi yetkazib beriladi.",
+    "Sut mahsulotlari": "Mahalliy işlab çiqarilgan, har kuni ertalab yangi yetkazib beriladi.",
     "Oziq-ovqat": "Farğona vodiysi oşxonasining asosiy mahsuloti.",
-    "Ichimliklar": "Butun oila uchun maşhur tanlov.",
-    "Uy kimyosi": "Uy uchun kundalik zarur mahsulot.",
+    "Içimliklar": "Butun oila uçun maşhur tanlov.",
+    "Uy kimyosi": "Uy uçun kundalik zarur mahsulot.",
+    "Şirinliklar": "Bayram va kundalik çoy damlaş uçun şirin taomlar.",
 }
 
 PRICE_MULTIPLIERS = (
@@ -77,6 +97,9 @@ PRICE_MULTIPLIERS = (
     Decimal("0.98"),
     Decimal("1.08"),
     Decimal("1.04"),
+    Decimal("0.96"),
+    Decimal("1.06"),
+    Decimal("1.00"),
 )
 
 HISTORY_DAYS = 90
@@ -88,7 +111,7 @@ BASKETS = (
             ("Sut", 2),
             ("Non", 4),
             ("Buğdoy uni", 2),
-            ("Oq guruch", 1),
+            ("Oq guruç", 1),
             ("Kungaboqar yoği", 1),
             ("Kök çoy", 1),
             ("Kir yuviş kukuni", 1),
@@ -123,12 +146,12 @@ POSTS = (
         Post.Status.PUBLISHED,
         Rubric.PROMO,
         Language.UZ,
-        "Hafta oxiri chegirmalari boshlandi. Sut va Oq guruch Iskandar Bozori va "
-        "Farğona Markazida dushanbagacha arzonroq. Xarid qilishdan oldin joriy "
-        "narxlarni tekshiring.",
+        "Hafta oxiri çegirmalari başlandi. Sut va Oq guruç Iskandar Bozori va "
+        "Farğona Markazida duşanbagaça arzonroq. Xarid qilişdan oldin joriy "
+        "narxlarni tekşiring.",
         ("Farğona", "Qöqon"),
         ("Iskandar Bozori", "Farğona Markazi"),
-        ("Sut", "Oq guruch"),
+        ("Sut", "Oq guruç"),
         "",
         1,
     ),
@@ -136,11 +159,11 @@ POSTS = (
         Post.Status.PUBLISHED,
         Rubric.PRICE,
         Language.UZ,
-        "Oq guruch narxlari bu hafta vodiy bo'ylab: Qöqon Supermarketi eng arzon, "
-        "Farğona Markazi esa biroz qimmatroq. To'liq narx tarixi mahsulot sahifasida.",
+        "Oq guruç narxlari bu hafta vodiy böylab: Qöqon Supermarketi eng arzon, "
+        "Farğona Markazi esa biroz qimmatroq. Töliq narx tarixi mahsulot sahifasida.",
         ("Farğona", "Qöqon"),
         ("Qöqon Supermarketi", "Farğona Markazi"),
-        ("Oq guruch",),
+        ("Oq guruç",),
         "",
         4,
     ),
@@ -149,10 +172,10 @@ POSTS = (
         Rubric.COMPARE,
         Language.UZ,
         "Haftalik oila savati endi Qöqon Bozorida arzonroq. Savatga sut, non, buğdoy "
-        "uni, oq guruch, kungaboqar yoği va bir necha uy buyumlari kiradi.",
+        "uni, oq guruç, kungaboqar yoği va bir neça uy buyumlari kiradi.",
         ("Farğona", "Qöqon"),
         ("Qöqon Bozori", "Iskandar Bozori"),
-        ("Sut", "Non", "Buğdoy uni", "Oq guruch"),
+        ("Sut", "Non", "Buğdoy uni", "Oq guruç"),
         "",
         9,
     ),
@@ -160,7 +183,7 @@ POSTS = (
         Post.Status.PUBLISHED,
         Rubric.REVIEW,
         Language.UZ,
-        "Biz Kök çoyning uchta brendini solishtirdik. Vodiy hidi eng yaxshi saqlanadi, "
+        "Biz Kök çoyning uçta brendini soliştirdik. Vodiy hidi eng yaxşi saqlanadi, "
         "narxi esa oxirgi oy davomida barqaror qoldi.",
         ("Farğona",),
         ("Farğona Markazi",),
@@ -172,8 +195,8 @@ POSTS = (
         Post.Status.PUBLISHED,
         Rubric.TIP,
         Language.UZ,
-        "Oddiy maslahat: quritilgan örikni quyosh nuridan uzoqda, yopiq idishda saqlang. "
-        "Ular uzoqroq yumshoq va rangini saqlab qoladi.",
+        "Oddiy maslahat: quritilgan örikni quyoş nuridan uzoqda, yopiq idişda saqlang. "
+        "Ular uzoqroq yumşoq va rangini saqlab qoladi.",
         ("Qöqon",),
         ("Qöqon Bozori",),
         ("Quritilgan örik",),
@@ -184,8 +207,8 @@ POSTS = (
         Post.Status.PUBLISHED,
         Rubric.PROMO,
         Language.UZ,
-        "Sut Iskandar Bozorida ertagacha chegirmada. Chegirma tez tugaydi, xarid "
-        "qilishdan oldin joriy narxni tekshiring.",
+        "Sut Iskandar Bozorida ertagaça çegirmada. Çegirma tez tugaydi, xarid "
+        "qilişdan oldin joriy narxni tekşiring.",
         ("Farğona",),
         ("Iskandar Bozori",),
         ("Sut",),
@@ -196,8 +219,8 @@ POSTS = (
         Post.Status.PUBLISHED,
         Rubric.NEWS,
         Language.UZ,
-        "Qöqon Bozori endi ish kunlari bir soat ertaroq ochiladi. Dökon yangi ish "
-        "vaqti bilan katalogda ko'rsatilgan.",
+        "Qöqon Bozori endi iş kunlari bir soat ertaroq oçiladi. Dökon yangi iş "
+        "vaqti bilan katalogda körsatilgan.",
         ("Qöqon",),
         ("Qöqon Bozori",),
         (),
@@ -208,11 +231,11 @@ POSTS = (
         Post.Status.PUBLISHED,
         Rubric.PROMO,
         Language.UZ,
-        "Oq guruch Farğona Markazida 5% arzonroq, Kök çoy esa bu hafta Qöqon "
-        "Supermarketida chegirmada.",
+        "Oq guruç Farğona Markazida 5% arzonroq, Kök çoy esa bu hafta Qöqon "
+        "Supermarketida çegirmada.",
         ("Farğona", "Qöqon"),
         ("Farğona Markazi", "Qöqon Supermarketi"),
-        ("Oq guruch", "Kök çoy"),
+        ("Oq guruç", "Kök çoy"),
         "",
         14,
     ),
@@ -220,7 +243,7 @@ POSTS = (
         Post.Status.PUBLISHED,
         Rubric.PRICE,
         Language.UZ,
-        "Kök çoy narxlari bu oy vodiy bo'ylab barqaror qoldi. Hozirda eng past "
+        "Kök çoy narxlari bu oy vodiy böylab barqaror qoldi. Hozirda eng past "
         "narx Qöqon Supermarketida.",
         ("Farğona", "Qöqon"),
         ("Qöqon Supermarketi",),
@@ -232,8 +255,8 @@ POSTS = (
         Post.Status.DRAFT,
         Rubric.NEWS,
         Language.UZ,
-        "Qöqon Supermarketining yangi filiali ochilishga tayyorlanmoqda. Manzil va "
-        "birinchi narxlarni tasdiqlangan zahoti ulashamiz.",
+        "Qöqon Supermarketining yangi filiali oçilişga tayyorlanmoqda. Manzil va "
+        "birinçi narxlarni tasdiqlangan zahoti ulaşamiz.",
         ("Qöqon",),
         ("Qöqon Supermarketi",),
         (),
@@ -244,8 +267,8 @@ POSTS = (
         Post.Status.DRAFT,
         Rubric.REVIEW,
         Language.UZ,
-        "Qora çoy solishtiruv: Farğona va Qöqondagi narxlarni hali tekshirmoqdamiz. "
-        "Oxirgi dökon ma'lumot bergach, qoralama tayyor bo'ladi.",
+        "Qora çoy soliştiruv: Farğona va Qöqondagi narxlarni hali tekşirmoqdamiz. "
+        "Oxirgi dökon ma'lumot bergaç, qoralama tayyor böladi.",
         ("Farğona", "Qöqon"),
         (),
         ("Qora çoy",),
@@ -256,8 +279,8 @@ POSTS = (
         Post.Status.FAILED,
         Rubric.NEWS,
         Language.UZ,
-        "Farğona Markazi endi yetkazib berish xizmatiga ega. Tushdan oldin berilgan "
-        "buyurtmalar shu kuni yetib boradi.",
+        "Farğona Markazi endi yetkazib beriş xizmatiga ega. Tuşdan oldin berilgan "
+        "buyurtmalar şu kuni yetib boradi.",
         ("Farğona",),
         ("Farğona Markazi",),
         (),
@@ -268,7 +291,7 @@ POSTS = (
         Post.Status.FAILED,
         Rubric.PROMO,
         Language.UZ,
-        "Tezkor chegirma: bugun faqat uy kimyosi mahsulotlariga 20% arzonlik.",
+        "Tezkor çegirma: bugun faqat uy kimyosi mahsulotlariga 20% arzonlik.",
         ("Farğona", "Qöqon"),
         ("Qöqon Supermarketi",),
         ("Kir yuviş kukuni", "Idiş yuviş vositasi", "Qöl sovuni"),
@@ -368,22 +391,27 @@ class Command(BaseCommand):
                 listing = Listing.objects.create(product=product, store=store, is_active=True)
                 listings[(product.name, store.name)] = listing
 
-        def add_price(listing, value, offset, recorded_offset):
-            listing.record_price(value, starts_at=today - timedelta(days=offset))
-            Price.objects.filter(
-                listing=listing,
-                seq=listing.latest_price_seq,
-            ).update(recorded_at=now - timedelta(days=recorded_offset))
-
         def seed_history(listing, base_price, store_index, rng):
             value = (base_price * PRICE_MULTIPLIERS[store_index]).quantize(Decimal("1"))
             low = (value * Decimal("0.9")).quantize(Decimal("1"))
             high = (value * Decimal("1.1")).quantize(Decimal("1"))
-            for offset in range(HISTORY_DAYS - 1, -1, -1):
+            prices = []
+            for seq, offset in enumerate(range(HISTORY_DAYS - 1, -1, -1), start=1):
                 if offset < HISTORY_DAYS - 1:
                     swing = Decimal(rng.choice((-5, -3, -2, 2, 3, 5))) / 1000
                     value = min(max((value * (1 + swing)).quantize(Decimal("1")), low), high)
-                add_price(listing, value, offset, offset + rng.randint(0, 5))
+                prices.append(
+                    Price(
+                        listing=listing,
+                        seq=seq,
+                        value_uzs=value,
+                        starts_at=today - timedelta(days=offset),
+                        recorded_at=now - timedelta(days=offset + rng.randint(0, 5)),
+                    )
+                )
+            Price.objects.bulk_create(prices)
+            listing.latest_price_seq = len(prices)
+            listing.save(update_fields=["latest_price_seq", "updated_at"])
             return value
 
         rng = random.Random(20261231)
@@ -401,7 +429,7 @@ class Command(BaseCommand):
         # A few running promotions, one ending within 48 hours and one expired.
         promos = (
             ("Sut", "Iskandar Bozori", 3, -48, 20),
-            ("Oq guruch", "Farğona Markazi", 5, -72, 96),
+            ("Oq guruç", "Farğona Markazi", 5, -72, 96),
             ("Kök çoy", "Qöqon Supermarketi", 8, -24, None),
             ("Qora çoy", "Qöqon Bozori", 10, -240, -120),
         )
