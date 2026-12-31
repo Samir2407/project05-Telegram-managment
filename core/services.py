@@ -9,6 +9,15 @@ from django.utils.translation import gettext as _
 from .models import Listing, Post, Price, Promo
 
 
+def matches_search(search, *values):
+    """Case-insensitive substring match for Russian and Uzbek text.
+
+    SQLite's LIKE only folds ASCII case, so Cyrillic „кефир“/„Кефир“ would not match.
+    """
+    needle = search.casefold()
+    return any(needle in (value or "").casefold() for value in values)
+
+
 def fail_missed_scheduled():
     """Fail scheduled posts whose time passed before the worker published them."""
     return Post.objects.filter(

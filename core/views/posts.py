@@ -1,7 +1,7 @@
 from urllib.parse import urlencode
 
 from django.contrib import messages
-from django.db.models import Case, Count, IntegerField, Q, When
+from django.db.models import Case, Count, IntegerField, When
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -14,6 +14,7 @@ from django.views.decorators.http import require_POST
 from .. import telegram
 from ..forms import PostForm, ScheduleForm
 from ..models import Post, Rubric
+from ..services import matches_search
 
 POST_STATUS_FILTERS = [
     (Post.Status.DRAFT, gettext_lazy("Drafts")),
@@ -88,19 +89,18 @@ def post_list(request):
     if status:
         posts = posts.filter(status=status)
     if search:
-        rubric_values = [
-            value
-            for value, label in Rubric.choices
-            if search.casefold() in str(label).casefold()
+        rubric_labels = {value: str(label) for value, label in Rubric.choices}
+        posts = [
+            post
+            for post in posts
+            if matches_search(
+                search,
+                post.text,
+                post.extra_hashtags,
+                post.rubric,
+                rubric_labels.get(post.rubric, ""),
+            )
         ]
-        query = (
-            Q(text__icontains=search)
-            | Q(extra_hashtags__icontains=search)
-            | Q(rubric__icontains=search)
-        )
-        if rubric_values:
-            query |= Q(rubric__in=rubric_values)
-        posts = posts.filter(query)
 
     def list_url(status_value="", search_value=search):
         params = {}

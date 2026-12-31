@@ -9,7 +9,7 @@ from django.views.decorators.http import require_POST
 
 from ..forms import BasketForm, BasketItemForm, BasketItemQuantityForm
 from ..models import Basket, BasketItem
-from ..services import get_basket_comparison
+from ..services import get_basket_comparison, matches_search
 
 
 def build_basket_detail_url(basket_id, tab=None, store=None):
@@ -27,7 +27,7 @@ def basket_list(request):
     search = request.GET.get("search", "").strip()
     baskets = Basket.objects.annotate(item_count=Count("items")).order_by("name")
     if search:
-        baskets = baskets.filter(name__icontains=search)
+        baskets = [basket for basket in baskets if matches_search(search, basket.name)]
     return render(
         request,
         "core/basket_list.html",

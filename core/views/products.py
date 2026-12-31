@@ -6,7 +6,7 @@ from django.utils.translation import gettext as _
 
 from ..forms import ProductForm
 from ..models import Category, Product
-from ..services import get_price_chart_data, get_product_comparison
+from ..services import get_price_chart_data, get_product_comparison, matches_search
 
 
 def product_list(request):
@@ -27,12 +27,17 @@ def product_list(request):
         .order_by("name")
     )
     if search:
-        products = products.filter(
-            Q(name__icontains=search)
-            | Q(name_ru__icontains=search)
-            | Q(brand__name__icontains=search)
-            | Q(category__name__icontains=search)
-        )
+        products = [
+            product
+            for product in products
+            if matches_search(
+                search,
+                product.name,
+                product.name_ru,
+                product.brand.name if product.brand else "",
+                product.category.name,
+            )
+        ]
     if category is not None:
         products = products.filter(category=category)
 

@@ -1,10 +1,10 @@
 from django.contrib import messages
-from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.translation import gettext as _
 
 from ..forms import StoreForm
 from ..models import City, Store
+from ..services import matches_search
 
 
 def store_list(request):
@@ -14,11 +14,11 @@ def store_list(request):
     city = cities.filter(pk=city_id).first() if city_id.isdigit() else None
     stores = Store.objects.select_related("city").order_by("name")
     if search:
-        stores = stores.filter(
-            Q(name__icontains=search)
-            | Q(address__icontains=search)
-            | Q(city__name__icontains=search)
-        )
+        stores = [
+            store
+            for store in stores
+            if matches_search(search, store.name, store.address, store.city.name)
+        ]
     if city is not None:
         stores = stores.filter(city=city)
     return render(
