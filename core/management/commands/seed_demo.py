@@ -122,9 +122,10 @@ POSTS = (
     (
         Post.Status.PUBLISHED,
         Rubric.PROMO,
-        Language.EN,
-        "Weekend deals are live. Sut and Oq guruch are cheaper at Iskandar Bozori "
-        "and Farğona Markazi until Monday. Check the current prices before you shop.",
+        Language.UZ,
+        "Hafta oxiri chegirmalari boshlandi. Sut va Oq guruch Iskandar Bozori va "
+        "Farğona Markazida dushanbagacha arzonroq. Xarid qilishdan oldin joriy "
+        "narxlarni tekshiring.",
         ("Farğona", "Qöqon"),
         ("Iskandar Bozori", "Farğona Markazi"),
         ("Sut", "Oq guruch"),
@@ -134,9 +135,9 @@ POSTS = (
     (
         Post.Status.PUBLISHED,
         Rubric.PRICE,
-        Language.EN,
-        "Oq guruch prices across the valley this week: Qöqon Supermarketi is the cheapest, "
-        "while Farğona Markazi asks a little more. The full price history is on the product page.",
+        Language.UZ,
+        "Oq guruch narxlari bu hafta vodiy bo'ylab: Qöqon Supermarketi eng arzon, "
+        "Farğona Markazi esa biroz qimmatroq. To'liq narx tarixi mahsulot sahifasida.",
         ("Farğona", "Qöqon"),
         ("Qöqon Supermarketi", "Farğona Markazi"),
         ("Oq guruch",),
@@ -146,9 +147,9 @@ POSTS = (
     (
         Post.Status.PUBLISHED,
         Rubric.COMPARE,
-        Language.EN,
-        "Our Haftalik oila savati now costs less at Qöqon Bozori. The basket includes sut, "
-        "non, buğdoy uni, oq guruch, kungaboqar yoği and a few household essentials.",
+        Language.UZ,
+        "Haftalik oila savati endi Qöqon Bozorida arzonroq. Savatga sut, non, buğdoy "
+        "uni, oq guruch, kungaboqar yoği va bir necha uy buyumlari kiradi.",
         ("Farğona", "Qöqon"),
         ("Qöqon Bozori", "Iskandar Bozori"),
         ("Sut", "Non", "Buğdoy uni", "Oq guruch"),
@@ -158,9 +159,9 @@ POSTS = (
     (
         Post.Status.PUBLISHED,
         Rubric.REVIEW,
-        Language.EN,
-        "We compared three brands of Kök çoy. Vodiy keeps its aroma best, and the price "
-        "has stayed steady for the last month.",
+        Language.UZ,
+        "Biz Kök çoyning uchta brendini solishtirdik. Vodiy hidi eng yaxshi saqlanadi, "
+        "narxi esa oxirgi oy davomida barqaror qoldi.",
         ("Farğona",),
         ("Farğona Markazi",),
         ("Kök çoy",),
@@ -170,9 +171,9 @@ POSTS = (
     (
         Post.Status.PUBLISHED,
         Rubric.TIP,
-        Language.EN,
-        "A simple tip: keep quritilgan örik in a closed jar away from sunlight. "
-        "They stay soft longer and keep their colour.",
+        Language.UZ,
+        "Oddiy maslahat: quritilgan örikni quyosh nuridan uzoqda, yopiq idishda saqlang. "
+        "Ular uzoqroq yumshoq va rangini saqlab qoladi.",
         ("Qöqon",),
         ("Qöqon Bozori",),
         ("Quritilgan örik",),
@@ -182,9 +183,9 @@ POSTS = (
     (
         Post.Status.PUBLISHED,
         Rubric.PROMO,
-        Language.EN,
-        "Sut is on offer at Iskandar Bozori until tomorrow. The discount ends soon, "
-        "so check the current price before you shop.",
+        Language.UZ,
+        "Sut Iskandar Bozorida ertagacha chegirmada. Chegirma tez tugaydi, xarid "
+        "qilishdan oldin joriy narxni tekshiring.",
         ("Farğona",),
         ("Iskandar Bozori",),
         ("Sut",),
@@ -194,9 +195,9 @@ POSTS = (
     (
         Post.Status.PUBLISHED,
         Rubric.NEWS,
-        Language.EN,
-        "Qöqon Bozori now opens an hour earlier on weekdays. The store is listed in the "
-        "directory with its new hours.",
+        Language.UZ,
+        "Qöqon Bozori endi ish kunlari bir soat ertaroq ochiladi. Dökon yangi ish "
+        "vaqti bilan katalogda ko'rsatilgan.",
         ("Qöqon",),
         ("Qöqon Bozori",),
         (),
@@ -206,9 +207,9 @@ POSTS = (
     (
         Post.Status.PUBLISHED,
         Rubric.PROMO,
-        Language.EN,
-        "Oq guruch is 5% cheaper at Farğona Markazi, and Kök çoy is on offer at "
-        "Qöqon Supermarketi this week.",
+        Language.UZ,
+        "Oq guruch Farğona Markazida 5% arzonroq, Kök çoy esa bu hafta Qöqon "
+        "Supermarketida chegirmada.",
         ("Farğona", "Qöqon"),
         ("Farğona Markazi", "Qöqon Supermarketi"),
         ("Oq guruch", "Kök çoy"),
@@ -218,9 +219,9 @@ POSTS = (
     (
         Post.Status.PUBLISHED,
         Rubric.PRICE,
-        Language.EN,
-        "Kök çoy prices have stayed steady across the valley this month. "
-        "Qöqon Supermarketi currently has the lowest price.",
+        Language.UZ,
+        "Kök çoy narxlari bu oy vodiy bo'ylab barqaror qoldi. Hozirda eng past "
+        "narx Qöqon Supermarketida.",
         ("Farğona", "Qöqon"),
         ("Qöqon Supermarketi",),
         ("Kök çoy",),
@@ -230,9 +231,9 @@ POSTS = (
     (
         Post.Status.DRAFT,
         Rubric.NEWS,
-        Language.EN,
-        "A new Qöqon Supermarketi branch is preparing to open. We will share the address "
-        "and the first prices as soon as they are confirmed.",
+        Language.UZ,
+        "Qöqon Supermarketining yangi filiali ochilishga tayyorlanmoqda. Manzil va "
+        "birinchi narxlarni tasdiqlangan zahoti ulashamiz.",
         ("Qöqon",),
         ("Qöqon Supermarketi",),
         (),
@@ -242,9 +243,9 @@ POSTS = (
     (
         Post.Status.DRAFT,
         Rubric.REVIEW,
-        Language.EN,
-        "Qora çoy comparison: we are still checking prices in Farğona and Qöqon. "
-        "The draft will be ready once the last store reports.",
+        Language.UZ,
+        "Qora çoy solishtiruv: Farğona va Qöqondagi narxlarni hali tekshirmoqdamiz. "
+        "Oxirgi dökon ma'lumot bergach, qoralama tayyor bo'ladi.",
         ("Farğona", "Qöqon"),
         (),
         ("Qora çoy",),
@@ -254,9 +255,9 @@ POSTS = (
     (
         Post.Status.FAILED,
         Rubric.NEWS,
-        Language.EN,
-        "Farğona Markazi has a new delivery service. Orders placed before noon arrive "
-        "the same day.",
+        Language.UZ,
+        "Farğona Markazi endi yetkazib berish xizmatiga ega. Tushdan oldin berilgan "
+        "buyurtmalar shu kuni yetib boradi.",
         ("Farğona",),
         ("Farğona Markazi",),
         (),
@@ -266,8 +267,8 @@ POSTS = (
     (
         Post.Status.FAILED,
         Rubric.PROMO,
-        Language.EN,
-        "Flash sale: 20% off uy kimyosi products today only.",
+        Language.UZ,
+        "Tezkor chegirma: bugun faqat uy kimyosi mahsulotlariga 20% arzonlik.",
         ("Farğona", "Qöqon"),
         ("Qöqon Supermarketi",),
         ("Kir yuviş kukuni", "Idiş yuviş vositasi", "Qöl sovuni"),
