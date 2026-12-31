@@ -17,11 +17,6 @@
   <aside class="sidebar">
     <a class="brand" href="{% url 'dashboard' %}"><i class="brand__mark"><span data-icon="logo"></span></i>Valley Deals</a>
 
-    <form class="search-field sidebar-search" action="{% url 'product_list' %}" method="get" role="search">
-      <i data-icon="search"></i>
-      <input type="search" name="search" value="{{ request.GET.search }}" placeholder="{% trans "Search products" %}" aria-label="{% trans "Search products" %}" autocomplete="off">
-    </form>
-
     <a class="nav-item{% if url_name == 'dashboard' %} is-active{% endif %}" data-section="dashboard" href="{% url 'dashboard' %}" aria-label="{% trans "Dashboard" %}" title="{% trans "Dashboard" %}">
       <i data-icon="grid"></i><span class="nav-item__label">{% trans "Dashboard" %}</span>
     </a>

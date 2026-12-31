@@ -1,0 +1,32 @@
+{% load i18n %}
+<div class="catalog-toolbar">
+  {% if show_search %}
+  <form class="search-field catalog-toolbar__search" method="get" role="search">
+    <i data-icon="search"></i>
+    <input type="search" name="search" value="{{ search }}" placeholder="{{ search_placeholder }}" aria-label="{{ search_placeholder }}" autocomplete="off">
+    {% if filter_name and filter_value %}<input type="hidden" name="{{ filter_name }}" value="{{ filter_value }}">{% endif %}
+  </form>
+  {% endif %}
+  {% if filter_name %}
+  <div class="catalog-toolbar__filters">
+    {% if filter_tabs %}
+    <nav class="filter-tabs" aria-label="{{ filter_label }}">
+      {% for tab in filter_tabs %}
+      <a class="{% if tab.active %}is-active{% endif %}" href="{{ tab.url }}">{{ tab.label }}</a>
+      {% endfor %}
+    </nav>
+    {% else %}
+    <form class="filter-field catalog-toolbar__filter{% if filter_value %} is-active{% endif %}" method="get">
+      <i data-icon="filter"></i>
+      <select name="{{ filter_name }}" aria-label="{{ filter_label }}" onchange="this.form.submit()">
+        <option value="">{{ filter_all_label }}</option>
+        {% for option in filter_options %}
+        <option value="{{ option.pk }}"{% if option.pk|stringformat:"s" == filter_value %} selected{% endif %}>{{ option }}</option>
+        {% endfor %}
+      </select>
+      {% if search %}<input type="hidden" name="search" value="{{ search }}">{% endif %}
+    </form>
+    {% endif %}
+  </div>
+  {% endif %}
+</div>

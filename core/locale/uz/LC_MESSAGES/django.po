@@ -1688,3 +1688,27 @@ msgstr "Joriy rasm"
 
 msgid "Remove current photo"
 msgstr "Joriy rasmni öçiriş"
+
+msgid "Category"
+msgstr "Kategoriya"
+
+msgid "All categories"
+msgstr "Barcha kategoriyalar"
+
+msgid "City"
+msgstr "Şahar"
+
+msgid "All cities"
+msgstr "Barcha şaharlar"
+
+msgid "Search stores"
+msgstr "Dökonlarni qidiriş"
+
+msgid "Search baskets"
+msgstr "Savatlarni qidiriş"
+
+msgid "Search posts"
+msgstr "Postlarni qidiriş"
+
+msgid "No results for “%(query)s”"
+msgstr "“%(query)s” bo‘yicha natija yo‘q"

@@ -1760,3 +1760,27 @@ msgstr "Текущее фото"
 
 msgid "Remove current photo"
 msgstr "Удалить текущее фото"
+
+msgid "Category"
+msgstr "Категория"
+
+msgid "All categories"
+msgstr "Все категории"
+
+msgid "City"
+msgstr "Город"
+
+msgid "All cities"
+msgstr "Все города"
+
+msgid "Search stores"
+msgstr "Поиск магазинов"
+
+msgid "Search baskets"
+msgstr "Поиск корзин"
+
+msgid "Search posts"
+msgstr "Поиск постов"
+
+msgid "No results for “%(query)s”"
+msgstr "Нет результатов по запросу «%(query)s»"

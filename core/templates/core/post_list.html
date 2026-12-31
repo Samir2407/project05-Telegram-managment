@@ -19,12 +19,7 @@
     </form>
   </div>
 
-  <div class="filter-tabs" aria-label="{% trans "Filter posts by status" %}">
-    <a class="{% if not status %}is-active{% endif %}" href="{% url 'post_list' %}">{% trans "All" %}</a>
-    {% for value, label in status_filters %}
-    <a class="{% if status == value %}is-active{% endif %}" href="{% url 'post_list' %}?status={{ value }}">{{ label }}</a>
-    {% endfor %}
-  </div>
+  {% include "core/_list_toolbar.html" with show_search=True search=search filter_name="status" filter_value=status filter_label=status_filter_label filter_tabs=status_tabs %}
 
   {% if posts %}
   <div class="card-grid">
@@ -58,7 +53,11 @@
   <div class="empty-panel">
     <i data-icon="send"></i>
     <h2>{{ empty_message }}</h2>
+    {% if search %}
+    <p><a href="{% url 'post_list' %}">{% trans "Clear search" %}</a></p>
+    {% else %}
     <p>{% trans "Drafts, scheduled and published posts will appear here." %}</p>
+    {% endif %}
   </div>
   {% endif %}
 </section>

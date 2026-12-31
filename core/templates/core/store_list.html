@@ -4,7 +4,7 @@
 {% block title %}{% trans "Stores" %} · Valley Deals{% endblock %}
 
 {% block content %}
-<section class="view is-active page-view" id="stores">
+<section class="view is-active page-view page-view--toolbar" id="stores">
   <div class="page-header">
     <div class="product-icon"><i data-icon="store"></i></div>
     <div>
@@ -15,6 +15,8 @@
     <span class="page-header__meta">{% blocktrans count counter=stores|length trimmed %}{{ counter }} store{% plural %}{{ counter }} stores{% endblocktrans %}</span>
     <a class="button" href="{% url 'store_create' %}" data-modal><i data-icon="plus"></i>{% trans "Add store" %}</a>
   </div>
+
+  {% include "core/_list_toolbar.html" with show_search=True search=search filter_name="city" filter_label=city_label filter_all_label=city_all_label filter_value=city_id filter_options=cities %}
 
   {% if stores %}
   <div class="card-grid">
@@ -36,8 +38,13 @@
   {% else %}
   <div class="empty-panel">
     <i data-icon="store"></i>
+    {% if search %}
+    <h2>{% blocktrans with query=search %}No results for “{{ query }}”{% endblocktrans %}</h2>
+    <p><a href="{% url 'store_list' %}">{% trans "Clear search" %}</a></p>
+    {% else %}
     <h2>{% trans "No stores yet" %}</h2>
     <p>{% trans "Add the first store to start recording prices." %}</p>
+    {% endif %}
   </div>
   {% endif %}
 </section>

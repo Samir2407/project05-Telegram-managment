@@ -1,5 +1,7 @@
+from urllib.parse import urlencode
+
 from django.contrib import messages
-from django.db.models import Count
+from django.db.models import Case, Count, IntegerField, Q, When
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -24,6 +26,15 @@ EDITABLE_POST_STATUSES = {
     Post.Status.SCHEDULED,
     Post.Status.FAILED,
 }
+POST_STATUS_ORDER = Case(
+    When(status=Post.Status.FAILED, then=0),
+    When(status=Post.Status.PUBLISHING, then=1),
+    When(status=Post.Status.SCHEDULED, then=2),
+    When(status=Post.Status.DRAFT, then=3),
+    When(status=Post.Status.PUBLISHED, then=4),
+    default=5,
+    output_field=IntegerField(),
+)
 
 
 def post_problem(post):
@@ -69,10 +80,55 @@ def post_list(request):
     status = request.GET.get("status", "")
     if status not in dict(POST_STATUS_FILTERS):
         status = ""
+    search = request.GET.get("search", "").strip()
 
-    posts = Post.objects.annotate(city_count=Count("cities"))
+    posts = Post.objects.annotate(
+        city_count=Count("cities"), status_order=POST_STATUS_ORDER
+    ).order_by("status_order", "-scheduled_at", "-pk")
     if status:
         posts = posts.filter(status=status)
+    if search:
+        rubric_values = [
+            value
+            for value, label in Rubric.choices
+            if search.casefold() in str(label).casefold()
+        ]
+        query = (
+            Q(text__icontains=search)
+            | Q(extra_hashtags__icontains=search)
+            | Q(rubric__icontains=search)
+        )
+        if rubric_values:
+            query |= Q(rubric__in=rubric_values)
+        posts = posts.filter(query)
+
+    def list_url(status_value="", search_value=search):
+        params = {}
+        if status_value:
+            params["status"] = status_value
+        if search_value:
+            params["search"] = search_value
+        query = urlencode(params)
+        return reverse("post_list") + (f"?{query}" if query else "")
+
+    status_tabs = [
+        {"label": gettext_lazy("All"), "url": list_url(), "active": not status}
+    ]
+    status_tabs += [
+        {
+            "label": label,
+            "url": list_url(value),
+            "active": status == value,
+        }
+        for value, label in POST_STATUS_FILTERS
+    ]
+
+    if search:
+        empty_message = _("No results for “%(query)s”") % {"query": search}
+    elif status:
+        empty_message = _("No posts match this filter.")
+    else:
+        empty_message = _("No posts yet.")
 
     return render(
         request,
@@ -80,8 +136,11 @@ def post_list(request):
         {
             "posts": posts,
             "status": status,
-            "status_filters": POST_STATUS_FILTERS,
-            "empty_message": _("No posts yet.") if not status else _("No posts match this filter."),
+            "search": search,
+            "search_placeholder": _("Search posts"),
+            "status_filter_label": gettext_lazy("Filter posts by status"),
+            "status_tabs": status_tabs,
+            "empty_message": empty_message,
         },
     )
 

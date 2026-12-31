@@ -5,12 +5,17 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 
 from ..forms import ProductForm
-from ..models import Product
+from ..models import Category, Product
 from ..services import get_price_chart_data, get_product_comparison
 
 
 def product_list(request):
     search = request.GET.get("search", "").strip()
+    category_id = request.GET.get("category", "")
+    categories = Category.objects.filter(products__isnull=False).distinct()
+    category = (
+        categories.filter(pk=category_id).first() if category_id.isdigit() else None
+    )
     products = (
         Product.objects.select_related("category", "brand")
         .annotate(
@@ -28,6 +33,8 @@ def product_list(request):
             | Q(brand__name__icontains=search)
             | Q(category__name__icontains=search)
         )
+    if category is not None:
+        products = products.filter(category=category)
 
     return render(
         request,
@@ -35,6 +42,11 @@ def product_list(request):
         {
             "products": products,
             "search": search,
+            "categories": categories,
+            "category_id": str(category.pk) if category is not None else "",
+            "category_label": _("Category"),
+            "category_all_label": _("All categories"),
+            "search_placeholder": _("Search products"),
         },
     )
 

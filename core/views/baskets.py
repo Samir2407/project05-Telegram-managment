@@ -24,12 +24,17 @@ def build_basket_detail_url(basket_id, tab=None, store=None):
 
 
 def basket_list(request):
+    search = request.GET.get("search", "").strip()
     baskets = Basket.objects.annotate(item_count=Count("items")).order_by("name")
+    if search:
+        baskets = baskets.filter(name__icontains=search)
     return render(
         request,
         "core/basket_list.html",
         {
             "baskets": baskets,
+            "search": search,
+            "search_placeholder": _("Search baskets"),
         },
     )
 

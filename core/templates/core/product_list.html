@@ -4,7 +4,7 @@
 {% block title %}{% trans "Products" %} · Valley Deals{% endblock %}
 
 {% block content %}
-<section class="view is-active page-view" id="products">
+<section class="view is-active page-view page-view--toolbar" id="products">
   <div class="page-header">
     <div class="product-icon"><i data-icon="box"></i></div>
     <div>
@@ -15,6 +15,8 @@
     <span class="page-header__meta">{% blocktrans count counter=products|length trimmed %}{{ counter }} product{% plural %}{{ counter }} products{% endblocktrans %}</span>
     <a class="button" href="{% url 'product_create' %}" data-modal><i data-icon="plus"></i>{% trans "Add product" %}</a>
   </div>
+
+  {% include "core/_list_toolbar.html" with show_search=True filter_name="category" filter_label=category_label filter_all_label=category_all_label filter_value=category_id filter_options=categories search=search %}
 
   {% if products %}
   <div class="card-grid">
