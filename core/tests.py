@@ -8,7 +8,7 @@ from django.contrib.auth import get_user_model
 from django.db import IntegrityError, transaction
 from django.test import TestCase, override_settings
 from django.urls import reverse
-from django.utils import timezone
+from django.utils import timezone, translation
 
 from core import telegram, worker
 from core.models import (
@@ -309,8 +309,9 @@ class TelegramTests(CatalogTestCase):
 
     def test_check_hashtag(self):
         self.assertIsNone(telegram.check_hashtag("#qoqon"))
-        self.assertIn("must start", telegram.check_hashtag("qoqon"))
-        self.assertIn("letter", telegram.check_hashtag("#123"))
+        with translation.override("en"):
+            self.assertIn("must start", telegram.check_hashtag("qoqon"))
+            self.assertIn("letter", telegram.check_hashtag("#123"))
 
 
 class WorkerTests(CatalogTestCase):

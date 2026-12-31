@@ -86,7 +86,7 @@ Both are async and capable; aiogram was chosen because its dispatcher and filter
 
 ## Known limitations
 
-- No automated tests or CI.
+- No CI; the automated tests run locally.
 - Docker is a demo, not production: `DEBUG` is on, Django's development server serves the app, and there is no HTTPS or reverse proxy.
 - SQLite and one worker fit one operator and one channel; they are not built for concurrent writers or horizontal scaling.
 - Publishing is at-most-once and never late: a crash mid-send or downtime at publication time leaves the post `failed` for manual rescheduling, with no automatic retries.

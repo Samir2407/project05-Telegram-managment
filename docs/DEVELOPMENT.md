@@ -31,7 +31,7 @@ uv run python manage.py check
 uv run python manage.py seed_demo
 ```
 
-No automated tests yet.
+Run the test suite with `uv run python manage.py test`.
 
 ## Layout
 
