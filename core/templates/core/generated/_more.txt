@@ -1,0 +1,1 @@
+{% load i18n %}{% if omitted %}{% blocktrans with shown=shown total=total %}Showing the top {{ shown }} of {{ total }}.{% endblocktrans %}{% endif %}

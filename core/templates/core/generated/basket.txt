@@ -1,0 +1,4 @@
+{% load i18n %}{% autoescape off %}{% blocktrans with basket=basket.name city=city.name %}Where is the “{{ basket }}” basket cheapest in {{ city }}?{% endblocktrans %}
+{% for row in rows %}
+• {{ row.store_name }}: {{ row.total|floatformat:"0g" }} UZS
+{% endfor %}{% include "core/generated/_more.txt" %}{% endautoescape %}

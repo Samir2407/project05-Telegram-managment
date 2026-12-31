@@ -21,6 +21,7 @@ urlpatterns = [
     path("lookup/<str:kind>/", api.lookup, name="lookup"),
     path("posts/", posts.post_list, name="post_list"),
     path("posts/new/", posts.post_create, name="post_create"),
+    path("posts/generate/", posts.post_generate, name="post_generate"),
     path("posts/<int:pk>/", posts.post_detail, name="post_detail"),
     path("products/", products.product_list, name="product_list"),
     path("products/new/", products.product_create, name="product_create"),

@@ -1009,6 +1009,11 @@ a {
   justify-content: flex-end;
   gap: var(--space-5);
 }
+.form-actions__start {
+  display: flex;
+  gap: var(--space-5);
+  margin-right: auto;
+}
 
 .select-control {
   position: relative;
@@ -1514,15 +1519,6 @@ button.text-link {
   margin-right: var(--space-4);
 }
 
-.quick-action-form {
-  display: flex;
-  min-height: 0;
-}
-
-.quick-action-form .quick-action {
-  flex: 1;
-}
-
 .quick-action {
   border-radius: var(--radius-card);
   padding: var(--space-8);
@@ -1967,6 +1963,12 @@ button.text-link {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-6);
+}
+
+.settings-page__card .settings-row__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
 }
 
 .settings-page__card .settings-row__edit {

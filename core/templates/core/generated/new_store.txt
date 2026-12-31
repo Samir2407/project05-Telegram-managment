@@ -1,0 +1,6 @@
+{% load i18n %}{% autoescape off %}{% blocktrans with store=store.name %}New store: {{ store }}{% endblocktrans %}
+{% blocktrans with city=store.city.name %}City: {{ city }}{% endblocktrans %}{% if store.address %}
+{% blocktrans with address=store.address %}Address: {{ address }}{% endblocktrans %}{% endif %}{% if store.opening_date %}
+{% blocktrans with date=store.opening_date|date:"j F Y" %}Opening date: {{ date }}{% endblocktrans %}{% endif %}{% if store.map_url %}
+{% blocktrans with url=store.map_url %}Map: {{ url }}{% endblocktrans %}{% endif %}
+{% endautoescape %}

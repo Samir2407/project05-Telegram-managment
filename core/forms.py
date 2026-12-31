@@ -3,12 +3,14 @@ from django.contrib.auth.forms import AuthenticationForm
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
+from .generators import DEFAULT_LIMIT, RANKED_KINDS, GeneratorKind
 from .models import (
     Basket,
     BasketItem,
     Brand,
     Category,
     City,
+    Language,
     Listing,
     Post,
     Product,
@@ -222,6 +224,75 @@ class PostForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["rubric"].choices = [("", _("Choose a rubric")), *Rubric.choices]
+
+
+class GeneratorForm(forms.Form):
+    kind = forms.ChoiceField(choices=GeneratorKind.choices, widget=forms.HiddenInput)
+    language = forms.ChoiceField(choices=Language.choices, label=_("Language"))
+    limit = forms.IntegerField(
+        label=_("Show top N"),
+        min_value=1,
+        initial=DEFAULT_LIMIT,
+        required=False,
+    )
+    product = forms.ModelChoiceField(
+        queryset=Product.objects.all(),
+        label=_("Product"),
+        required=False,
+        widget=SearchSelect(),
+    )
+    basket = forms.ModelChoiceField(
+        queryset=Basket.objects.all(),
+        label=_("Basket"),
+        required=False,
+        widget=SelectWithChevron(),
+    )
+    city = forms.ModelChoiceField(
+        queryset=City.objects.all(),
+        label=_("City"),
+        required=False,
+        widget=SelectWithChevron(),
+    )
+    store = forms.ModelChoiceField(
+        queryset=Store.objects.filter(is_new=True),
+        label=_("Store"),
+        required=False,
+        widget=SelectWithChevron(),
+    )
+    promotion_source = forms.ChoiceField(
+        label=_("City or store"),
+        required=False,
+        widget=SelectWithChevron(),
+    )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        kind = self.data.get("kind", "") if self.is_bound else self.initial.get("kind", "")
+
+        self.fields["store"].queryset = Store.objects.filter(is_new=True).select_related(
+            "city"
+        )
+        self.fields["store"].empty_label = _("Choose a store marked as new")
+        self.fields["promotion_source"].choices = [
+            (
+                _("Cities"),
+                [(f"city:{city.pk}", city.name) for city in City.objects.all()],
+            ),
+            (
+                _("Stores"),
+                [
+                    (f"store:{store.pk}", f"{store.name} · {store.city.name}")
+                    for store in Store.objects.select_related("city")
+                ],
+            ),
+        ]
+
+        self.fields["product"].required = kind == GeneratorKind.PRICE
+        self.fields["basket"].required = kind == GeneratorKind.BASKET
+        self.fields["city"].required = kind == GeneratorKind.BASKET
+        self.fields["store"].required = kind == GeneratorKind.NEW_STORE
+        self.fields["promotion_source"].required = kind == GeneratorKind.PROMOTION
+        self.fields["limit"].required = kind in RANKED_KINDS
 
 
 class ScheduleForm(forms.Form):

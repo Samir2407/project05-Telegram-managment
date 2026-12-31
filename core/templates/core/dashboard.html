@@ -88,38 +88,22 @@
   </div>
 
   <div class="dashboard__quick-actions">
-    <form class="quick-action-form" method="post" action="{% url 'post_create' %}">
-      {% csrf_token %}
-      <input type="hidden" name="rubric" value="{{ quick_actions.promotions.rubric }}">
-      <button class="quick-action" type="submit" style="--entity-color: var({{ quick_actions.promotions.color }})">
-        <div class="quick-action__icon"><i data-icon="percent"></i></div>
-        <div><b class="quick-action__title">{% trans "Promotions post" %}</b><span class="quick-action__subtitle">{% trans "From active deals" %}</span></div>
-      </button>
-    </form>
-    <form class="quick-action-form" method="post" action="{% url 'post_create' %}">
-      {% csrf_token %}
-      <input type="hidden" name="rubric" value="{{ quick_actions.prices.rubric }}">
-      <button class="quick-action" type="submit" style="--entity-color: var({{ quick_actions.prices.color }})">
-        <div class="quick-action__icon"><i data-icon="trend"></i></div>
-        <div><b class="quick-action__title">{% trans "Price post" %}</b><span class="quick-action__subtitle">{% trans "One product, all stores" %}</span></div>
-      </button>
-    </form>
-    <form class="quick-action-form" method="post" action="{% url 'post_create' %}">
-      {% csrf_token %}
-      <input type="hidden" name="rubric" value="{{ quick_actions.basket.rubric }}">
-      <button class="quick-action" type="submit" style="--entity-color: var({{ quick_actions.basket.color }})">
-        <div class="quick-action__icon"><i data-icon="basket"></i></div>
-        <div><b class="quick-action__title">{% trans "Basket ranking" %}</b><span class="quick-action__subtitle">{% trans "Cheapest store" %}</span></div>
-      </button>
-    </form>
-    <form class="quick-action-form" method="post" action="{% url 'post_create' %}">
-      {% csrf_token %}
-      <input type="hidden" name="rubric" value="{{ quick_actions.news.rubric }}">
-      <button class="quick-action" type="submit" style="--entity-color: var({{ quick_actions.news.color }})">
-        <div class="quick-action__icon"><i data-icon="sparkle"></i></div>
-        <div><b class="quick-action__title">{% trans "New store" %}</b><span class="quick-action__subtitle">{% trans "Opening announcement" %}</span></div>
-      </button>
-    </form>
+    <a class="quick-action" href="{% url 'post_generate' %}?type={{ quick_actions.promotions.kind }}" data-modal style="--entity-color: var({{ quick_actions.promotions.color }})">
+      <div class="quick-action__icon"><i data-icon="percent"></i></div>
+      <div><b class="quick-action__title">{% trans "Promotions post" %}</b><span class="quick-action__subtitle">{% trans "From active deals" %}</span></div>
+    </a>
+    <a class="quick-action" href="{% url 'post_generate' %}?type={{ quick_actions.prices.kind }}" data-modal style="--entity-color: var({{ quick_actions.prices.color }})">
+      <div class="quick-action__icon"><i data-icon="trend"></i></div>
+      <div><b class="quick-action__title">{% trans "Price post" %}</b><span class="quick-action__subtitle">{% trans "One product, all stores" %}</span></div>
+    </a>
+    <a class="quick-action" href="{% url 'post_generate' %}?type={{ quick_actions.basket.kind }}" data-modal style="--entity-color: var({{ quick_actions.basket.color }})">
+      <div class="quick-action__icon"><i data-icon="basket"></i></div>
+      <div><b class="quick-action__title">{% trans "Basket ranking" %}</b><span class="quick-action__subtitle">{% trans "Cheapest store" %}</span></div>
+    </a>
+    <a class="quick-action" href="{% url 'post_generate' %}?type={{ quick_actions.news.kind }}" data-modal style="--entity-color: var({{ quick_actions.news.color }})">
+      <div class="quick-action__icon"><i data-icon="sparkle"></i></div>
+      <div><b class="quick-action__title">{% trans "New store" %}</b><span class="quick-action__subtitle">{% trans "Opening announcement" %}</span></div>
+    </a>
   </div>
 </section>
 {% endblock %}

@@ -7,6 +7,7 @@ from django.utils import timezone
 from django.utils.formats import date_format
 from django.utils.translation import gettext as _
 
+from ..generators import GeneratorKind
 from ..models import City, Post, Price, Product, Promo, Rubric, Store
 
 
@@ -98,19 +99,19 @@ def dashboard(request):
             "ending_soon": promo_stats["ending_soon"],
             "quick_actions": {
                 "promotions": {
-                    "rubric": Rubric.PROMO.value,
+                    "kind": GeneratorKind.PROMOTION.value,
                     "color": Rubric.PROMO.color_token,
                 },
                 "prices": {
-                    "rubric": Rubric.PRICE.value,
+                    "kind": GeneratorKind.PRICE.value,
                     "color": Rubric.PRICE.color_token,
                 },
                 "basket": {
-                    "rubric": Rubric.COMPARE.value,
+                    "kind": GeneratorKind.BASKET.value,
                     "color": Rubric.COMPARE.color_token,
                 },
                 "news": {
-                    "rubric": Rubric.NEWS.value,
+                    "kind": GeneratorKind.NEW_STORE.value,
                     "color": Rubric.NEWS.color_token,
                 },
             },

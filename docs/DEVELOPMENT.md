@@ -40,6 +40,7 @@ config/                  Django project
 core/
   models.py              data model
   services.py            shared queries and comparisons
+  generators.py          queries and templates that build draft posts from live data
   telegram.py            Telegram rendering and API
   worker.py              scheduled publishing and discussion listener
   views/                 screens
@@ -48,6 +49,7 @@ core/
   middleware.py          environment guard
   management/commands/   runworker
   templates/core/        pages and fragments
+  templates/core/generated/  translatable post generator texts
   scss/                  style sources
   static/core/           compiled CSS and JS
   locale/                translations
@@ -61,6 +63,7 @@ compose.yaml             web + worker services
 
 - **Views.** `core/views/` handles HTTP and forms only, one module per screen area.
 - **Services.** `core/services.py` holds shared queries and display logic.
+- **Post generators.** One form and view handle promotion, price, basket and new-store drafts. They query the current data, set the draft's rubric, language and linked objects, render the text from `templates/core/generated/`, and never schedule or publish. The operator's top-N value is respected exactly; length checking stays in the post editor.
 - **Telegram.** `core/telegram.py` owns post rendering and all Bot API calls; web and worker share it.
 - **Worker.** `core/worker.py` orchestrates scheduled publishing and discussion events.
 - **Async boundary.** Sync web views call `telegram.py` through its `@async_to_sync` wrappers; the asyncio worker wraps ORM calls in `sync_to_async`.

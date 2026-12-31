@@ -1712,3 +1712,85 @@ msgstr "Postlarni qidiriş"
 
 msgid "No results for “%(query)s”"
 msgstr "“%(query)s” bo‘yicha natija yo‘q"
+
+# Post generators.
+msgid "Basket"
+msgstr "Savat"
+
+msgid "Show top N"
+msgstr "Ilk N tasini körsatiş"
+
+msgid "City or store"
+msgstr "Şahar yoki dökon"
+
+msgid "Choose a store marked as new"
+msgstr "Yangi deb belgilangan dökondan tanlang"
+
+msgid "Choose a store marked as new."
+msgstr "Yangi deb belgilangan dökondan tanlang."
+
+msgid "There are no active promotions for this selection."
+msgstr "Bu tanlov uçun faol çegirmalar yöq."
+
+msgid "This product has no current prices at active stores."
+msgstr "Bu mahsulotning faol dökonlarda joriy narxlari yöq."
+
+msgid "No store in this city has the whole basket priced."
+msgstr "Bu şahardagi heç bir dökonda töliq savat narxi yöq."
+
+msgid "Draft generated. Edit it before scheduling."
+msgstr "Qoralama yaratildi. Rejalaştirişdan oldin uni tahrirlang."
+
+msgid "Generate basket post"
+msgstr "Savat haqida post yaratiş"
+
+msgid "Generate draft"
+msgstr "Qoralama yaratiş"
+
+msgid "Generate price post"
+msgstr "Narxlar haqida post yaratiş"
+
+msgid "The generated post is a draft. Edit it before scheduling."
+msgstr "Yaratilgan post — qoralama. Rejalaştirişdan oldin uni tahrirlang."
+
+msgid "Current promotions: %(scope)s"
+msgstr "Joriy çegirmalar: %(scope)s"
+
+msgid "Prices for %(product)s:"
+msgstr "%(product)s narxlari:"
+
+msgid "Where is the “%(basket)s” basket cheapest in %(city)s?"
+msgstr "“%(basket)s” savati %(city)sda qayerda eng arzon?"
+
+msgid "New store: %(store)s"
+msgstr "Yangi dökon: %(store)s"
+
+msgid "City: %(city)s"
+msgstr "Şahar: %(city)s"
+
+msgid "Address: %(address)s"
+msgstr "Manzil: %(address)s"
+
+msgid "Opening date: %(date)s"
+msgstr "Oçiliş sanasi: %(date)s"
+
+msgid "Map: %(url)s"
+msgstr "Xarita: %(url)s"
+
+msgid "Showing the top %(shown)s of %(total)s."
+msgstr "Eng yaxshi %(shown)s tasi %(total)s tadan körsatildi."
+
+msgid " (was %(old)s UZS)"
+msgstr " (avval %(old)s UZS edi)"
+
+msgid " (−%(percent)s%%)"
+msgstr " (−%(percent)s%%)"
+
+msgid ", until %(ends)s"
+msgstr ", %(ends)s gaça"
+
+msgid "Generate promotions post"
+msgstr "Çegirmalar haqida post yaratiş"
+
+msgid "Generate opening post"
+msgstr "Oçiliş haqida post yaratiş"

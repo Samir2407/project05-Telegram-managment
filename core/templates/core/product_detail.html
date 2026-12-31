@@ -13,6 +13,7 @@
       {% if product.name_ru %}<p lang="ru">{{ product.name_ru }}</p>{% endif %}
     </div>
     <span class="spacer"></span>
+    <a class="button" href="{% url 'post_generate' %}?type=price&amp;product={{ product.pk }}" data-modal>{% trans "Generate price post" %}</a>
     <a class="button button--secondary" href="{% url 'product_edit' product.pk %}" data-modal>{% trans "Edit product" %}</a>
   </div>
 

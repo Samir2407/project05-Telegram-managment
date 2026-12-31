@@ -3,6 +3,13 @@
   {% csrf_token %}
   {{ form.as_div }}
   <div class="form-actions">
+    {% if extra_actions %}
+    <span class="form-actions__start">
+      {% for action in extra_actions %}
+      <a class="button button--secondary" href="{{ action.url }}">{{ action.label }}</a>
+      {% endfor %}
+    </span>
+    {% endif %}
     <a class="button button--secondary" href="{{ cancel_url }}" data-modal-close>{% trans "Cancel" %}</a>
     <button class="button" type="submit">{{ submit_label }}</button>
     {% if show_delete %}

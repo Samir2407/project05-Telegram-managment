@@ -483,3 +483,223 @@ class ViewTests(CatalogTestCase):
         for url in urls:
             with self.subTest(url=url):
                 self.assertEqual(self.client.get(url).status_code, 200)
+
+
+@override_settings(REQUIRED_ENV_VARS=())
+class GeneratorViewTests(CatalogTestCase):
+    def setUp(self):
+        super().setUp()
+        self.user = get_user_model().objects.create_user(username="operator", password="secret")
+        self.client.force_login(self.user)
+        self.client.defaults["HTTP_ACCEPT_LANGUAGE"] = "en"
+
+    def generate(self, kind, **data):
+        payload = {"kind": kind, "language": "en", "limit": "10"}
+        payload.update(data)
+        return self.client.post(reverse("post_generate"), payload)
+
+    def test_price_post_lists_cheapest_stores_in_order_and_honours_limit(self):
+        product = self.make_product("Milk")
+        store_a = self.make_store("Store A")
+        store_b = self.make_store("Store B")
+        store_c = self.make_store("Store C")
+        self.make_listing(product=product, store=store_a, price=Decimal("300"))
+        self.make_listing(product=product, store=store_b, price=Decimal("100"))
+        self.make_listing(product=product, store=store_c, price=Decimal("200"))
+
+        response = self.generate("price", limit="2", product=product.pk)
+
+        post = Post.objects.get()
+        self.assertRedirects(response, reverse("post_detail", args=[post.pk]))
+        self.assertEqual(post.status, Post.Status.DRAFT)
+        self.assertIsNone(post.scheduled_at)
+        self.assertEqual(post.rubric, Rubric.PRICE.value)
+        self.assertLess(post.text.index("Store B"), post.text.index("Store C"))
+        self.assertNotIn("Store A", post.text)
+        self.assertIn("Showing the top 2 of 3.", post.text)
+        self.assertEqual(
+            set(post.stores.values_list("pk", flat=True)),
+            {store_b.pk, store_c.pk},
+        )
+        self.assertEqual(list(post.products.values_list("pk", flat=True)), [product.pk])
+        self.assertEqual(list(post.cities.values_list("pk", flat=True)), [self.city.pk])
+
+    def test_promotion_post_uses_running_promos_and_biggest_discount_first(self):
+        now = timezone.now()
+        milk = self.make_product("Milk")
+        bread = self.make_product("Bread", unit=Unit.PCS)
+        milk_store = self.make_store("Milk Store")
+        bread_store = self.make_store("Bread Store")
+        milk_listing = self.make_listing(product=milk, store=milk_store, price=Decimal("1000"))
+        bread_listing = self.make_listing(
+            product=bread, store=bread_store, price=Decimal("1000")
+        )
+        milk_listing.record_promo(
+            Decimal("700"),
+            old_value=Decimal("1000"),
+            starts_at=now - timedelta(hours=1),
+            ends_at=now + timedelta(hours=1),
+        )
+        bread_listing.record_promo(
+            Decimal("400"),
+            old_value=Decimal("1000"),
+            starts_at=now - timedelta(hours=1),
+            ends_at=now + timedelta(hours=1),
+        )
+
+        self.generate("promo", promotion_source=f"city:{self.city.pk}")
+
+        post = Post.objects.get()
+        self.assertEqual(post.rubric, Rubric.PROMO.value)
+        self.assertIn("Current promotions: Fergana", post.text)
+        self.assertLess(post.text.index("Bread"), post.text.index("Milk"))
+        self.assertEqual(post.products.count(), 2)
+        self.assertEqual(post.stores.count(), 2)
+
+    def test_basket_post_filters_by_city_and_uses_post_language(self):
+        other_city = City.objects.create(name="Kokand", hashtag="#kokand")
+        milk = self.make_product("Milk")
+        bread = self.make_product("Bread", unit=Unit.PCS)
+        for product in (milk, bread):
+            self.make_listing(product=product, store=self.store, price=Decimal("10"))
+        expensive = self.make_store("Store Expensive")
+        cheap = self.make_store("Store Cheap")
+        for product in (milk, bread):
+            self.make_listing(product=product, store=expensive, price=Decimal("30"))
+            self.make_listing(product=product, store=cheap, price=Decimal("20"))
+        other_store = self.make_store("Other City Store", city=other_city)
+        for product in (milk, bread):
+            self.make_listing(product=product, store=other_store, price=Decimal("1"))
+        basket = Basket.objects.create(name="Weekly basket")
+        BasketItem.objects.create(basket=basket, product=milk)
+        BasketItem.objects.create(basket=basket, product=bread)
+
+        self.generate(
+            "basket",
+            language="ru",
+            basket=basket.pk,
+            city=self.city.pk,
+        )
+
+        post = Post.objects.get()
+        self.assertEqual(post.rubric, Rubric.COMPARE.value)
+        self.assertEqual(post.language, Language.RU.value)
+        self.assertIn("Где корзина", post.text)
+        self.assertNotIn("Other City Store", post.text)
+        self.assertLess(post.text.index("Store Cheap"), post.text.index("Store Expensive"))
+        self.assertEqual(list(post.cities.values_list("pk", flat=True)), [self.city.pk])
+        self.assertEqual(post.products.count(), 2)
+
+    def test_new_store_post_only_from_store_marked_as_new(self):
+        store = Store.objects.create(
+            name="New Market",
+            city=self.city,
+            address="Navoiy 1",
+            opening_date=timezone.localdate() + timedelta(days=5),
+            is_new=True,
+        )
+
+        self.generate("new_store", language="uz", store=store.pk)
+
+        post = Post.objects.get()
+        self.assertEqual(post.status, Post.Status.DRAFT)
+        self.assertEqual(post.rubric, Rubric.NEWS.value)
+        self.assertEqual(post.language, Language.UZ.value)
+        self.assertIn("Yangi dökon: New Market", post.text)
+        self.assertIn("Manzil: Navoiy 1", post.text)
+        self.assertEqual(list(post.stores.values_list("pk", flat=True)), [store.pk])
+        self.assertEqual(list(post.cities.values_list("pk", flat=True)), [self.city.pk])
+
+    def test_new_store_post_rejects_store_not_marked_as_new(self):
+        old_store = self.make_store("Old Store")
+
+        response = self.generate("new_store", store=old_store.pk)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(Post.objects.exists())
+
+    def test_generator_without_data_creates_no_draft(self):
+        product = self.make_product("Milk")
+
+        with translation.override("en"):
+            response = self.generate("price", product=product.pk)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(Post.objects.exists())
+        self.assertContains(response, "no current prices at active stores")
+
+    def test_price_post_uses_russian_product_name(self):
+        product = self.make_product("Milk", name_ru="Молоко")
+        self.make_listing(product=product, price=Decimal("100"))
+
+        self.generate("price", language="ru", product=product.pk)
+
+        post = Post.objects.get()
+        self.assertIn("Цены на Молоко:", post.text)
+        self.assertNotIn("Milk", post.text)
+
+    def test_contextual_promotion_and_new_store_buttons_exist(self):
+        new_store = Store.objects.create(name="New Store", city=self.city, is_new=True)
+        old_store = self.make_store("Old Store")
+
+        settings_page = self.client.get(reverse("settings"))
+        self.assertContains(
+            settings_page,
+            f"{reverse('post_generate')}?type=promo&amp;city={self.city.pk}",
+        )
+        new_store_page = self.client.get(reverse("store_edit", args=[new_store.pk]))
+        self.assertContains(
+            new_store_page,
+            f"{reverse('post_generate')}?type=promo&amp;store={new_store.pk}",
+        )
+        self.assertContains(
+            new_store_page,
+            f"{reverse('post_generate')}?type=new_store&amp;store={new_store.pk}",
+        )
+        self.assertContains(new_store_page, "Generate opening post")
+        old_store_page = self.client.get(reverse("store_edit", args=[old_store.pk]))
+        self.assertContains(old_store_page, "Generate promotions post")
+        self.assertNotContains(old_store_page, "Generate opening post")
+
+    def test_generator_pages_and_contextual_buttons_exist(self):
+        product = self.make_product("Milk")
+        listing = self.make_listing(product=product, price=Decimal("100"))
+        basket = Basket.objects.create(name="Basket")
+        BasketItem.objects.create(basket=basket, product=product)
+
+        for query in (
+            "type=promo",
+            f"type=price&product={product.pk}",
+            f"type=basket&basket={basket.pk}",
+            "type=new_store",
+        ):
+            with self.subTest(query=query):
+                self.assertEqual(
+                    self.client.get(reverse("post_generate") + "?" + query).status_code,
+                    200,
+                )
+
+        price_page = self.client.get(
+            reverse("post_generate") + f"?type=price&product={product.pk}"
+        )
+        self.assertContains(price_page, f'name="product" value="{product.pk}"')
+        promo_page = self.client.get(
+            reverse("post_generate") + f"?type=promo&city={self.city.pk}"
+        )
+        self.assertContains(promo_page, f'value="city:{self.city.pk}" selected')
+
+        with translation.override("en"):
+            product_page = self.client.get(reverse("product_detail", args=[product.pk]))
+            self.assertContains(product_page, "Generate price post")
+            self.assertContains(
+                product_page,
+                f"{reverse('post_generate')}?type=price&amp;product={product.pk}",
+            )
+            basket_page = self.client.get(reverse("basket_detail", args=[basket.pk]))
+            self.assertContains(basket_page, "Generate basket post")
+            dashboard = self.client.get(reverse("dashboard"))
+            self.assertContains(dashboard, f"{reverse('post_generate')}?type=price")
+
+        response = self.client.get(reverse("post_generate") + "?type=unknown")
+        self.assertRedirects(response, reverse("dashboard"))
+        self.assertIsNotNone(listing)

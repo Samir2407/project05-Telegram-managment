@@ -1784,3 +1784,85 @@ msgstr "Поиск постов"
 
 msgid "No results for “%(query)s”"
 msgstr "Нет результатов по запросу «%(query)s»"
+
+# Post generators.
+msgid "Basket"
+msgstr "Корзина"
+
+msgid "Show top N"
+msgstr "Показать первые N"
+
+msgid "City or store"
+msgstr "Город или магазин"
+
+msgid "Choose a store marked as new"
+msgstr "Выберите магазин, отмеченный как новый"
+
+msgid "Choose a store marked as new."
+msgstr "Выберите магазин, отмеченный как новый."
+
+msgid "There are no active promotions for this selection."
+msgstr "Для этого выбора нет активных акций."
+
+msgid "This product has no current prices at active stores."
+msgstr "У этого товара нет текущих цен в активных магазинах."
+
+msgid "No store in this city has the whole basket priced."
+msgstr "Ни в одном магазине этого города нет цен на всю корзину."
+
+msgid "Draft generated. Edit it before scheduling."
+msgstr "Черновик создан. Отредактируйте его перед планированием."
+
+msgid "Generate basket post"
+msgstr "Создать пост о корзине"
+
+msgid "Generate draft"
+msgstr "Создать черновик"
+
+msgid "Generate price post"
+msgstr "Создать пост о ценах"
+
+msgid "The generated post is a draft. Edit it before scheduling."
+msgstr "Созданный пост — черновик. Отредактируйте его перед планированием."
+
+msgid "Current promotions: %(scope)s"
+msgstr "Текущие акции: %(scope)s"
+
+msgid "Prices for %(product)s:"
+msgstr "Цены на %(product)s:"
+
+msgid "Where is the “%(basket)s” basket cheapest in %(city)s?"
+msgstr "Где корзина «%(basket)s» дешевле всего в %(city)s?"
+
+msgid "New store: %(store)s"
+msgstr "Новый магазин: %(store)s"
+
+msgid "City: %(city)s"
+msgstr "Город: %(city)s"
+
+msgid "Address: %(address)s"
+msgstr "Адрес: %(address)s"
+
+msgid "Opening date: %(date)s"
+msgstr "Дата открытия: %(date)s"
+
+msgid "Map: %(url)s"
+msgstr "Карта: %(url)s"
+
+msgid "Showing the top %(shown)s of %(total)s."
+msgstr "Показаны первые %(shown)s из %(total)s."
+
+msgid " (was %(old)s UZS)"
+msgstr " (было %(old)s UZS)"
+
+msgid " (−%(percent)s%%)"
+msgstr " (−%(percent)s%%)"
+
+msgid ", until %(ends)s"
+msgstr ", до %(ends)s"
+
+msgid "Generate promotions post"
+msgstr "Создать пост об акциях"
+
+msgid "Generate opening post"
+msgstr "Создать пост об открытии"

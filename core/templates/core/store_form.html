@@ -15,6 +15,6 @@
 
   {% url 'store_list' as cancel_url %}
   {% trans "Save store" as submit_label %}
-  {% include "core/_form_card.html" with cancel_url=cancel_url submit_label=submit_label %}
+  {% include "core/_form_card.html" with cancel_url=cancel_url submit_label=submit_label extra_actions=extra_actions %}
 </section>
 {% endblock %}

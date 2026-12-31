@@ -23,7 +23,10 @@
         {% for city in cities %}
         <li class="settings-row">
           <span>{{ city.name }} <small class="card-meta">{{ city.hashtag }}</small></span>
-          <a class="settings-row__edit" href="{% url 'city_edit' city.pk %}" data-modal aria-label="{% blocktrans with name=city.name %}Edit {{ name }}{% endblocktrans %}" title="{% trans "Edit" %}"><i data-icon="edit"></i></a>
+          <span class="settings-row__actions">
+            <a class="settings-row__edit" href="{% url 'post_generate' %}?type=promo&amp;city={{ city.pk }}" data-modal aria-label="{% trans "Generate promotions post" %}" title="{% trans "Generate promotions post" %}"><i data-icon="percent"></i></a>
+            <a class="settings-row__edit" href="{% url 'city_edit' city.pk %}" data-modal aria-label="{% blocktrans with name=city.name %}Edit {{ name }}{% endblocktrans %}" title="{% trans "Edit" %}"><i data-icon="edit"></i></a>
+          </span>
         </li>
         {% empty %}
         <li>{% trans "No cities yet." %}</li>

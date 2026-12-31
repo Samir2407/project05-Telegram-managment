@@ -47,6 +47,12 @@
     gap: var(--space-6);
   }
 
+  &__card .settings-row__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
   &__card .settings-row__edit {
     width: 28px;
     height: 28px;

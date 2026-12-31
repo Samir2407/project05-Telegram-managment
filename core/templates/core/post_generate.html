@@ -1,0 +1,74 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+
+{% block title %}{{ kind_label }} · Valley Deals{% endblock %}
+
+{% block content %}
+<section class="view is-active page-view" id="post-generate">
+  <div class="page-header">
+    <div class="product-icon product-icon--post"><i data-icon="send"></i></div>
+    <div>
+      <p><a href="{% url 'post_list' %}">{% trans "Posts" %}</a></p>
+      <h1>{{ kind_label }}</h1>
+    </div>
+  </div>
+
+  <form class="card form-card" method="post" action="{% url 'post_generate' %}" autocomplete="off">
+    {% csrf_token %}
+    {{ form.kind }}
+    {{ form.non_field_errors }}
+
+    <div>
+      <label for="{{ form.language.id_for_label }}">{{ form.language.label }}</label>
+      {{ form.language }}
+      {{ form.language.errors }}
+    </div>
+
+    {% if kind == "price" %}
+    <div>
+      <label for="{{ form.product.id_for_label }}">{{ form.product.label }}</label>
+      {{ form.product }}
+      {{ form.product.errors }}
+    </div>
+    {% elif kind == "basket" %}
+    <div>
+      <label for="{{ form.basket.id_for_label }}">{{ form.basket.label }}</label>
+      {{ form.basket }}
+      {{ form.basket.errors }}
+    </div>
+    <div>
+      <label for="{{ form.city.id_for_label }}">{{ form.city.label }}</label>
+      {{ form.city }}
+      {{ form.city.errors }}
+    </div>
+    {% elif kind == "promo" %}
+    <div>
+      <label for="{{ form.promotion_source.id_for_label }}">{{ form.promotion_source.label }}</label>
+      {{ form.promotion_source }}
+      {{ form.promotion_source.errors }}
+    </div>
+    {% elif kind == "new_store" %}
+    <div>
+      <label for="{{ form.store.id_for_label }}">{{ form.store.label }}</label>
+      {{ form.store }}
+      {{ form.store.errors }}
+    </div>
+    {% endif %}
+
+    {% if kind != "new_store" %}
+    <div>
+      <label for="{{ form.limit.id_for_label }}">{{ form.limit.label }}</label>
+      {{ form.limit }}
+      {{ form.limit.errors }}
+    </div>
+    {% endif %}
+
+    <div class="helptext">{% trans "The generated post is a draft. Edit it before scheduling." %}</div>
+
+    <div class="form-actions">
+      <a class="button button--secondary" href="{% url 'post_list' %}" data-modal-close>{% trans "Cancel" %}</a>
+      <button class="button" type="submit">{% trans "Generate draft" %}</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

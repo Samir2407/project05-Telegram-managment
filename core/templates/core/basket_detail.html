@@ -12,6 +12,7 @@
       <h1>{{ basket.name }}</h1>
     </div>
     <span class="spacer"></span>
+    <a class="button" href="{% url 'post_generate' %}?type=basket&amp;basket={{ basket.pk }}" data-modal>{% trans "Generate basket post" %}</a>
     <a class="button button--secondary" href="{% url 'basket_edit' basket.pk %}{% querystring %}" data-modal>{% trans "Edit basket" %}</a>
   </div>
 

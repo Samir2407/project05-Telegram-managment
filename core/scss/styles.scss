@@ -1110,6 +1110,12 @@ a {
   flex-direction: row;
   justify-content: flex-end;
   gap: var(--space-5);
+
+  &__start {
+    display: flex;
+    gap: var(--space-5);
+    margin-right: auto;
+  }
 }
 
 .select-control {

@@ -125,15 +125,6 @@
   }
 }
 
-.quick-action-form {
-  display: flex;
-  min-height: 0;
-
-  & .quick-action {
-    flex: 1;
-  }
-}
-
 .quick-action {
   border-radius: var(--radius-card);
   padding: var(--space-8);

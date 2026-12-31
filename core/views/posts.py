@@ -5,15 +5,16 @@ from django.db.models import Case, Count, IntegerField, When
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
-from django.utils import timezone
+from django.utils import timezone, translation
 from django.utils.formats import date_format
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 from django.views.decorators.http import require_POST
 
 from .. import telegram
-from ..forms import PostForm, ScheduleForm
-from ..models import Post, Rubric
+from ..forms import GeneratorForm, PostForm, ScheduleForm
+from ..generators import DEFAULT_LIMIT, GeneratorError, GeneratorKind, build_draft
+from ..models import City, Language, Post, Rubric, Store
 from ..services import matches_search
 
 POST_STATUS_FILTERS = [
@@ -152,6 +153,84 @@ def post_create(request):
         rubric = ""
     post = Post.objects.create(rubric=rubric, text="")
     return redirect("post_detail", pk=post.pk)
+
+
+def generator_initial(request, kind):
+    language = translation.get_language()
+    if language not in Language.values:
+        language = Language.UZ.value
+    initial = {"kind": kind, "language": language, "limit": DEFAULT_LIMIT}
+
+    if kind == GeneratorKind.PRICE:
+        if product_id := request.GET.get("product"):
+            initial["product"] = product_id
+    elif kind == GeneratorKind.BASKET:
+        if basket_id := request.GET.get("basket"):
+            initial["basket"] = basket_id
+        if city_id := request.GET.get("city"):
+            initial["city"] = city_id
+    elif kind == GeneratorKind.NEW_STORE:
+        if store_id := request.GET.get("store"):
+            initial["store"] = store_id
+    elif kind == GeneratorKind.PROMOTION:
+        if store_id := request.GET.get("store"):
+            initial["promotion_source"] = f"store:{store_id}"
+        elif city_id := request.GET.get("city"):
+            initial["promotion_source"] = f"city:{city_id}"
+    return initial
+
+
+def post_generate(request):
+    kind = request.POST.get("kind", "") if request.method == "POST" else request.GET.get("type", "")
+    if kind not in GeneratorKind.values:
+        return redirect("dashboard")
+
+    if request.method == "POST":
+        form = GeneratorForm(request.POST)
+        if form.is_valid():
+            source = {}
+            if kind == GeneratorKind.PRICE:
+                source["product"] = form.cleaned_data["product"]
+            elif kind == GeneratorKind.BASKET:
+                source["basket"] = form.cleaned_data["basket"]
+                source["city"] = form.cleaned_data["city"]
+            elif kind == GeneratorKind.NEW_STORE:
+                source["store"] = form.cleaned_data["store"]
+            else:
+                prefix, _separator, pk = form.cleaned_data[
+                    "promotion_source"
+                ].partition(":")
+                if prefix == "city":
+                    source["city"] = City.objects.get(pk=pk)
+                else:
+                    source["store"] = Store.objects.get(pk=pk)
+
+            try:
+                post = build_draft(
+                    kind,
+                    language=form.cleaned_data["language"],
+                    limit=form.cleaned_data.get("limit") or DEFAULT_LIMIT,
+                    **source,
+                )
+            except GeneratorError as error:
+                form.add_error(None, error)
+            else:
+                messages.success(
+                    request, _("Draft generated. Edit it before scheduling.")
+                )
+                return redirect("post_detail", pk=post.pk)
+    else:
+        form = GeneratorForm(initial=generator_initial(request, kind))
+
+    return render(
+        request,
+        "core/post_generate.html",
+        {
+            "form": form,
+            "kind": kind,
+            "kind_label": GeneratorKind(kind).label,
+        },
+    )
 
 
 def post_detail(request, pk):

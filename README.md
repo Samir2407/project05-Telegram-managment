@@ -17,6 +17,7 @@ Learn more in the [technical documentation](docs/DEVELOPMENT.md). Assignment bri
 - **Price tracking.** Current prices across stores, cheapest/average comparison, price history and active promotions.
 - **Basket comparison.** Compare the total cost of a shopping basket across all stores that sell it.
 - **Telegram publishing.** Compose posts with live preview and test sends, schedule them, and let a background worker publish on time.
+- **Post generators.** Build an editable draft from live data — promotions for a city or store, a product's prices across stores, the cheapest store for a basket in a city, or a store marked new — in the chosen language and with the chosen number of rows.
 - **Comment control.** Turn comments off for a post, including after publication.
 - **Multilingual interface.** English, Russian and Uzbek.
 

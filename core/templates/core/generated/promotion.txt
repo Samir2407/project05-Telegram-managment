@@ -1,0 +1,4 @@
+{% load i18n %}{% autoescape off %}{% blocktrans %}Current promotions: {{ scope }}{% endblocktrans %}
+{% for row in rows %}
+• {{ row.product_name }} — {{ row.store_name }}: {{ row.price|floatformat:"0g" }} UZS{% if row.old_price %}{% blocktrans with old=row.old_price|floatformat:"0g" %} (was {{ old }} UZS){% endblocktrans %}{% endif %}{% if row.percent %}{% blocktrans with percent=row.percent %} (−{{ percent }}%){% endblocktrans %}{% endif %}{% if row.ends %}{% blocktrans with ends=row.ends|date:"j M" %}, until {{ ends }}{% endblocktrans %}{% endif %}
+{% endfor %}{% include "core/generated/_more.txt" %}{% endautoescape %}

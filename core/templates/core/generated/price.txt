@@ -1,0 +1,4 @@
+{% load i18n %}{% autoescape off %}{% blocktrans with product=product_name %}Prices for {{ product }}:{% endblocktrans %}
+{% for row in rows %}
+• {{ row.store_name }}: {{ row.price|floatformat:"0g" }} UZS
+{% endfor %}{% include "core/generated/_more.txt" %}{% endautoescape %}
