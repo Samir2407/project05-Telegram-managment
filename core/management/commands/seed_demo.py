@@ -37,23 +37,31 @@ STORES = (
     ("Çorsu Mini Bozori", "Farğona", "Navoiy 31", False, False),
 )
 
-# name, size, unit, category, brand, base price in UZS
+# name, size, unit, category, brand, base price in UZS, Russian name
 PRODUCTS = (
-    ("Sut", "1", Unit.L, "Sut mahsulotlari", "Farğona Dehqon", 12000),
-    ("Kefir", "0.5", Unit.L, "Sut mahsulotlari", "Farğona Dehqon", 9000),
-    ("Smetana", "0.4", Unit.KG, "Sut mahsulotlari", "Farğona Dehqon", 18000),
-    ("Non", "1", Unit.PCS, "Oziq-ovqat", None, 4000),
-    ("Buğdoy uni", "1", Unit.KG, "Oziq-ovqat", "Qöqon Oziq", 8000),
-    ("Oq guruch", "1", Unit.KG, "Oziq-ovqat", "Qöqon Oziq", 15000),
-    ("Kungaboqar yoği", "1", Unit.L, "Oziq-ovqat", "Qöqon Oziq", 20000),
-    ("Quritilgan örik", "0.5", Unit.KG, "Oziq-ovqat", None, 40000),
-    ("Kök çoy", "0.1", Unit.KG, "Ichimliklar", "Vodiy", 25000),
-    ("Qora çoy", "0.1", Unit.KG, "Ichimliklar", "Vodiy", 28000),
-    ("Ichimlik suvi", "1.5", Unit.L, "Ichimliklar", "Vodiy", 3000),
-    ("Olma şarbati", "1", Unit.L, "Ichimliklar", "Farğona Dehqon", 15000),
-    ("Kir yuviş kukuni", "1", Unit.KG, "Uy kimyosi", "Vodiy", 18000),
-    ("Idiş yuviş vositasi", "0.5", Unit.L, "Uy kimyosi", "Vodiy", 10000),
-    ("Qöl sovuni", "0.3", Unit.L, "Uy kimyosi", "Farğona Dehqon", 8000),
+    ("Sut", "1", Unit.L, "Sut mahsulotlari", "Farğona Dehqon", 12000, "Молоко"),
+    ("Kefir", "0.5", Unit.L, "Sut mahsulotlari", "Farğona Dehqon", 9000, "Кефир"),
+    ("Smetana", "0.4", Unit.KG, "Sut mahsulotlari", "Farğona Dehqon", 18000, "Сметана"),
+    ("Non", "1", Unit.PCS, "Oziq-ovqat", None, 4000, "Хлеб"),
+    ("Buğdoy uni", "1", Unit.KG, "Oziq-ovqat", "Qöqon Oziq", 8000, "Пшеничная мука"),
+    ("Oq guruch", "1", Unit.KG, "Oziq-ovqat", "Qöqon Oziq", 15000, "Белый рис"),
+    ("Kungaboqar yoği", "1", Unit.L, "Oziq-ovqat", "Qöqon Oziq", 20000, "Подсолнечное масло"),
+    ("Quritilgan örik", "0.5", Unit.KG, "Oziq-ovqat", None, 40000, "Курага"),
+    ("Kök çoy", "0.1", Unit.KG, "Ichimliklar", "Vodiy", 25000, "Зелёный чай"),
+    ("Qora çoy", "0.1", Unit.KG, "Ichimliklar", "Vodiy", 28000, "Чёрный чай"),
+    ("Ichimlik suvi", "1.5", Unit.L, "Ichimliklar", "Vodiy", 3000, "Питьевая вода"),
+    ("Olma şarbati", "1", Unit.L, "Ichimliklar", "Farğona Dehqon", 15000, "Яблочный сок"),
+    ("Kir yuviş kukuni", "1", Unit.KG, "Uy kimyosi", "Vodiy", 18000, "Стиральный порошок"),
+    (
+        "Idiş yuviş vositasi",
+        "0.5",
+        Unit.L,
+        "Uy kimyosi",
+        "Vodiy",
+        10000,
+        "Средство для мытья посуды",
+    ),
+    ("Qöl sovuni", "0.3", Unit.L, "Uy kimyosi", "Farğona Dehqon", 8000, "Жидкое мыло"),
 )
 
 DESCRIPTIONS = {
@@ -336,10 +344,11 @@ class Command(BaseCommand):
 
         products = []
         bases = {}
-        for name, size, unit, category, brand, base_price in PRODUCTS:
+        for name, size, unit, category, brand, base_price, name_ru in PRODUCTS:
             products.append(
                 Product.objects.create(
                     name=name,
+                    name_ru=name_ru,
                     size=Decimal(size),
                     unit=unit,
                     category=categories[category],

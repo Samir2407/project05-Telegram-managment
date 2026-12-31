@@ -1,0 +1,24 @@
+{% load i18n %}
+<div class="photo-field" data-photo-field>
+  <div class="photo-field__preview" data-photo-preview>
+    {% if widget.is_initial %}
+      <img src="{{ widget.value.url }}" alt="">
+    {% else %}
+      <i data-icon="photo"></i>
+    {% endif %}
+  </div>
+  <div class="photo-field__body">
+    <label class="button button--secondary photo-field__button" for="{{ widget.attrs.id }}">
+      <i data-icon="{% if widget.is_initial %}edit{% else %}plus{% endif %}"></i>
+      {% if widget.is_initial %}{% trans "Change photo" %}{% else %}{% trans "Choose photo" %}{% endif %}
+    </label>
+    <input type="{{ widget.type }}" name="{{ widget.name }}"{% include "django/forms/widgets/attrs.html" %}>
+    <span class="photo-field__name" data-photo-name>{% if widget.is_initial %}{% trans "Current photo" %}{% else %}{% trans "No photo selected" %}{% endif %}</span>
+    {% if widget.is_initial and not widget.required %}
+    <label class="photo-field__remove" for="{{ widget.checkbox_id }}">
+      <input type="checkbox" name="{{ widget.checkbox_name }}" id="{{ widget.checkbox_id }}" data-photo-clear{% if widget.attrs.disabled %} disabled{% endif %}{% if widget.attrs.checked %} checked{% endif %}>
+      {% trans "Remove current photo" %}
+    </label>
+    {% endif %}
+  </div>
+</div>

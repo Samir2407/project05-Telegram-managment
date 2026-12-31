@@ -24,6 +24,7 @@ def product_list(request):
     if search:
         products = products.filter(
             Q(name__icontains=search)
+            | Q(name_ru__icontains=search)
             | Q(brand__name__icontains=search)
             | Q(category__name__icontains=search)
         )
@@ -92,7 +93,7 @@ def product_detail(request, pk):
 
 
 def product_create(request):
-    form = ProductForm(request.POST or None)
+    form = ProductForm(request.POST or None, request.FILES or None)
     if request.method == "POST" and form.is_valid():
         product = form.save()
         messages.success(request, _("Product “%(name)s” added.") % {"name": product.name})
@@ -109,7 +110,7 @@ def product_create(request):
 
 def product_edit(request, pk):
     product = get_object_or_404(Product, pk=pk)
-    form = ProductForm(request.POST or None, instance=product)
+    form = ProductForm(request.POST or None, request.FILES or None, instance=product)
     if request.method == "POST" and form.is_valid():
         product = form.save()
         messages.success(request, _("Product “%(name)s” updated.") % {"name": product.name})

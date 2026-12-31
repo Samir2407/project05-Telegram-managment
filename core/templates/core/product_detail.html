@@ -6,10 +6,11 @@
 {% block content %}
 <section class="view is-active product-view" id="product">
   <div class="page-header">
-    <div class="product-icon"><i data-icon="box"></i></div>
+    <div class="product-icon">{% if product.photo %}<img class="product-icon__image" src="{{ product.photo.url }}" alt="{{ product.name }}">{% else %}<i data-icon="box"></i>{% endif %}</div>
     <div>
       <p>{% trans "Products" %} / {{ product.category.name }}{% if product.brand %} / {{ product.brand.name }}{% endif %}</p>
       <h1>{{ product.name }}, {{ product.size|floatformat:"-3" }} {{ product.get_unit_display }}</h1>
+      {% if product.name_ru %}<p lang="ru">{{ product.name_ru }}</p>{% endif %}
     </div>
     <span class="spacer"></span>
     <a class="button button--secondary" href="{% url 'product_edit' product.pk %}" data-modal>{% trans "Edit product" %}</a>

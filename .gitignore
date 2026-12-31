@@ -7,6 +7,7 @@ __pycache__/
 *.sqlite3*
 staticfiles/
 media/
+tmp/
 .env
 .env.*
 !.env.example

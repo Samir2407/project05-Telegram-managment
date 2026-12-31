@@ -1742,3 +1742,21 @@ msgstr "Закрыть"
 #: core/templates/core/base.html:77
 msgid "Could not save. Please try again."
 msgstr "Не удалось сохранить. Попробуйте ещё раз."
+
+msgid "name in Russian"
+msgstr "название на русском"
+
+msgid "Change photo"
+msgstr "Изменить фото"
+
+msgid "Choose photo"
+msgstr "Выбрать фото"
+
+msgid "No photo selected"
+msgstr "Фото не выбрано"
+
+msgid "Current photo"
+msgstr "Текущее фото"
+
+msgid "Remove current photo"
+msgstr "Удалить текущее фото"

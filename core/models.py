@@ -52,6 +52,7 @@ class Brand(models.Model):
 
 class Product(models.Model):
     name = models.CharField(_("name"), max_length=200)
+    name_ru = models.CharField(_("name in Russian"), max_length=200, blank=True)
     size = models.DecimalField(_("size"), max_digits=16, decimal_places=3)
     unit = models.CharField(_("unit"), max_length=8, choices=Unit.choices)
     category = models.ForeignKey(

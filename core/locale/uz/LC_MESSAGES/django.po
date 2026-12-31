@@ -1670,3 +1670,21 @@ msgstr "Yopiş"
 #: core/templates/core/base.html:77
 msgid "Could not save. Please try again."
 msgstr "Saqlab bölmadi. Qayta urinib köring."
+
+msgid "name in Russian"
+msgstr "ruscha nomi"
+
+msgid "Change photo"
+msgstr "Rasmni özgartiriş"
+
+msgid "Choose photo"
+msgstr "Rasm tanlaş"
+
+msgid "No photo selected"
+msgstr "Rasm tanlanmagan"
+
+msgid "Current photo"
+msgstr "Joriy rasm"
+
+msgid "Remove current photo"
+msgstr "Joriy rasmni öçiriş"

@@ -21,10 +21,11 @@
     {% for product in products %}
     <a class="card entity-card" href="{% url 'product_detail' product.pk %}">
       <div class="entity-card__top">
-        <div class="product-icon product-icon--small"><i data-icon="box"></i></div>
+        <div class="product-icon product-icon--small">{% if product.photo %}<img class="product-icon__image" src="{{ product.photo.url }}" alt="{{ product.name }}">{% else %}<i data-icon="box"></i>{% endif %}</div>
         <span class="entity-card__category">{{ product.category.name }}</span>
       </div>
       <h2>{{ product.name }}</h2>
+      {% if product.name_ru %}<p class="entity-card__alt-name" lang="ru">{{ product.name_ru }}</p>{% endif %}
       <p class="entity-card__meta">{{ product.size|floatformat:"-3" }} {{ product.get_unit_display }}{% if product.brand %} · {{ product.brand.name }}{% endif %}</p>
       <div class="entity-card__footer">
         <span>{% blocktrans count counter=product.active_listings trimmed %}{{ counter }} store{% plural %}{{ counter }} stores{% endblocktrans %}</span>

@@ -116,6 +116,20 @@ class SearchSelectMultiple(SearchSelectMixin, forms.SelectMultiple):
     pass
 
 
+class PhotoInput(forms.ClearableFileInput):
+    template_name = "core/widgets/photo_field.html"
+
+    def __init__(self, attrs=None):
+        defaults = {
+            "accept": "image/*",
+            "class": "photo-field__input",
+            "data-photo-input": "true",
+        }
+        if attrs:
+            defaults.update(attrs)
+        super().__init__(attrs=defaults)
+
+
 class SelectWithChevron(forms.Select):
     def render(self, name, value, attrs=None, renderer=None):
         select = super().render(name, value, attrs, renderer)
