@@ -34,7 +34,7 @@ HASHTAG_BODY = re.compile(r"\w+")  # letters, digits, underscores, Unicode aware
 def check_hashtag(value):
     """For form validation: return an error message or None."""
     if not value.startswith("#"):
-        return _("A hashtag must start with #, for example #qoqon.")
+        return _("A hashtag must start with #, for example #qöqon.")
     body = value[1:]
     if not body:
         return _("A hashtag needs a word after #.")

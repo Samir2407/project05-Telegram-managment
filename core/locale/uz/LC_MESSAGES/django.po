@@ -569,8 +569,8 @@ msgid "updated at"
 msgstr "yangilangan vaqt"
 
 #: core/telegram.py:37
-msgid "A hashtag must start with #, for example #qoqon."
-msgstr "Heşteg # bilan boşlanişi kerak, masalan #qoqon."
+msgid "A hashtag must start with #, for example #qöqon."
+msgstr "Heşteg # bilan boşlanişi kerak, masalan #qöqon."
 
 #: core/telegram.py:40
 msgid "A hashtag needs a word after #."
@@ -630,7 +630,7 @@ msgstr "Rubrika tanlab, matn yoki rasm qöşing."
 msgid ""
 "This app is designed for a desktop screen. Open it in a window at least 700 "
 "px wide."
-msgstr "Bu ilova kompyuter ekranlari uchun yaratilgan. Uni kamida 700 px kenglikdagi oynada oçiş kerak."
+msgstr "Bu ilova kompyuter ekranlari uçun yaratilgan. Uni kamida 700 px kenglikdagi oynada oçiş kerak."
 
 #: core/templates/core/base.html:22
 msgid "Search products"
@@ -1464,7 +1464,7 @@ msgstr "Brend qöşilmadi. Bunday nomli brend allaqaçon mavjud bölişi mumkin.
 #: core/views.py:647
 #, python-format
 msgid "City “%(name)s” cannot be deleted while a store uses it."
-msgstr "«%(name)s» şaharini dökon ishlatayotgani uchun öçiriş mumkin emas."
+msgstr "«%(name)s» şaharini dökon işlatayotgani uçun öçiriş mumkin emas."
 
 #: core/views.py:651
 #, python-format
@@ -1484,7 +1484,7 @@ msgstr "Şaharni saqlaş"
 #, python-format
 msgid "Category “%(name)s” cannot be deleted while a product uses it."
 msgstr ""
-"«%(name)s» kategoriyasini mahsulot ishlatayotgani uchun öçiriş mumkin emas."
+"«%(name)s» kategoriyasini mahsulot işlatayotgani uçun öçiriş mumkin emas."
 
 #: core/views.py:685
 #, python-format
@@ -1503,7 +1503,7 @@ msgstr "Kategoriyani saqlaş"
 #: core/views.py:715
 #, python-format
 msgid "Brand “%(name)s” cannot be deleted while a product uses it."
-msgstr "«%(name)s» brendini mahsulot ishlatayotgani uchun öçiriş mumkin emas."
+msgstr "«%(name)s» brendini mahsulot işlatayotgani uçun öçiriş mumkin emas."
 
 #: core/views.py:719
 #, python-format
@@ -1645,11 +1645,11 @@ msgstr "Noma'lum amal."
 
 #: core/templates/core/_warning.html:9 core/templates/core/config_warning.html:8
 msgid "Setup required"
-msgstr "Sozlash kerak"
+msgstr "Sozlaş kerak"
 
 #: core/templates/core/_warning.html:10
 msgid "Set these environment variables in your .env file, then restart the app:"
-msgstr "Bu muhit o'zgaruvchilarini .env faylida belgilang va ilovani qayta işga tushiring:"
+msgstr "Bu muhit özgaruvçilarini .env faylida belgilang va ilovani qayta işga tuşiring:"
 
 #: core/templates/core/_warning.html:15
 msgid "Desktop screen required"
@@ -1672,7 +1672,7 @@ msgid "Could not save. Please try again."
 msgstr "Saqlab bölmadi. Qayta urinib köring."
 
 msgid "name in Russian"
-msgstr "ruscha nomi"
+msgstr "rusça nomi"
 
 msgid "Change photo"
 msgstr "Rasmni özgartiriş"
@@ -1693,13 +1693,13 @@ msgid "Category"
 msgstr "Kategoriya"
 
 msgid "All categories"
-msgstr "Barcha kategoriyalar"
+msgstr "Barça kategoriyalar"
 
 msgid "City"
 msgstr "Şahar"
 
 msgid "All cities"
-msgstr "Barcha şaharlar"
+msgstr "Barça şaharlar"
 
 msgid "Search stores"
 msgstr "Dökonlarni qidiriş"
@@ -1711,7 +1711,7 @@ msgid "Search posts"
 msgstr "Postlarni qidiriş"
 
 msgid "No results for “%(query)s”"
-msgstr "“%(query)s” bo‘yicha natija yo‘q"
+msgstr "“%(query)s” böyiça natija yöq"
 
 # Post generators.
 msgid "Basket"
@@ -1778,7 +1778,7 @@ msgid "Map: %(url)s"
 msgstr "Xarita: %(url)s"
 
 msgid "Showing the top %(shown)s of %(total)s."
-msgstr "Eng yaxshi %(shown)s tasi %(total)s tadan körsatildi."
+msgstr "Eng yaxşi %(shown)s tasi %(total)s tadan körsatildi."
 
 msgid " (was %(old)s UZS)"
 msgstr " (avval %(old)s UZS edi)"

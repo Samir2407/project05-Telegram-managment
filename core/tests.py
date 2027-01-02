@@ -39,7 +39,7 @@ from core.services import (
 class CatalogTestCase(TestCase):
     def setUp(self):
         self.category = Category.objects.create(name="Grocery")
-        self.city = City.objects.create(name="Fergana", hashtag="#fergana")
+        self.city = City.objects.create(name="Farğona", hashtag="#farğona")
         self.store = Store.objects.create(name="Main Store", city=self.city)
 
     def make_product(self, name="Milk", **kwargs):
@@ -123,7 +123,7 @@ class ServicesTests(CatalogTestCase):
         self.assertEqual(average, "133")
         self.assertEqual(
             {row["store_name"] for row in rows if row["is_best"]},
-            {"Store A · Fergana", "Store B · Fergana"},
+            {"Store A · Farğona", "Store B · Farğona"},
         )
         self.assertEqual(cheapest["price"], Decimal("100"))
         self.assertFalse(next(row for row in rows if row["listing"] == unavailable)["available"])
@@ -252,7 +252,7 @@ class ModelTests(CatalogTestCase):
 
     def test_city_hashtag_must_start_with_hash(self):
         with self.assertRaises(IntegrityError), transaction.atomic():
-            City.objects.create(name="Kokand", hashtag="qoqon")
+            City.objects.create(name="Qöqon", hashtag="qöqon")
 
     def test_listing_is_unique_per_product_and_store(self):
         listing = self.make_listing()
@@ -292,11 +292,11 @@ class TelegramTests(CatalogTestCase):
         post = Post.objects.create(
             rubric=Rubric.PRICE.value,
             text="Prices",
-            extra_hashtags="#deal #Fergana",
+            extra_hashtags="#deal #Farğona",
         )
         post.cities.add(self.city)
 
-        self.assertEqual(telegram.hashtags(post), "#narxlar #fergana #deal")
+        self.assertEqual(telegram.hashtags(post), "#narxlar #farğona #deal")
 
     def test_render_escapes_text_and_appends_hashtags(self):
         post = Post.objects.create(
@@ -308,9 +308,9 @@ class TelegramTests(CatalogTestCase):
         self.assertEqual(telegram.render(post), "&lt;b&gt;Tip&lt;/b&gt;\n\n#maslahat #deal")
 
     def test_check_hashtag(self):
-        self.assertIsNone(telegram.check_hashtag("#qoqon"))
+        self.assertIsNone(telegram.check_hashtag("#qöqon"))
         with translation.override("en"):
-            self.assertIn("must start", telegram.check_hashtag("qoqon"))
+            self.assertIn("must start", telegram.check_hashtag("qöqon"))
             self.assertIn("letter", telegram.check_hashtag("#123"))
 
 
@@ -564,13 +564,13 @@ class GeneratorViewTests(CatalogTestCase):
 
         post = Post.objects.get()
         self.assertEqual(post.rubric, Rubric.PROMO.value)
-        self.assertIn("Current promotions: Fergana", post.text)
+        self.assertIn("Current promotions: Farğona", post.text)
         self.assertLess(post.text.index("Bread"), post.text.index("Milk"))
         self.assertEqual(post.products.count(), 2)
         self.assertEqual(post.stores.count(), 2)
 
     def test_basket_post_filters_by_city_and_uses_post_language(self):
-        other_city = City.objects.create(name="Kokand", hashtag="#kokand")
+        other_city = City.objects.create(name="Qöqon", hashtag="#qöqon")
         milk = self.make_product("Milk")
         bread = self.make_product("Bread", unit=Unit.PCS)
         for product in (milk, bread):

@@ -600,8 +600,8 @@ msgid "updated at"
 msgstr "обновлено"
 
 #: core/telegram.py:37
-msgid "A hashtag must start with #, for example #qoqon."
-msgstr "Хештег должен начинаться с #, например #qoqon."
+msgid "A hashtag must start with #, for example #qöqon."
+msgstr "Хештег должен начинаться с #, например #qöqon."
 
 #: core/telegram.py:40
 msgid "A hashtag needs a word after #."

@@ -268,7 +268,7 @@ class PostForm(forms.ModelForm):
             "cities": SearchSelectMultiple(),
             "stores": SearchSelectMultiple(),
             "products": SearchSelectMultiple(),
-            "extra_hashtags": forms.TextInput(attrs={"placeholder": "#qoqon #deals"}),
+            "extra_hashtags": forms.TextInput(attrs={"placeholder": "#qöqon #deals"}),
         }
 
     def __init__(self, *args, **kwargs):
