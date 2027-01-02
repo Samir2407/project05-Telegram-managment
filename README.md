@@ -7,11 +7,15 @@
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker&logoColor=white)
 ![Sass](https://img.shields.io/badge/Sass-SCSS-CC6699?style=flat-square&logo=sass&logoColor=white)
 
+![Valley Deals walkthrough: dashboard, products, product prices, posts, baskets and basket comparison](docs/slideshow.webp)
+
 This is a university assignment in computer science: a web application for managing a database of stores, products, prices and promotions. It compares prices across stores and shopping baskets. It also composes, schedules and publishes posts to a Telegram channel and controls their comments.
 
 Learn more in the [technical documentation](docs/DEVELOPMENT.md). Assignment brief: [TODO](TODO).
 
 ## Features
+
+![Valley Deals screens: dashboard, posts, product prices and basket comparison](docs/screenshots.webp)
 
 - **Price database.** A catalogue of cities, stores, products, brands and categories, with a price and promotion history for each product–store listing.
 - **Price entry.** A single screen for daily data collection: choose product and store, switch between price and promotion entry, and save one entry after another without leaving the page.
