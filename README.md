@@ -71,7 +71,7 @@ The project runs as two services built from one image and sharing one SQLite dat
 
 ## Data model
 
-![Data model: products, stores, listings, prices, promotions, baskets and posts](docs/schema.png)
+![Data model: products, stores, listings, prices, promotions, baskets and posts](docs/schema.webp)
 
 The core is the listing: one product in one store, carrying an append-only price and promotion history. A post pairs text and an optional photo with cities, stores and products; a basket groups products for store-by-store comparison.
 
