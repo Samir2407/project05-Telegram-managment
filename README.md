@@ -14,6 +14,7 @@ Learn more in the [technical documentation](docs/DEVELOPMENT.md). Assignment bri
 ## Features
 
 - **Price database.** A catalogue of cities, stores, products, brands and categories, with a price and promotion history for each product–store listing.
+- **Price entry.** A single screen for daily data collection: choose product and store, switch between price and promotion entry, and save one entry after another without leaving the page.
 - **Price tracking.** Current prices across stores, cheapest/average comparison, price history and active promotions.
 - **Basket comparison.** Compare the total cost of a shopping basket across all stores that sell it.
 - **Telegram publishing.** Compose posts with live preview and test sends, schedule them, and let a background worker publish on time.
@@ -94,7 +95,7 @@ Both are async and capable; aiogram was chosen because its dispatcher and filter
 - Published posts cannot be edited or deleted; comments can only be turned off, one way. This deletes the discussion copy and its comments and needs a linked group, bot admin rights and the worker having seen the copy.
 - Price and promo data is entered manually; there is no import/export or external price feed.
 - Posts are plain escaped text with at most one photo; Telegram's 4096-character limit (1024 with a photo) is enforced. The subscriber count is cached for up to 10 minutes and can stay stale if Telegram is unreachable.
-- One channel, flat permissions: every logged-in user has the same access, with no roles.
+- One channel, staff-only access: users must be logged in and have `is_staff`, with no finer roles.
 - SCSS must be compiled manually with `npm run build:css`; the generated CSS is committed.
 
 

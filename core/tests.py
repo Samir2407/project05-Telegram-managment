@@ -404,7 +404,9 @@ class WorkerTests(CatalogTestCase):
 class ViewTests(CatalogTestCase):
     def setUp(self):
         super().setUp()
-        self.user = get_user_model().objects.create_user(username="operator", password="secret")
+        self.user = get_user_model().objects.create_user(
+            username="operator", password="secret", is_staff=True
+        )
         self.client.force_login(self.user)
 
     def test_dashboard_requires_login(self):
@@ -414,6 +416,15 @@ class ViewTests(CatalogTestCase):
 
         self.assertEqual(response.status_code, 302)
         self.assertIn(reverse("login"), response["Location"])
+
+    def test_non_staff_user_is_denied(self):
+        self.client.logout()
+        user = get_user_model().objects.create_user(username="viewer", password="secret")
+        self.client.force_login(user)
+
+        response = self.client.get(reverse("dashboard"))
+
+        self.assertEqual(response.status_code, 403)
 
     def test_schedule_post_sets_status_and_time(self):
         post = Post.objects.create(
@@ -489,7 +500,9 @@ class ViewTests(CatalogTestCase):
 class GeneratorViewTests(CatalogTestCase):
     def setUp(self):
         super().setUp()
-        self.user = get_user_model().objects.create_user(username="operator", password="secret")
+        self.user = get_user_model().objects.create_user(
+            username="operator", password="secret", is_staff=True
+        )
         self.client.force_login(self.user)
         self.client.defaults["HTTP_ACCEPT_LANGUAGE"] = "en"
 

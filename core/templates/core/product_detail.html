@@ -51,8 +51,8 @@
         <div class="store-price__actions">
           <a href="{% url 'listing_edit' row.listing.pk %}" data-modal>{% trans "Edit listing" %}</a>
           {% if row.listing.is_active and row.listing.store.is_active %}
-          <a href="{% url 'price_create' row.listing.pk %}" data-modal>{% trans "Record price" %}</a>
-          <a href="{% url 'promo_create' row.listing.pk %}" data-modal>{% trans "Record promo" %}</a>
+          <a href="{% url 'price_entry' %}?product={{ product.pk }}&amp;store={{ row.listing.store_id }}">{% trans "Record price" %}</a>
+          <a href="{% url 'price_entry' %}?product={{ product.pk }}&amp;store={{ row.listing.store_id }}&amp;kind=promotion">{% trans "Record promo" %}</a>
           {% endif %}
         </div>
       </div>

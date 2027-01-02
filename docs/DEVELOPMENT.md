@@ -46,7 +46,7 @@ core/
   views/                 screens
   forms.py               forms
   widgets.py             searchable selects
-  middleware.py          environment guard
+  middleware.py          environment guard and staff-only access
   management/commands/   runworker
   templates/core/        pages and fragments
   templates/core/generated/  translatable post generator texts
@@ -62,12 +62,13 @@ compose.yaml             web + worker services
 ## Design decisions
 
 - **Views.** `core/views/` handles HTTP and forms only, one module per screen area.
-- **Services.** `core/services.py` holds shared queries and display logic.
+- **Services.** `core/services.py` holds shared queries, display logic and the price-entry transaction.
 - **Post generators.** One form and view handle promotion, price, basket and new-store drafts. They query the current data, set the draft's rubric, language and linked objects, render the text from `templates/core/generated/`, and never schedule or publish. The operator's top-N value is respected exactly; length checking stays in the post editor.
 - **Telegram.** `core/telegram.py` owns post rendering and all Bot API calls; web and worker share it.
 - **Worker.** `core/worker.py` orchestrates scheduled publishing and discussion events.
 - **Async boundary.** Sync web views call `telegram.py` through its `@async_to_sync` wrappers; the asyncio worker wraps ORM calls in `sync_to_async`.
 - **Append-only history.** Prices and promotions are new rows, never updates.
+- **Price entry.** The Record price page has separate Price and Promotion modes, so a price and a promotion stay separate operations. Choosing a product/store pair without a listing creates it; an inactive listing is reactivated. Each mode writes only its own history rows.
 - **Constraints.** Uniqueness, sequences, quantities and promo intervals are enforced by model constraints; master data is `PROTECT`ed, listing history cascades.
 - **At-most-once publishing.** A conditional `scheduled → publishing` update is the claim and is never repeated; stale `publishing` rows fail at worker startup. 
 - **SCSS.** Shared tokens and components live in `core/scss/styles.scss`; screen-specific styles live in `core/scss/screens/_<screen>.scss`, loaded from `styles.scss` with `meta.load-css` (add each new partial to that list). `npm run build:css` compiles `styles.scss` into `core/static/core/styles.css`, the stylesheet the app serves. Colors, spacing and other values come from `:root` tokens, not hard-coded literals. Classes use BEM kebab-case (`.block`, `.block__element`, `.block--modifier`), runtime state uses `.is-*`, and layout utilities stay unprefixed.

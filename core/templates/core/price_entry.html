@@ -1,0 +1,85 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+
+{% block title %}{{ page_title }} · Valley Deals{% endblock %}
+
+{% block content %}
+<section class="view is-active page-view" id="price-entry">
+  <div class="page-header">
+    <div class="product-icon"><i data-icon="trend"></i></div>
+    <div>
+      <p>{% trans "Prices" %}</p>
+      <h1>{{ page_title }}</h1>
+    </div>
+  </div>
+
+  <div class="form-stack">
+    <form class="card form-card price-entry" method="post" autocomplete="off">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      <div class="price-entry__selectors">
+        <div class="price-entry__field">
+          {{ form.product.label_tag }}
+          {{ form.product }}
+          {{ form.product.errors }}
+        </div>
+        <div class="price-entry__field">
+          {{ form.store.label_tag }}
+          {{ form.store }}
+          {{ form.store.errors }}
+        </div>
+      </div>
+      <div class="price-entry__mode">
+        <span class="price-entry__mode-label" id="price-entry-mode-label">{{ form.kind.label }}</span>
+        <div class="segmented-control" role="radiogroup" aria-labelledby="price-entry-mode-label">
+          {% for radio in form.kind %}
+          <label class="segmented-control__option">{{ radio.tag }}<span>{{ radio.choice_label }}</span></label>
+          {% endfor %}
+        </div>
+        {{ form.kind.errors }}
+      </div>
+      <div class="price-entry__group price-entry__group--price">
+        <div class="price-entry__field price-entry__field--amount">
+          {{ form.value_uzs.label_tag }}
+          {{ form.value_uzs }}
+          {{ form.value_uzs.errors }}
+        </div>
+        <div class="price-entry__field">
+          {{ form.starts_at.label_tag }}
+          {{ form.starts_at }}
+          {{ form.starts_at.errors }}
+        </div>
+      </div>
+      <div class="price-entry__group price-entry__group--promotion">
+        <div class="price-entry__field price-entry__field--amount">
+          {{ form.promo_value_uzs.label_tag }}
+          {{ form.promo_value_uzs }}
+          {{ form.promo_value_uzs.errors }}
+        </div>
+        <div class="price-entry__field">
+          {{ form.promo_old_value_uzs.label_tag }}
+          {{ form.promo_old_value_uzs }}
+          {{ form.promo_old_value_uzs.errors }}
+        </div>
+        <div class="price-entry__field">
+          {{ form.promo_starts_at.label_tag }}
+          {{ form.promo_starts_at }}
+          {{ form.promo_starts_at.errors }}
+        </div>
+        <div class="price-entry__field">
+          {{ form.promo_ends_at.label_tag }}
+          {{ form.promo_ends_at }}
+          {{ form.promo_ends_at.errors }}
+        </div>
+      </div>
+      <div class="form-actions">
+        <span class="form-actions__start">
+          <a class="button button--secondary" href="{% url 'product_list' %}">{% trans "Cancel" %}</a>
+        </span>
+        <button class="button" type="submit" name="action" value="another">{% trans "Save and enter another" %}</button>
+        <button class="button button--secondary" type="submit" name="action" value="save">{% trans "Save" %}</button>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

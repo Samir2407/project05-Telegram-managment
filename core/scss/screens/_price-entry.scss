@@ -1,0 +1,54 @@
+/* ==========================================================================
+   Price entry screen
+   ========================================================================== */
+
+.form-card.price-entry {
+  .price-entry__selectors,
+  .price-entry__group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-8);
+  }
+
+  .price-entry__field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
+  .price-entry__field--amount input {
+    font-size: 18px;
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .price-entry__mode {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+
+    .segmented-control {
+      align-self: flex-start;
+    }
+  }
+
+  .price-entry__mode-label {
+    color: var(--color-text-muted);
+    font-size: 12.5px;
+    font-weight: var(--font-weight-semibold);
+  }
+
+  &:has(input[name="kind"][value="price"]:checked) .price-entry__group--promotion,
+  &:has(input[name="kind"][value="promotion"]:checked) .price-entry__group--price {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .form-card.price-entry {
+    .price-entry__selectors,
+    .price-entry__group {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

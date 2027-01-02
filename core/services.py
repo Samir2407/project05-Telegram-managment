@@ -1,6 +1,7 @@
 from datetime import timedelta
 from decimal import ROUND_HALF_UP, Decimal
 
+from django.db import transaction
 from django.db.models import F, Q
 from django.utils import timezone
 from django.utils.formats import date_format
@@ -27,6 +28,37 @@ def fail_missed_scheduled():
         status=Post.Status.FAILED,
         error="Missed the scheduled time.",
     )
+
+
+def _get_or_reactivate_listing(product, store):
+    listing, _ = Listing.objects.get_or_create(product=product, store=store)
+    reactivated = False
+    if not listing.is_active:
+        listing.is_active = True
+        listing.save(update_fields=["is_active", "updated_at"])
+        reactivated = True
+    return listing, reactivated
+
+
+def record_price_entry(product, store, value, starts_at):
+    """Append a regular price to a product/store listing."""
+    with transaction.atomic():
+        listing, reactivated = _get_or_reactivate_listing(product, store)
+        listing.record_price(value, starts_at=starts_at)
+    return listing, reactivated
+
+
+def record_promo_entry(product, store, value, old_value, starts_at, ends_at):
+    """Append a promotion to a product/store listing."""
+    with transaction.atomic():
+        listing, reactivated = _get_or_reactivate_listing(product, store)
+        listing.record_promo(
+            value=value,
+            old_value=old_value,
+            starts_at=starts_at,
+            ends_at=ends_at,
+        )
+    return listing, reactivated
 
 
 def get_latest_prices(product_ids):

@@ -34,6 +34,9 @@ def lookup(request, kind):
     if kind == "store" and product_id.isdigit():
         queryset = queryset.exclude(listings__product_id=product_id)
 
+    if kind == "store" and request.GET.get("active") == "1":
+        queryset = queryset.filter(is_active=True)
+
     basket_id = request.GET.get("basket") or ""
     if kind == "product" and basket_id.isdigit():
         queryset = queryset.exclude(basket_items__basket_id=basket_id)

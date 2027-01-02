@@ -1866,3 +1866,30 @@ msgstr "Создать пост об акциях"
 
 msgid "Generate opening post"
 msgstr "Создать пост об открытии"
+
+msgid "Date"
+msgstr "Дата"
+
+msgid "Price"
+msgstr "Цена"
+
+msgid "Promotion"
+msgstr "Акция"
+
+msgid "Entry type"
+msgstr "Тип записи"
+
+msgid "Promo starts at"
+msgstr "Начало акции"
+
+msgid "Promo ends at"
+msgstr "Окончание акции"
+
+msgid "Save and enter another"
+msgstr "Сохранить и ввести ещё"
+
+msgid "Save"
+msgstr "Сохранить"
+
+msgid "The listing for %(store)s was reactivated."
+msgstr "Листинг для магазина %(store)s снова активирован."

@@ -1,9 +1,13 @@
+from urllib.parse import urlencode
+
 from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.utils.translation import gettext as _
 
-from ..forms import ListingActiveForm, ListingForm, PriceForm, PromoForm
+from ..forms import ListingActiveForm, ListingForm, PriceEntryForm
 from ..models import Listing, Product
+from ..services import record_price_entry, record_promo_entry
 
 
 def listing_create(request, product_id):
@@ -60,59 +64,59 @@ def listing_edit(request, pk):
     )
 
 
-def price_create(request, listing_id):
-    listing = get_object_or_404(
-        Listing.objects.select_related("product", "store__city"),
-        pk=listing_id,
-    )
-    form = PriceForm(request.POST if request.method == "POST" else None)
+def price_entry(request):
+    initial = {}
+    product_id = request.GET.get("product", "")
+    store_id = request.GET.get("store", "")
+    if product_id.isdigit():
+        initial["product"] = product_id
+    if store_id.isdigit():
+        initial["store"] = store_id
+    kind = request.GET.get("kind", "")
+    if kind in {"price", "promotion"}:
+        initial["kind"] = kind
+
+    form = PriceEntryForm(request.POST or None, initial=initial)
     if request.method == "POST" and form.is_valid():
-        listing.record_price(
-            form.cleaned_data["value_uzs"],
-            starts_at=form.cleaned_data["starts_at"],
-        )
-        messages.success(
-            request,
-            _("New price recorded for %(store)s.") % {"store": listing.store.name},
-        )
-        return redirect("product_detail", pk=listing.product_id)
+        data = form.cleaned_data
+        if data["kind"] == "price":
+            listing, reactivated = record_price_entry(
+                product=data["product"],
+                store=data["store"],
+                value=data["value_uzs"],
+                starts_at=data["starts_at"],
+            )
+            message = _("New price recorded for %(store)s.")
+        else:
+            listing, reactivated = record_promo_entry(
+                product=data["product"],
+                store=data["store"],
+                value=data["promo_value_uzs"],
+                old_value=data["promo_old_value_uzs"],
+                starts_at=data["promo_starts_at"],
+                ends_at=data["promo_ends_at"],
+            )
+            message = _("Promo recorded for %(store)s.")
+        messages.success(request, message % {"store": listing.store.name})
+        if reactivated:
+            messages.info(
+                request,
+                _("The listing for %(store)s was reactivated.")
+                % {"store": listing.store.name},
+            )
+
+        if request.POST.get("action") == "another":
+            query = urlencode(
+                {"product": data["product"].pk, "store": data["store"].pk, "kind": data["kind"]}
+            )
+            return redirect(f"{reverse('price_entry')}?{query}")
+        return redirect("product_detail", pk=data["product"].pk)
+
     return render(
         request,
-        "core/price_form.html",
+        "core/price_entry.html",
         {
-            "product": listing.product,
-            "listing": listing,
             "page_title": _("Record price"),
-            "form": form,
-        },
-    )
-
-
-def promo_create(request, listing_id):
-    listing = get_object_or_404(
-        Listing.objects.select_related("product", "store__city"),
-        pk=listing_id,
-    )
-    form = PromoForm(request.POST if request.method == "POST" else None)
-    if request.method == "POST" and form.is_valid():
-        listing.record_promo(
-            value=form.cleaned_data["value_uzs"],
-            old_value=form.cleaned_data["old_value_uzs"],
-            starts_at=form.cleaned_data["starts_at"],
-            ends_at=form.cleaned_data["ends_at"],
-        )
-        messages.success(
-            request,
-            _("Promo recorded for %(store)s.") % {"store": listing.store.name},
-        )
-        return redirect("product_detail", pk=listing.product_id)
-    return render(
-        request,
-        "core/promo_form.html",
-        {
-            "product": listing.product,
-            "listing": listing,
-            "page_title": _("Record promo"),
             "form": form,
         },
     )

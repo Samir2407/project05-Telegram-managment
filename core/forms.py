@@ -138,45 +138,70 @@ class ListingActiveForm(forms.ModelForm):
         fields = ["is_active"]
 
 
-class PriceForm(forms.Form):
+class PriceEntryForm(forms.Form):
+    PRICE_FIELDS = ("value_uzs", "starts_at")
+    PROMO_FIELDS = (
+        "promo_value_uzs",
+        "promo_old_value_uzs",
+        "promo_starts_at",
+        "promo_ends_at",
+    )
+
+    product = forms.ModelChoiceField(
+        label=_("Product"),
+        queryset=Product.objects.order_by("name"),
+        widget=SearchSelect(),
+    )
+    store = forms.ModelChoiceField(
+        label=_("Store"),
+        queryset=Store.objects.filter(is_active=True).order_by("name"),
+        widget=SearchSelect(params={"active": "1"}),
+    )
+    kind = forms.ChoiceField(
+        label=_("Entry type"),
+        choices=[("price", _("Price")), ("promotion", _("Promotion"))],
+        initial="price",
+        widget=forms.RadioSelect(),
+    )
     value_uzs = forms.DecimalField(
         label=_("New price (UZS)"),
         max_digits=16,
         decimal_places=2,
         min_value=0,
+        required=False,
     )
     starts_at = forms.DateField(
-        label=_("Starts at"),
+        label=_("Date"),
         initial=timezone.localdate,
+        required=False,
         widget=forms.DateInput(attrs={"type": "date"}),
     )
-
-
-class PromoForm(forms.Form):
-    value_uzs = forms.DecimalField(
+    promo_value_uzs = forms.DecimalField(
         label=_("Promo price (UZS)"),
         max_digits=16,
         decimal_places=2,
         min_value=0,
+        required=False,
     )
-    old_value_uzs = forms.DecimalField(
+    promo_old_value_uzs = forms.DecimalField(
         label=_("Old price (UZS)"),
         max_digits=16,
         decimal_places=2,
         min_value=0,
         required=False,
     )
-    starts_at = forms.DateTimeField(
-        label=_("Starts at"),
+    promo_starts_at = forms.DateTimeField(
+        label=_("Promo starts at"),
         initial=timezone.now,
+        required=False,
         widget=forms.DateTimeInput(
             attrs={"type": "datetime-local"},
             format="%Y-%m-%dT%H:%M",
         ),
         input_formats=["%Y-%m-%dT%H:%M", "%Y-%m-%d %H:%M", "%Y-%m-%d %H:%M:%S"],
     )
-    ends_at = forms.DateTimeField(
-        label=_("Ends at"),
+    promo_ends_at = forms.DateTimeField(
+        label=_("Promo ends at"),
         required=False,
         widget=forms.DateTimeInput(
             attrs={"type": "datetime-local"},
@@ -185,13 +210,38 @@ class PromoForm(forms.Form):
         input_formats=["%Y-%m-%dT%H:%M", "%Y-%m-%d %H:%M", "%Y-%m-%d %H:%M:%S"],
     )
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if not self.is_bound and self.initial.get("product") and self.initial.get("store"):
+            field_name = (
+                "promo_value_uzs" if self.initial.get("kind") == "promotion" else "value_uzs"
+            )
+            self.fields[field_name].widget.attrs["autofocus"] = True
+
     def clean(self):
         cleaned_data = super().clean()
-        starts_at = cleaned_data.get("starts_at")
-        ends_at = cleaned_data.get("ends_at")
-        if starts_at and ends_at and ends_at <= starts_at:
-            self.add_error("ends_at", _("End time must be after start time."))
+        kind = cleaned_data.get("kind")
+        if kind == "price":
+            self._discard_errors(self.PROMO_FIELDS)
+            self._require("value_uzs", cleaned_data)
+            self._require("starts_at", cleaned_data)
+        elif kind == "promotion":
+            self._discard_errors(self.PRICE_FIELDS)
+            self._require("promo_value_uzs", cleaned_data)
+            self._require("promo_starts_at", cleaned_data)
+            starts_at = cleaned_data.get("promo_starts_at")
+            ends_at = cleaned_data.get("promo_ends_at")
+            if starts_at and ends_at and ends_at <= starts_at:
+                self.add_error("promo_ends_at", _("End time must be after start time."))
         return cleaned_data
+
+    def _discard_errors(self, fields):
+        for field in fields:
+            self._errors.pop(field, None)
+
+    def _require(self, field, cleaned_data):
+        if cleaned_data.get(field) is None and field not in self._errors:
+            self.add_error(field, self.fields[field].error_messages["required"])
 
 
 class PostForm(forms.ModelForm):

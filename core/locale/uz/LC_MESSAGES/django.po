@@ -1794,3 +1794,30 @@ msgstr "Çegirmalar haqida post yaratiş"
 
 msgid "Generate opening post"
 msgstr "Oçiliş haqida post yaratiş"
+
+msgid "Date"
+msgstr "Sana"
+
+msgid "Price"
+msgstr "Narx"
+
+msgid "Promotion"
+msgstr "Çegirma"
+
+msgid "Entry type"
+msgstr "Yozuv turi"
+
+msgid "Promo starts at"
+msgstr "Çegirma boşlaniş vaqti"
+
+msgid "Promo ends at"
+msgstr "Çegirma tugaş vaqti"
+
+msgid "Save and enter another"
+msgstr "Saqlaş va yana kiritiş"
+
+msgid "Save"
+msgstr "Saqlaş"
+
+msgid "The listing for %(store)s was reactivated."
+msgstr "%(store)s dökoni uçun listing qayta faol qilindi."

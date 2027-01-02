@@ -586,13 +586,37 @@ svg {
   border-radius: var(--radius-md);
   padding: var(--space-2);
 }
-.segmented-control button, .segmented-control a {
+.segmented-control button, .segmented-control a, .segmented-control label {
   padding: var(--space-3) var(--space-7);
   border-radius: var(--radius-sm);
   color: var(--color-text-muted);
   font-weight: var(--font-weight-semibold);
   font-size: 12.5px;
   transition: var(--duration-base);
+}
+.segmented-control label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+.segmented-control label input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.segmented-control label:has(input:checked) {
+  background: var(--color-text);
+  color: var(--color-ink);
+}
+.segmented-control label:has(input:focus-visible) {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
 }
 .segmented-control .is-active {
   background: var(--color-text);
@@ -970,7 +994,7 @@ a {
   font-size: 12.5px;
   font-weight: var(--font-weight-semibold);
 }
-.form-card input:not([type=checkbox]), .form-card select, .form-card textarea {
+.form-card input:not([type=checkbox]):not([type=radio]), .form-card select, .form-card textarea {
   width: 100%;
   min-width: 0;
   padding: var(--space-5) var(--space-6);
@@ -2053,6 +2077,54 @@ button.text-link {
   color: var(--color-text-muted);
 }
 
+/* ==========================================================================
+   Price entry screen
+   ========================================================================== */
+.form-card.price-entry .price-entry__selectors,
+.form-card.price-entry .price-entry__group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-8);
+}
+
+.form-card.price-entry .price-entry__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.form-card.price-entry .price-entry__field--amount input {
+  font-size: 18px;
+  font-weight: var(--font-weight-semibold);
+}
+
+.form-card.price-entry .price-entry__mode {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.form-card.price-entry .price-entry__mode .segmented-control {
+  align-self: flex-start;
+}
+
+.form-card.price-entry .price-entry__mode-label {
+  color: var(--color-text-muted);
+  font-size: 12.5px;
+  font-weight: var(--font-weight-semibold);
+}
+
+.form-card.price-entry:has(input[name=kind][value=price]:checked) .price-entry__group--promotion, .form-card.price-entry:has(input[name=kind][value=promotion]:checked) .price-entry__group--price {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .form-card.price-entry .price-entry__selectors,
+  .form-card.price-entry .price-entry__group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 /* Warning scenes. Shared by the desktop-only guard and the setup guard. */
 .warning-scene {
   position: fixed;

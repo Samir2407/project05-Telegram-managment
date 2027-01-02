@@ -20,7 +20,10 @@
     <a class="nav-item{% if url_name == 'dashboard' %} is-active{% endif %}" data-section="dashboard" href="{% url 'dashboard' %}" aria-label="{% trans "Dashboard" %}" title="{% trans "Dashboard" %}">
       <i data-icon="grid"></i><span class="nav-item__label">{% trans "Dashboard" %}</span>
     </a>
-    <a class="nav-item{% if url_name == 'product_list' or url_name == 'product_detail' or url_name == 'product_create' or url_name == 'product_edit' or url_name == 'listing_create' or url_name == 'listing_edit' or url_name == 'price_create' or url_name == 'promo_create' %} is-active{% endif %}" data-section="products" href="{% url 'product_list' %}" aria-label="{% trans "Products" %}" title="{% trans "Products" %}">
+    <a class="nav-item{% if url_name == 'price_entry' %} is-active{% endif %}" data-section="prices" href="{% url 'price_entry' %}" aria-label="{% trans "Record price" %}" title="{% trans "Record price" %}">
+      <i data-icon="plus"></i><span class="nav-item__label">{% trans "Record price" %}</span>
+    </a>
+    <a class="nav-item{% if url_name == 'product_list' or url_name == 'product_detail' or url_name == 'product_create' or url_name == 'product_edit' or url_name == 'listing_create' or url_name == 'listing_edit' %} is-active{% endif %}" data-section="products" href="{% url 'product_list' %}" aria-label="{% trans "Products" %}" title="{% trans "Products" %}">
       <i data-icon="box"></i><span class="nav-item__label">{% trans "Products" %}</span>
     </a>
     <a class="nav-item{% if url_name == 'post_list' or url_name == 'post_detail' or url_name == 'post_create' or url_name == 'post_generate' %} is-active{% endif %}" data-section="posts" href="{% url 'post_list' %}" aria-label="{% trans "Posts" %}" title="{% trans "Posts" %}"><i data-icon="send"></i><span class="nav-item__label">{% trans "Posts" %}</span></a>
