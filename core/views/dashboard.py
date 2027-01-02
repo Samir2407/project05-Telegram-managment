@@ -1,6 +1,6 @@
 from datetime import datetime, time, timedelta
 
-from django.db.models import Count, F, Q
+from django.db.models import Count, F
 from django.db.models.functions import TruncDate
 from django.shortcuts import render
 from django.utils import timezone
@@ -9,6 +9,7 @@ from django.utils.translation import gettext as _
 
 from ..generators import GeneratorKind
 from ..models import City, Post, Price, Product, Promo, Rubric, Store
+from ..services import latest_active_promo
 
 
 def dashboard(request):
@@ -16,19 +17,25 @@ def dashboard(request):
     now = timezone.now()
 
     active_stores = Store.objects.filter(is_active=True)
-    active_promos = Promo.objects.filter(
+    latest_promos = Promo.objects.filter(
         listing__is_active=True,
         listing__store__is_active=True,
         listing__latest_promo_seq=F("seq"),
-        starts_at__lte=now,
-    ).filter(Q(ends_at__isnull=True) | Q(ends_at__gt=now))
-    promo_stats = active_promos.aggregate(
-        total=Count("id"),
-        ending_soon=Count(
-            "id",
-            filter=Q(ends_at__isnull=False, ends_at__lte=now + timedelta(hours=48)),
-        ),
     )
+    active_promos = [
+        active
+        for promo in latest_promos
+        if (active := latest_active_promo(promo, now)) is not None
+    ]
+    ending_soon_limit = now + timedelta(hours=48)
+    promo_stats = {
+        "total": len(active_promos),
+        "ending_soon": sum(
+            1
+            for promo in active_promos
+            if promo.ends_at is not None and promo.ends_at <= ending_soon_limit
+        ),
+    }
 
     first_day = today - timedelta(days=27)
     window_start = timezone.make_aware(datetime.combine(first_day, time.min))

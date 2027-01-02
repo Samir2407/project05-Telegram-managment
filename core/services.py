@@ -2,7 +2,7 @@ from datetime import timedelta
 from decimal import ROUND_HALF_UP, Decimal
 
 from django.db import transaction
-from django.db.models import F, Q
+from django.db.models import F
 from django.utils import timezone
 from django.utils.formats import date_format
 from django.utils.translation import gettext as _
@@ -61,32 +61,68 @@ def record_promo_entry(product, store, value, old_value, starts_at, ends_at):
     return listing, reactivated
 
 
-def get_latest_prices(product_ids):
-    """Return the latest recorded price of each active listing, keyed by listing id."""
-    return {
-        price.listing_id: price
-        for price in Price.objects.filter(
-            listing__product_id__in=product_ids,
-            listing__is_active=True,
-            listing__store__is_active=True,
-            seq=F("listing__latest_price_seq"),
+def latest_started_price(price, today):
+    """Return the newest price that has started, given the latest recorded row."""
+    if price.starts_at <= today:
+        return price
+    return (
+        Price.objects.filter(
+            listing_id=price.listing_id,
+            seq__lt=price.seq,
+            starts_at__lte=today,
         )
-    }
+        .order_by("-seq")
+        .first()
+    )
+
+
+def latest_active_promo(promo, now):
+    """Return the active promo for this listing, given the latest recorded row.
+
+    A future row takes effect later, so walk back to the newest started promo.
+    If that one has ended, the listing has no active promo.
+    """
+    if promo.starts_at > now:
+        promo = (
+            Promo.objects.filter(
+                listing_id=promo.listing_id,
+                seq__lt=promo.seq,
+                starts_at__lte=now,
+            )
+            .order_by("-seq")
+            .first()
+        )
+        if promo is None:
+            return None
+    if promo.ends_at is not None and promo.ends_at <= now:
+        return None
+    return promo
+
+
+def get_latest_prices(product_ids):
+    """Return the newest started price of each active listing, keyed by listing id."""
+    today = timezone.localdate()
+    latest = Price.objects.filter(
+        listing__product_id__in=product_ids,
+        listing__is_active=True,
+        listing__store__is_active=True,
+        seq=F("listing__latest_price_seq"),
+    )
+    prices = (latest_started_price(price, today) for price in latest)
+    return {price.listing_id: price for price in prices if price is not None}
 
 
 def get_active_promos(product_ids):
     """Return the running promo of each active listing, keyed by listing id."""
     now = timezone.now()
-    return {
-        promo.listing_id: promo
-        for promo in Promo.objects.filter(
-            listing__product_id__in=product_ids,
-            listing__is_active=True,
-            listing__store__is_active=True,
-            seq=F("listing__latest_promo_seq"),
-            starts_at__lte=now,
-        ).filter(Q(ends_at__isnull=True) | Q(ends_at__gt=now))
-    }
+    latest = Promo.objects.filter(
+        listing__product_id__in=product_ids,
+        listing__is_active=True,
+        listing__store__is_active=True,
+        seq=F("listing__latest_promo_seq"),
+    )
+    promos = (latest_active_promo(promo, now) for promo in latest)
+    return {promo.listing_id: promo for promo in promos if promo is not None}
 
 
 def resolve_current_price(price, promo):

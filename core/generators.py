@@ -1,13 +1,18 @@
 from decimal import ROUND_HALF_UP, Decimal
 
 from django.db import models, transaction
-from django.db.models import F, Q
+from django.db.models import F
 from django.template.loader import render_to_string
 from django.utils import timezone, translation
 from django.utils.translation import gettext_lazy as _
 
 from .models import Language, Post, Promo, Rubric
-from .services import get_basket_comparison, get_latest_prices, get_product_comparison
+from .services import (
+    get_basket_comparison,
+    get_latest_prices,
+    get_product_comparison,
+    latest_active_promo,
+)
 
 DEFAULT_LIMIT = 10
 
@@ -60,9 +65,7 @@ def _promotion_rows(city=None, store=None, **kwargs):
             listing__is_active=True,
             listing__store__is_active=True,
             seq=F("listing__latest_promo_seq"),
-            starts_at__lte=now,
         )
-        .filter(Q(ends_at__isnull=True) | Q(ends_at__gt=now))
         .select_related("listing__product", "listing__store__city")
     )
     if store is not None:
@@ -72,7 +75,11 @@ def _promotion_rows(city=None, store=None, **kwargs):
         promos = promos.filter(listing__store__city=city)
         scope = city.name
 
-    promos = list(promos)
+    promos = [
+        active
+        for promo in promos
+        if (active := latest_active_promo(promo, now)) is not None
+    ]
     if not promos:
         raise GeneratorError(_("There are no active promotions for this selection."))
 
