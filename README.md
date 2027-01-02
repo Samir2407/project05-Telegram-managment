@@ -11,7 +11,7 @@
 
 This is a university assignment in computer science: a web application for managing a database of stores, products, prices and promotions. It compares prices across stores and shopping baskets. It also composes, schedules and publishes posts to a Telegram channel and controls their comments.
 
-Learn more in the [technical documentation](docs/DEVELOPMENT.md). Assignment brief: [TODO](TODO).
+Learn more in the [technical documentation](docs/DEVELOPMENT.md). Assignment brief: [Course Project: Regional Price & Deals](docs/project-1-regional-price.pdf).
 
 ## Features
 
