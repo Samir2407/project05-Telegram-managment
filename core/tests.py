@@ -11,6 +11,7 @@ from django.urls import reverse
 from django.utils import timezone, translation
 
 from core import telegram, worker
+from core.forms import PostForm
 from core.models import (
     Basket,
     BasketItem,
@@ -312,6 +313,19 @@ class TelegramTests(CatalogTestCase):
         with translation.override("en"):
             self.assertIn("must start", telegram.check_hashtag("qöqon"))
             self.assertIn("letter", telegram.check_hashtag("#123"))
+
+    def test_post_form_rejects_text_over_limit_after_hashtags(self):
+        form = PostForm(
+            data={
+                "rubric": Rubric.PRICE.value,
+                "language": Language.EN.value,
+                "text": "a" * 4096,
+                "cities": [self.city.pk],
+            }
+        )
+
+        self.assertFalse(form.is_valid())
+        self.assertIn("text", form.errors)
 
 
 class WorkerTests(CatalogTestCase):

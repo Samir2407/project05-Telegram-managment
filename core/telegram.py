@@ -66,16 +66,21 @@ def check_length(text, tags, has_photo):
     return None
 
 
-def hashtags(post):
-    """The hashtags for a post: its rubric, city tags and extra tags."""
-    tags = [f"#{post.rubric}"] if post.rubric else []
-    tags.extend(city.hashtag for city in post.cities.all())
-    tags.extend(post.extra_hashtags.split())
+def hashtags_for(rubric, cities, extra_hashtags):
+    """The hashtags for post content: its rubric, city tags and extra tags."""
+    tags = [f"#{rubric}"] if rubric else []
+    tags.extend(city.hashtag for city in cities)
+    tags.extend(extra_hashtags.split())
     # Telegram tags are case-insensitive, so the first spelling wins
     unique = {}
     for tag in tags:
         unique.setdefault(tag.lower(), tag)
     return " ".join(unique.values())
+
+
+def hashtags(post):
+    """The hashtags for a post: its rubric, city tags and extra tags."""
+    return hashtags_for(post.rubric, post.cities.all(), post.extra_hashtags)
 
 
 def render(post):

@@ -45,9 +45,6 @@ def post_problem(post):
         return _("Choose a rubric.")
     if not post.text.strip() and not post.photo:
         return _("Add text or a photo.")
-    length = telegram.check_length(post.text, telegram.hashtags(post), bool(post.photo))
-    if length:
-        return _("The post is too long for Telegram: %(length)s.") % {"length": length}
     return None
 
 

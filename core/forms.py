@@ -17,7 +17,7 @@ from .models import (
     Rubric,
     Store,
 )
-from .telegram import check_hashtag
+from .telegram import check_hashtag, check_length, hashtags_for
 from .widgets import PhotoInput, SearchSelect, SearchSelectMultiple, SelectWithChevron
 
 
@@ -274,6 +274,25 @@ class PostForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["rubric"].choices = [("", _("Choose a rubric")), *Rubric.choices]
+
+    def clean(self):
+        cleaned_data = super().clean()
+        tags = hashtags_for(
+            cleaned_data.get("rubric") or "",
+            cleaned_data.get("cities") or (),
+            cleaned_data.get("extra_hashtags") or "",
+        )
+        length = check_length(
+            cleaned_data.get("text") or "",
+            tags,
+            bool(cleaned_data.get("photo")),
+        )
+        if length:
+            self.add_error(
+                "text",
+                _("The post is too long for Telegram: %(length)s.") % {"length": length},
+            )
+        return cleaned_data
 
 
 class GeneratorForm(forms.Form):
