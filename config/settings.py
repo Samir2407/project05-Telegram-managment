@@ -13,9 +13,6 @@ if env_file.exists():
             key, value = line.split("=", 1)
             os.environ.setdefault(key.strip(), value.strip().strip("'\""))
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-0&fk3htz#5+#8@*8uub$zn=8#ku-_qk)tq9#ziw!jjwm2^zl-='
-
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
@@ -132,11 +129,17 @@ MEDIA_URL = "/media/"
 MEDIA_ROOT = Path(os.environ.get("MEDIA_ROOT", BASE_DIR / "media"))
 
 
-# Telegram
+# Credentials
+SECRET_KEY = os.environ.get("SECRET_KEY", "")
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 TELEGRAM_CHANNEL_ID = os.environ.get("TELEGRAM_CHANNEL_ID", "")
 TELEGRAM_OPERATOR_CHAT_ID = os.environ.get("TELEGRAM_OPERATOR_CHAT_ID", "")
-REQUIRED_ENV_VARS = ("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHANNEL_ID", "TELEGRAM_OPERATOR_CHAT_ID")
+REQUIRED_ENV_VARS = (
+    "SECRET_KEY",
+    "TELEGRAM_BOT_TOKEN",
+    "TELEGRAM_CHANNEL_ID",
+    "TELEGRAM_OPERATOR_CHAT_ID",
+)
 
 
 # Email
